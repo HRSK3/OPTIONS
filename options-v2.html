@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="royal-gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER F&O — Futuristic NSE Options Desk</title>
+  <style>
+    /* =========================================================
+       MAJESTIC FUTURISTIC THEMES
+       ========================================================= */
+    :root,
+    [data-theme="royal-gold"] {
+      --bg-base: #06080f;
+      --bg-glow-1: rgba(245, 184, 65, 0.14);
+      --bg-glow-2: rgba(56, 189, 248, 0.12);
+      --surface: rgba(16, 21, 34, 0.78);
+      --surface-solid: #101522;
+      --surface-hover: rgba(24, 32, 52, 0.9);
+      --border: rgba(245, 184, 65, 0.22);
+      --border-strong: rgba(245, 184, 65, 0.55);
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --accent: #f5b841;
+      --accent-2: #38bdf8;
+      --accent-glow: rgba(245, 184, 65, 0.35);
+      --bull: #00e599;
+      --bull-bg: rgba(0, 229, 153, 0.14);
+      --bear: #ff4d6d;
+      --bear-bg: rgba(255, 77, 109, 0.14);
+    }
+
+    [data-theme="nebula-violet"] {
+      --bg-base: #070514;
+      --bg-glow-1: rgba(168, 85, 247, 0.2);
+      --bg-glow-2: rgba(34, 211, 238, 0.14);
+      --surface: rgba(20, 14, 42, 0.78);
+      --surface-solid: #140e2a;
+      --surface-hover: rgba(32, 22, 64, 0.9);
+      --border: rgba(168, 85, 247, 0.26);
+      --border-strong: rgba(192, 132, 252, 0.6);
+      --text: #f5f3ff;
+      --muted: #a79ec9;
+      --accent: #c084fc;
+      --accent-2: #22d3ee;
+      --accent-glow: rgba(168, 85, 247, 0.4);
+      --bull: #10f5a8;
+      --bull-bg: rgba(16, 245, 168, 0.14);
+      --bear: #ff4f8b;
+      --bear-bg: rgba(255, 79, 139, 0.14);
+    }
+
+    [data-theme="emerald-cyber"] {
+      --bg-base: #040c0a;
+      --bg-glow-1: rgba(16, 185, 129, 0.18);
+      --bg-glow-2: rgba(45, 212, 191, 0.12);
+      --surface: rgba(10, 26, 22, 0.8);
+      --surface-solid: #0a1a16;
+      --surface-hover: rgba(15, 38, 32, 0.92);
+      --border: rgba(16, 185, 129, 0.24);
+      --border-strong: rgba(52, 211, 153, 0.6);
+      --text: #ecfdf5;
+      --muted: #86b3a6;
+      --accent: #34d399;
+      --accent-2: #2dd4bf;
+      --accent-glow: rgba(52, 211, 153, 0.35);
+      --bull: #34d399;
+      --bull-bg: rgba(52, 211, 153, 0.16);
+      --bear: #fb7185;
+      --bear-bg: rgba(251, 113, 133, 0.16);
+    }
+
+    [data-theme="crimson-sovereign"] {
+      --bg-base: #0d0608;
+      --bg-glow-1: rgba(244, 63, 94, 0.18);
+      --bg-glow-2: rgba(251, 146, 60, 0.14);
+      --surface: rgba(28, 13, 18, 0.82);
+      --surface-solid: #1c0d12;
+      --surface-hover: rgba(44, 18, 27, 0.92);
+      --border: rgba(244, 63, 94, 0.26);
+      --border-strong: rgba(251, 113, 133, 0.6);
+      --text: #fff1f2;
+      --muted: #bfa0a8;
+      --accent: #fb7185;
+      --accent-2: #fb923c;
+      --accent-glow: rgba(244, 63, 94, 0.38);
+      --bull: #22c55e;
+      --bull-bg: rgba(34, 197, 94, 0.15);
+      --bear: #ff3b5c;
+      --bear-bg: rgba(255, 59, 92, 0.18);
+    }
+
+    /* =========================================================
+       BASE & FUTURISTIC AMBIENT BACKGROUND
+       ========================================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--bg-glow-1), transparent 42%),
+        radial-gradient(circle at 88% 85%, var(--bg-glow-2), transparent 44%),
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 84px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* =========================================================
+       HEADER & THEME SWITCHER
+       ========================================================= */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-orb {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #05070d;
+      font-size: 1.05rem;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      letter-spacing: 0.8px;
+      font-weight: 800;
+    }
+
+    .brand h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .clock-pill {
+      font-size: 0.82rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .badge.open {
+      background: var(--bull-bg);
+      color: var(--bull);
+      border: 1px solid var(--bull);
+      box-shadow: 0 0 14px rgba(0, 229, 153, 0.25);
+    }
+
+    .badge.closed {
+      background: var(--bear-bg);
+      color: var(--bear);
+      border: 1px solid var(--bear);
+    }
+
+    .theme-select {
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* =========================================================
+       NAVIGATION (MULTI-PAGE ROUTING INSIDE SINGLE FILE)
+       ========================================================= */
+    .nav-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      flex: 1;
+      min-width: 140px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.3px;
+      transition: all 0.22s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05070d;
+      border-color: transparent;
+      box-shadow: 0 6px 22px var(--accent-glow);
+    }
+
+    /* =========================================================
+       PAGES & CARDS
+       ========================================================= */
+    .page {
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .card-head h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .pill-tag {
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.04);
+      font-weight: 600;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .bull { color: var(--bull); font-weight: 700; }
+    .bear { color: var(--bear); font-weight: 700; }
+
+    /* =========================================================
+       TOP 5 MOMENTUM STOCKS TABLE
+       ========================================================= */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 680px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .strike-chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.3px;
+    }
+
+    .strike-chip.ce {
+      background: var(--bull-bg);
+      color: var(--bull);
+      border: 1px solid rgba(0, 229, 153, 0.4);
+    }
+
+    .strike-chip.pe {
+      background: var(--bear-bg);
+      color: var(--bear);
+      border: 1px solid rgba(255, 77, 109, 0.4);
+    }
+
+    .rank-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05070d;
+      font-weight: 900;
+      font-size: 0.75rem;
+      margin-right: 6px;
+    }
+
+    /* =========================================================
+       INDEX SIGNALS GRID (NIFTY / SENSEX / BANKNIFTY)
+       ========================================================= */
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .idx-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .idx-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .idx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .idx-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .idx-price {
+      font-size: 1.55rem;
+      font-weight: 900;
+      margin: 2px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .signal-pill {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+    }
+
+    .signal-pill.buy {
+      background: var(--bull-bg);
+      color: var(--bull);
+      border: 1px solid var(--bull);
+    }
+
+    .signal-pill.sell {
+      background: var(--bear-bg);
+      color: var(--bear);
+      border: 1px solid var(--bear);
+    }
+
+    .tf-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .tf-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .ind-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ind-tag {
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .ind-tag.ok {
+      border-color: rgba(0, 229, 153, 0.45);
+      color: var(--bull);
+      background: var(--bull-bg);
+    }
+
+    .ind-tag.down {
+      border-color: rgba(255, 77, 109, 0.45);
+      color: var(--bear);
+      background: var(--bear-bg);
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .lvl {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 8px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .lvl span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .lvl strong {
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================
+       RESULTS PAGE (DAILY / WEEKLY / MONTHLY P&L)
+       ========================================================= */
+    .pnl-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .pnl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      position: relative;
+    }
+
+    .pnl-card.featured {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 28px var(--accent-glow);
+    }
+
+    .pnl-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .pnl-value {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin: 6px 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pnl-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* =========================================================
+       FORMS & BUTTONS
+       ========================================================= */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05070d;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: var(--bear-bg);
+      color: var(--bear);
+      border: 1px solid rgba(255, 77, 109, 0.4);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--surface-solid);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .levels-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-btn { min-width: 45%; font-size: 0.82rem; padding: 10px; }
+      header { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <div class="brand-orb">Æ</div>
+        <div>
+          <h1>AETHER <span>F&O DESK</span></h1>
+          <p>NSE Top-5 Momentum • Dual-TF Index Signals • P&L Tracker</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="ist-clock" class="clock-pill">--:--:-- IST</span>
+        <span id="market-badge" class="badge closed">Checking...</span>
+        <select id="theme-switcher" class="theme-select" aria-label="Select Theme">
+          <option value="royal-gold">Royal Gold</option>
+          <option value="nebula-violet">Nebula Violet</option>
+          <option value="emerald-cyber">Emerald Cyber</option>
+          <option value="crimson-sovereign">Crimson Sovereign</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- PAGE NAVIGATION -->
+    <nav class="nav-bar">
+      <button class="nav-btn active" data-page="stocks" onclick="goToPage('stocks')">
+        ⚡ Top 5 Momentum (1 OTM)
+      </button>
+      <button class="nav-btn" data-page="indices" onclick="goToPage('indices')">
+        📡 Index Signals (15m / 5m)
+      </button>
+      <button class="nav-btn" data-page="results" onclick="goToPage('results')">
+        🏆 Results & P&L Page
+      </button>
+      <button class="nav-btn" data-page="calculator" onclick="goToPage('calculator')">
+        🧮 Risk & R:R Calc
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         PAGE 1: NSE TOP 5 MOMENTUM STOCKS WITH 1 OTM STRIKE
+         ========================================================= -->
+    <main id="page-stocks" class="page active">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>NSE Top 5 Momentum Stocks — 1 OTM Strike</h2>
+            <p class="muted">Auto-calculates 1 OTM CE (Bullish) or 1 OTM PE (Bearish) based on Spot LTP & strike step</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="pill-tag" id="feed-status">Sample Feed • API Ready</span>
+            <button class="btn btn-sm btn-ghost" onclick="simulateTick()">↻ Refresh Tick</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank & Stock</th>
+                <th>Spot LTP (₹)</th>
+                <th>Day Chg</th>
+                <th>1 OTM Strike</th>
+                <th>Option Entry / SL / Tgt</th>
+                <th>R:R</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="momentum-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- =========================================================
+         PAGE 2: NIFTY, SENSEX, BANKNIFTY SIGNALS (15m + 5m)
+         ========================================================= -->
+    <main id="page-indices" class="page">
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-head" style="margin-bottom:0; padding-bottom:0; border:none;">
+          <div>
+            <h2>NIFTY • SENSEX • BANKNIFTY Confluence Engine</h2>
+            <p class="muted">15-Min Analysis (VWAP + ADX + Supertrend) → 5-Min Entry Setup with High R:R (≥ 1:2)</p>
+          </div>
+          <span class="pill-tag">15m Bias + 5m Entry</span>
+        </div>
+      </div>
+
+      <div class="index-grid" id="indices-grid"></div>
+    </main>
+
+    <!-- =========================================================
+         PAGE 3: SEPARATE RESULTS PAGE (DAY / WEEK / MONTH P&L)
+         ========================================================= -->
+    <main id="page-results" class="page">
+      <!-- Overall Profit Hero Cards -->
+      <div class="pnl-hero-grid">
+        <div class="pnl-card featured">
+          <div class="pnl-label">Overall Profit — Current Day</div>
+          <div class="pnl-value" id="pnl-day">₹0</div>
+          <div class="pnl-sub" id="pnl-day-meta">0 trades today</div>
+        </div>
+        <div class="pnl-card">
+          <div class="pnl-label">Overall Profit — Current Week</div>
+          <div class="pnl-value" id="pnl-week">₹0</div>
+          <div class="pnl-sub" id="pnl-week-meta">0 trades this week</div>
+        </div>
+        <div class="pnl-card">
+          <div class="pnl-label">Overall Profit — Current Month</div>
+          <div class="pnl-value" id="pnl-month">₹0</div>
+          <div class="pnl-sub" id="pnl-month-meta">0 trades this month</div>
+        </div>
+        <div class="pnl-card">
+          <div class="pnl-label">Overall Win Rate</div>
+          <div class="pnl-value" id="pnl-winrate" style="color: var(--accent);">0%</div>
+          <div class="pnl-sub" id="pnl-winrate-meta">0W / 0L logged</div>
+        </div>
+      </div>
+
+      <!-- Log New Trade Form -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Log Completed Trade</h2>
+          <span class="muted">Saved automatically in your browser</span>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label for="log-date">Date</label>
+            <input type="date" id="log-date" />
+          </div>
+          <div>
+            <label for="log-symbol">Instrument / Strike</label>
+            <input type="text" id="log-symbol" placeholder="e.g. NIFTY 24200 CE" />
+          </div>
+          <div>
+            <label for="log-segment">Segment</label>
+            <select id="log-segment">
+              <option value="F&O Stock">F&O Stock (1 OTM)</option>
+              <option value="Index Signal">Index Signal (15m/5m)</option>
+            </select>
+          </div>
+          <div>
+            <label for="log-rr">R:R Achieved</label>
+            <input type="text" id="log-rr" placeholder="e.g. 1:2.5" value="1:2.2" />
+          </div>
+          <div>
+            <label for="log-pnl">Net Profit / Loss (₹)</label>
+            <input type="number" id="log-pnl" placeholder="e.g. 3200 or -1200" />
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn" onclick="addManualTrade()">+ Save to Results</button>
+          <button class="btn btn-ghost" onclick="resetDemoTrades()">Load Sample Results</button>
+          <button class="btn btn-danger" onclick="clearAllTrades()">Clear All</button>
+        </div>
+      </div>
+
+      <!-- Trade Ledger -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Trade Results Ledger</h2>
+          <span class="pill-tag" id="ledger-count">0 Entries</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Instrument / Strike</th>
+                <th>Segment</th>
+                <th>R:R</th>
+                <th>Net P&L (₹)</th>
+                <th>Remove</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- =========================================================
+         PAGE 4: QUICK RISK & R:R CALCULATOR
+         ========================================================= -->
+    <main id="page-calculator" class="page">
+      <div class="card">
+        <div class="card-head">
+          <h2>Option Position & R:R Calculator</h2>
+          <span class="pill-tag">Strict Risk Control</span>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label for="c-entry">Option Entry (₹)</label>
+            <input type="number" id="c-entry" value="140" />
+          </div>
+          <div>
+            <label for="c-sl">Stop-Loss (₹)</label>
+            <input type="number" id="c-sl" value="120" />
+          </div>
+          <div>
+            <label for="c-tgt">Target (₹)</label>
+            <input type="number" id="c-tgt" value="190" />
+          </div>
+          <div>
+            <label for="c-qty">Total Quantity (Lot × Lots)</label>
+            <input type="number" id="c-qty" value="75" />
+          </div>
+        </div>
+        <button class="btn" onclick="calcRisk()">Calculate Setup</button>
+
+        <div class="pnl-hero-grid" style="margin-top: 16px; margin-bottom: 0;">
+          <div class="pnl-card">
+            <div class="pnl-label">Max Risk</div>
+            <div class="pnl-value bear" id="out-risk">₹1,500</div>
+          </div>
+          <div class="pnl-card">
+            <div class="pnl-label">Target Profit</div>
+            <div class="pnl-value bull" id="out-reward">₹3,750</div>
+          </div>
+          <div class="pnl-card">
+            <div class="pnl-label">Risk : Reward</div>
+            <div class="pnl-value" id="out-rr" style="color: var(--accent);">1 : 2.50</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">Saved!</div>
+
+  <script>
+    /* =========================================================
+       1. CONFIGURATION (PLUG YOUR LIVE WORKER URL LATER HERE)
+       ========================================================= */
+    const LIVE_API_ENDPOINT = ""; // Leave empty for built-in sample engine
+
+    /* =========================================================
+       2. THEME SWITCHER (PERSISTENT)
+       ========================================================= */
+    const themeSelect = document.getElementById("theme-switcher");
+    const savedTheme = localStorage.getItem("aether_theme") || "royal-gold";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    themeSelect.value = savedTheme;
+
+    themeSelect.addEventListener("change", (e) => {
+      document.documentElement.setAttribute("data-theme", e.target.value);
+      localStorage.setItem("aether_theme", e.target.value);
+      showToast("Theme updated: " + e.target.options[e.target.selectedIndex].text);
+    });
+
+    /* =========================================================
+       3. MULTI-PAGE ROUTER (SEPARATE HASH PAGES: #stocks, #indices, #results)
+       ========================================================= */
+    function goToPage(pageName) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+
+      const targetPage = document.getElementById("page-" + pageName);
+      const targetBtn = document.querySelector(`.nav-btn[data-page="${pageName}"]`);
+      if (targetPage && targetBtn) {
+        targetPage.classList.add("active");
+        targetBtn.classList.add("active");
+        window.location.hash = pageName;
+      }
+      if (pageName === "results") renderResults();
+    }
+
+    function syncFromHash() {
+      const hash = window.location.hash.replace("#", "");
+      const valid = ["stocks", "indices", "results", "calculator"];
+      goToPage(valid.includes(hash) ? hash : "stocks");
+    }
+    window.addEventListener("hashchange", syncFromHash);
+
+    /* =========================================================
+       4. LIVE IST CLOCK & NSE MARKET STATUS
+       ========================================================= */
+    function updateClock() {
+      const now = new Date();
+      const ist = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+      document.getElementById("ist-clock").textContent =
+        ist.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }) + " IST";
+
+      const day = ist.getDay();
+      const mins = ist.getHours() * 60 + ist.getMinutes();
+      const open = day >= 1 && day <= 5 && mins >= (9 * 60 + 15) && mins <= (15 * 60 + 30);
+
+      const badge = document.getElementById("market-badge");
+      badge.textContent = open ? "NSE LIVE" : "MARKET CLOSED";
+      badge.className = "badge " + (open ? "open" : "closed");
+    }
+
+    /* =========================================================
+       5. TOP 5 MOMENTUM STOCKS ENGINE WITH AUTO 1 OTM STRIKE
+       ========================================================= */
+    let momentumStocks = [
+      { symbol: "TRENT", spot: 6842, step: 100, chg: 3.85, optPrice: 148, sl: 128, tgt: 196 },
+      { symbol: "BEL", spot: 314.5, step: 5, chg: 3.12, optPrice: 9.4, sl: 7.9, tgt: 13.0 },
+      { symbol: "TATAMOTORS", spot: 812.4, step: 10, chg: -2.74, optPrice: 24.5, sl: 20.5, tgt: 34.5 },
+      { symbol: "RELIANCE", spot: 1318.0, step: 20, chg: 2.35, optPrice: 31.2, sl: 26.2, tgt: 43.2 },
+      { symbol: "INFY", spot: 1844.0, step: 20, chg: -1.98, optPrice: 38.0, sl: 32.0, tgt: 52.0 }
+    ];
+
+    function getOneOTM(spot, step, isBullish) {
+      const atm = Math.round(spot / step) * step;
+      const strike = isBullish ? atm + step : atm - step;
+      return { strike, type: isBullish ? "CE" : "PE" };
+    }
+
+    function renderMomentumStocks() {
+      // Sort by absolute % momentum descending and take Top 5
+      const top5 = [...momentumStocks]
+        .sort((a, b) => Math.abs(b.chg) - Math.abs(a.chg))
+        .slice(0, 5);
+
+      const tbody = document.getElementById("momentum-body");
+      tbody.innerHTML = top5.map((s, idx) => {
+        const isBull = s.chg >= 0;
+        const otm = getOneOTM(s.spot, s.step, isBull);
+        const rr = ((s.tgt - s.optPrice) / Math.max(0.1, s.optPrice - s.sl)).toFixed(2);
+        const contractName = `${s.symbol} ${otm.strike} ${otm.type}`;
+        return `
+          <tr>
+            <td><span class="rank-badge">${idx + 1}</span><strong>${s.symbol}</strong></td>
+            <td>₹${s.spot.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+            <td class="${isBull ? "bull" : "bear"}">${isBull ? "+" : ""}${s.chg.toFixed(2)}%</td>
+            <td><span class="strike-chip ${otm.type.toLowerCase()}">${otm.strike} ${otm.type} (1 OTM)</span></td>
+            <td>
+              <strong>₹${s.optPrice.toFixed(1)}</strong>
+              <span class="muted"> | SL ₹${s.sl.toFixed(1)} | Tgt ₹${s.tgt.toFixed(1)}</span>
+            </td>
+            <td><strong style="color:var(--accent)">1 : ${rr}</strong></td>
+            <td>
+              <button class="btn btn-sm btn-ghost" onclick="prefillTrade('${contractName}', 'F&O Stock', '1:${rr}')">
+                Log Trade
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function simulateTick() {
+      momentumStocks = momentumStocks.map(s => {
+        const drift = (Math.random() - 0.48) * 0.4;
+        const newChg = +(s.chg + drift).toFixed(2);
+        const newSpot = +(s.spot * (1 + drift / 100)).toFixed(2);
+        return { ...s, chg: newChg, spot: newSpot };
+      });
+      renderMomentumStocks();
+      showToast("Updated momentum tick & recalculated 1 OTM strikes");
+    }
+
+    /* =========================================================
+       6. INDEX SIGNALS ENGINE (NIFTY, SENSEX, BANKNIFTY)
+          15-MIN ANALYSIS (VWAP + ADX + SUPERTREND) -> 5-MIN ENTRY
+       ========================================================= */
+    const indexSignals = [
+      {
+        name: "NIFTY 50",
+        exchange: "NSE",
+        spot: 24185.50,
+        step: 50,
+        chg: "+0.72%",
+        bias: "BULLISH",
+        tf15: { vwap: "Above VWAP", adx: "ADX 31.4 (Strong)", supertrend: "Supertrend BUY" },
+        tf5: "5m Pullback to VWAP + Bullish Engulfing confirmed",
+        entry: 132,
+        sl: 112,
+        target: 182
+      },
+      {
+        name: "SENSEX",
+        exchange: "BSE",
+        spot: 79640.20,
+        step: 100,
+        chg: "+0.61%",
+        bias: "BULLISH",
+        tf15: { vwap: "Above VWAP", adx: "ADX 28.9 (Trending)", supertrend: "Supertrend BUY" },
+        tf5: "5m Breakout above Opening Range High with Volume",
+        entry: 245,
+        sl: 210,
+        target: 330
+      },
+      {
+        name: "BANKNIFTY",
+        exchange: "NSE",
+        spot: 51820.00,
+        step: 100,
+        chg: "-0.48%",
+        bias: "BEARISH",
+        tf15: { vwap: "Below VWAP", adx: "ADX 27.6 (Strong)", supertrend: "Supertrend SELL" },
+        tf5: "5m Rejection from VWAP + Lower High Breakdown",
+        entry: 210,
+        sl: 180,
+        target: 285
+      }
+    ];
+
+    function renderIndexSignals() {
+      const grid = document.getElementById("indices-grid");
+      grid.innerHTML = indexSignals.map(idx => {
+        const isBull = idx.bias === "BULLISH";
+        const otm = getOneOTM(idx.spot, idx.step, isBull);
+        const rr = ((idx.target - idx.entry) / Math.max(1, idx.entry - idx.sl)).toFixed(2);
+        const contract = `${idx.name} ${otm.strike} ${otm.type}`;
+        const tagClass = isBull ? "ok" : "down";
+
+        return `
+          <div class="idx-card">
+            <div class="idx-top">
+              <div>
+                <div class="idx-name">${idx.name} <span class="muted" style="font-size:0.75rem;">${idx.exchange}</span></div>
+                <div class="idx-price">${idx.spot.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
+                <div class="${isBull ? "bull" : "bear"}" style="font-size:0.84rem;">${idx.chg}</div>
+              </div>
+              <span class="signal-pill ${isBull ? "buy" : "sell"}">
+                ${isBull ? "BUY CE" : "BUY PE"}
+              </span>
+            </div>
+
+            <div class="tf-box">
+              <div class="tf-title">15-Min Analysis (Bias Confirmation)</div>
+              <div class="ind-row">
+                <span class="ind-tag ${tagClass}">✓ ${idx.tf15.vwap}</span>
+                <span class="ind-tag ${tagClass}">✓ ${idx.tf15.adx}</span>
+                <span class="ind-tag ${tagClass}">✓ ${idx.tf15.supertrend}</span>
+              </div>
+            </div>
+
+            <div class="tf-box">
+              <div class="tf-title">5-Min Entry Setup • ${otm.strike} ${otm.type} (1 OTM)</div>
+              <p class="muted" style="font-size:0.8rem; margin-bottom:8px;">${idx.tf5}</p>
+              <div class="levels-grid">
+                <div class="lvl"><span>Entry</span><strong>₹${idx.entry}</strong></div>
+                <div class="lvl"><span>Stop-Loss</span><strong class="bear">₹${idx.sl}</strong></div>
+                <div class="lvl"><span>Target</span><strong class="bull">₹${idx.target}</strong></div>
+                <div class="lvl"><span>R:R</span><strong style="color:var(--accent)">1:${rr}</strong></div>
+              </div>
+            </div>
+
+            <button class="btn btn-sm" style="width:100%;" onclick="prefillTrade('${contract}', 'Index Signal', '1:${rr}')">
+              Log ${otm.strike} ${otm.type} to Results Page →
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* =========================================================
+       7. RESULTS PAGE (DAILY / WEEKLY / MONTHLY P&L TRACKER)
+       ========================================================= */
+    const STORAGE_KEY = "aether_fo_trades_v2";
+
+    function getTodayISO(offsetDays = 0) {
+      const now = new Date();
+      const ist = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+      ist.setDate(ist.getDate() + offsetDays);
+      const y = ist.getFullYear();
+      const m = String(ist.getMonth() + 1).padStart(2, "0");
+      const d = String(ist.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getDefaultTrades() {
+      return [
+        { id: 1, date: getTodayISO(0), symbol: "NIFTY 24250 CE", segment: "Index Signal", rr: "1:2.5", pnl: 3750 },
+        { id: 2, date: getTodayISO(0), symbol: "TRENT 6900 CE", segment: "F&O Stock", rr: "1:2.4", pnl: 2400 },
+        { id: 3, date: getTodayISO(-2), symbol: "BANKNIFTY 51700 PE", segment: "Index Signal", rr: "1:2.5", pnl: 2250 },
+        { id: 4, date: getTodayISO(-3), symbol: "RELIANCE 1340 CE", segment: "F&O Stock", rr: "1:1.0", pnl: -1250 },
+        { id: 5, date: getTodayISO(-12), symbol: "SENSEX 79700 CE", segment: "Index Signal", rr: "1:2.4", pnl: 4100 }
+      ];
+    }
+
+    function loadTrades() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        const defaults = getDefaultTrades();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaults));
+        return defaults;
+      }
+      try { return JSON.parse(raw); } catch { return []; }
+    }
+
+    function saveTrades(trades) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(trades));
+      renderResults();
+    }
+
+    function formatINR(num) {
+      const sign = num > 0 ? "+" : num < 0 ? "-" : "";
+      return `${sign}₹${Math.abs(num).toLocaleString("en-IN")}`;
+    }
+
+    function setPnlCard(elId, val) {
+      const el = document.getElementById(elId);
+      el.textContent = formatINR(val);
+      el.className = "pnl-value " + (val >= 0 ? "bull" : "bear");
+    }
+
+    function renderResults() {
+      const trades = loadTrades().sort((a, b) => b.date.localeCompare(a.date));
+      const todayStr = getTodayISO(0);
+      const todayDate = new Date(todayStr + "T00:00:00");
+
+      // Start of current week (Monday)
+      const dayOfWeek = todayDate.getDay(); // 0=Sun
+      const diffToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+      const weekStart = new Date(todayDate);
+      weekStart.setDate(todayDate.getDate() - diffToMonday);
+
+      const currentMonthPrefix = todayStr.slice(0, 7); // YYYY-MM
+
+      let dayPnl = 0, dayCount = 0;
+      let weekPnl = 0, weekCount = 0;
+      let monthPnl = 0, monthCount = 0;
+      let wins = 0, losses = 0;
+
+      trades.forEach(t => {
+        const pnl = Number(t.pnl) || 0;
+        const tDate = new Date(t.date + "T00:00:00");
+
+        if (pnl > 0) wins++;
+        else if (pnl < 0) losses++;
+
+        if (t.date === todayStr) {
+          dayPnl += pnl;
+          dayCount++;
+        }
+        if (tDate >= weekStart && tDate <= todayDate) {
+          weekPnl += pnl;
+          weekCount++;
+        }
+        if (t.date.startsWith(currentMonthPrefix)) {
+          monthPnl += pnl;
+          monthCount++;
+        }
+      });
+
+      setPnlCard("pnl-day", dayPnl);
+      document.getElementById("pnl-day-meta").textContent = `${dayCount} trade(s) today`;
+
+      setPnlCard("pnl-week", weekPnl);
+      document.getElementById("pnl-week-meta").textContent = `${weekCount} trade(s) this week`;
+
+      setPnlCard("pnl-month", monthPnl);
+      document.getElementById("pnl-month-meta").textContent = `${monthCount} trade(s) this month`;
+
+      const totalWL = wins + losses;
+      const winRate = totalWL > 0 ? Math.round((wins / totalWL) * 100) : 0;
+      document.getElementById("pnl-winrate").textContent = `${winRate}%`;
+      document.getElementById("pnl-winrate-meta").textContent = `${wins}W / ${losses}L overall`;
+      document.getElementById("ledger-count").textContent = `${trades.length} Entries`;
+
+      const tbody = document.getElementById("ledger-body");
+      if (trades.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center; padding:24px;">No trades logged yet. Add a trade above to track Day, Week & Month P&L.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = trades.map(t => `
+        <tr>
+          <td>${t.date}</td>
+          <td><strong>${t.symbol}</strong></td>
+          <td class="muted">${t.segment}</td>
+          <td>${t.rr || "-"}</td>
+          <td class="${t.pnl >= 0 ? "bull" : "bear"}">${formatINR(Number(t.pnl))}</td>
+          <td><button class="btn btn-sm btn-danger" onclick="deleteTrade(${t.id})">✕</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function addManualTrade() {
+      const date = document.getElementById("log-date").value || getTodayISO(0);
+      const symbol = document.getElementById("log-symbol").value.trim();
+      const segment = document.getElementById("log-segment").value;
+      const rr = document.getElementById("log-rr").value.trim() || "1:2";
+      const pnl = parseFloat(document.getElementById("log-pnl").value);
+
+      if (!symbol || isNaN(pnl)) {
+        showToast("Enter both Instrument name and Net P&L (₹)");
+        return;
+      }
+
+      const trades = loadTrades();
+      trades.push({ id: Date.now(), date, symbol, segment, rr, pnl });
+      saveTrades(trades);
+
+      document.getElementById("log-symbol").value = "";
+      document.getElementById("log-pnl").value = "";
+      showToast("Trade saved to Results!");
+    }
+
+    function prefillTrade(symbol, segment, rr) {
+      goToPage("results");
+      document.getElementById("log-date").value = getTodayISO(0);
+      document.getElementById("log-symbol").value = symbol;
+      document.getElementById("log-segment").value = segment;
+      document.getElementById("log-rr").value = rr;
+      document.getElementById("log-pnl").focus();
+      showToast(`Ready to log ${symbol} — enter final P&L`);
+    }
+
+    function deleteTrade(id) {
+      const trades = loadTrades().filter(t => t.id !== id);
+      saveTrades(trades);
+      showToast("Entry removed");
+    }
+
+    function resetDemoTrades() {
+      saveTrades(getDefaultTrades());
+      showToast("Sample results restored");
+    }
+
+    function clearAllTrades() {
+      saveTrades([]);
+      showToast("All results cleared");
+    }
+
+    /* =========================================================
+       8. RISK CALCULATOR
+       ========================================================= */
+    function calcRisk() {
+      const entry = parseFloat(document.getElementById("c-entry").value) || 0;
+      const sl = parseFloat(document.getElementById("c-sl").value) || 0;
+      const tgt = parseFloat(document.getElementById("c-tgt").value) || 0;
+      const qty = parseFloat(document.getElementById("c-qty").value) || 0;
+
+      const risk = Math.abs(entry - sl) * qty;
+      const reward = Math.abs(tgt - entry) * qty;
+      const rr = risk > 0 ? (reward / risk).toFixed(2) : "0.00";
+
+      document.getElementById("out-risk").textContent = "₹" + risk.toLocaleString("en-IN");
+      document.getElementById("out-reward").textContent = "₹" + reward.toLocaleString("en-IN");
+      document.getElementById("out-rr").textContent = "1 : " + rr;
+    }
+
+    /* =========================================================
+       9. TOAST HELPER & INIT
+       ========================================================= */
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    document.getElementById("log-date").value = getTodayISO(0);
+    renderMomentumStocks();
+    renderIndexSignals();
+    renderResults();
+    updateClock();
+    setInterval(updateClock, 1000);
+    syncFromHash();
+  </script>
+</body>
+</html>
