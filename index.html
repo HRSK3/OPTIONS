@@ -3,86 +3,93 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AETHER F&O — Futuristic NSE Options Desk</title>
+  <title>HRITHIK — Quantum NSE F&O Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     /* =========================================================
        MAJESTIC FUTURISTIC THEMES
        ========================================================= */
     :root,
     [data-theme="royal-gold"] {
-      --bg-base: #06080f;
-      --bg-glow-1: rgba(245, 184, 65, 0.14);
-      --bg-glow-2: rgba(56, 189, 248, 0.12);
-      --surface: rgba(16, 21, 34, 0.78);
-      --surface-solid: #101522;
-      --surface-hover: rgba(24, 32, 52, 0.9);
+      --bg-base: #04060c;
+      --bg-2: #0a0f1d;
+      --orb-1: rgba(245, 184, 65, 0.22);
+      --orb-2: rgba(56, 189, 248, 0.18);
+      --orb-3: rgba(168, 85, 247, 0.14);
+      --glass: rgba(13, 18, 32, 0.72);
+      --glass-strong: rgba(17, 24, 43, 0.92);
       --border: rgba(245, 184, 65, 0.22);
-      --border-strong: rgba(245, 184, 65, 0.55);
-      --text: #f3f6fc;
+      --border-hi: rgba(245, 184, 65, 0.65);
+      --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #f5b841;
       --accent-2: #38bdf8;
-      --accent-glow: rgba(245, 184, 65, 0.35);
-      --bull: #00e599;
-      --bull-bg: rgba(0, 229, 153, 0.14);
-      --bear: #ff4d6d;
-      --bear-bg: rgba(255, 77, 109, 0.14);
+      --glow: rgba(245, 184, 65, 0.4);
+      --bull: #00f0a0;
+      --bull-bg: rgba(0, 240, 160, 0.12);
+      --bear: #ff4769;
+      --bear-bg: rgba(255, 71, 105, 0.14);
     }
 
     [data-theme="nebula-violet"] {
-      --bg-base: #070514;
-      --bg-glow-1: rgba(168, 85, 247, 0.2);
-      --bg-glow-2: rgba(34, 211, 238, 0.14);
-      --surface: rgba(20, 14, 42, 0.78);
-      --surface-solid: #140e2a;
-      --surface-hover: rgba(32, 22, 64, 0.9);
-      --border: rgba(168, 85, 247, 0.26);
-      --border-strong: rgba(192, 132, 252, 0.6);
-      --text: #f5f3ff;
+      --bg-base: #050311;
+      --bg-2: #0e0924;
+      --orb-1: rgba(192, 132, 252, 0.28);
+      --orb-2: rgba(34, 211, 238, 0.2);
+      --orb-3: rgba(244, 114, 182, 0.15);
+      --glass: rgba(18, 12, 40, 0.74);
+      --glass-strong: rgba(24, 16, 54, 0.94);
+      --border: rgba(192, 132, 252, 0.28);
+      --border-hi: rgba(192, 132, 252, 0.72);
+      --text: #faf5ff;
       --muted: #a79ec9;
       --accent: #c084fc;
       --accent-2: #22d3ee;
-      --accent-glow: rgba(168, 85, 247, 0.4);
+      --glow: rgba(192, 132, 252, 0.45);
       --bull: #10f5a8;
       --bull-bg: rgba(16, 245, 168, 0.14);
       --bear: #ff4f8b;
-      --bear-bg: rgba(255, 79, 139, 0.14);
+      --bear-bg: rgba(255, 79, 139, 0.15);
     }
 
-    [data-theme="emerald-cyber"] {
-      --bg-base: #040c0a;
-      --bg-glow-1: rgba(16, 185, 129, 0.18);
-      --bg-glow-2: rgba(45, 212, 191, 0.12);
-      --surface: rgba(10, 26, 22, 0.8);
-      --surface-solid: #0a1a16;
-      --surface-hover: rgba(15, 38, 32, 0.92);
-      --border: rgba(16, 185, 129, 0.24);
-      --border-strong: rgba(52, 211, 153, 0.6);
+    [data-theme="quantum-emerald"] {
+      --bg-base: #020a08;
+      --bg-2: #071915;
+      --orb-1: rgba(16, 185, 129, 0.26);
+      --orb-2: rgba(45, 212, 191, 0.18);
+      --orb-3: rgba(250, 204, 21, 0.1);
+      --glass: rgba(8, 24, 20, 0.76);
+      --glass-strong: rgba(10, 32, 26, 0.94);
+      --border: rgba(52, 211, 153, 0.26);
+      --border-hi: rgba(52, 211, 153, 0.7);
       --text: #ecfdf5;
-      --muted: #86b3a6;
+      --muted: #84b5a6;
       --accent: #34d399;
       --accent-2: #2dd4bf;
-      --accent-glow: rgba(52, 211, 153, 0.35);
+      --glow: rgba(52, 211, 153, 0.4);
       --bull: #34d399;
-      --bull-bg: rgba(52, 211, 153, 0.16);
+      --bull-bg: rgba(52, 211, 153, 0.15);
       --bear: #fb7185;
       --bear-bg: rgba(251, 113, 133, 0.16);
     }
 
-    [data-theme="crimson-sovereign"] {
-      --bg-base: #0d0608;
-      --bg-glow-1: rgba(244, 63, 94, 0.18);
-      --bg-glow-2: rgba(251, 146, 60, 0.14);
-      --surface: rgba(28, 13, 18, 0.82);
-      --surface-solid: #1c0d12;
-      --surface-hover: rgba(44, 18, 27, 0.92);
-      --border: rgba(244, 63, 94, 0.26);
-      --border-strong: rgba(251, 113, 133, 0.6);
+    [data-theme="imperial-crimson"] {
+      --bg-base: #0b0407;
+      --bg-2: #190910;
+      --orb-1: rgba(244, 63, 94, 0.26);
+      --orb-2: rgba(251, 146, 60, 0.2);
+      --orb-3: rgba(168, 85, 247, 0.12);
+      --glass: rgba(26, 10, 17, 0.78);
+      --glass-strong: rgba(36, 14, 23, 0.94);
+      --border: rgba(251, 113, 133, 0.28);
+      --border-hi: rgba(251, 113, 133, 0.7);
       --text: #fff1f2;
-      --muted: #bfa0a8;
+      --muted: #c29ea8;
       --accent: #fb7185;
       --accent-2: #fb923c;
-      --accent-glow: rgba(244, 63, 94, 0.38);
+      --glow: rgba(244, 63, 94, 0.45);
       --bull: #22c55e;
       --bull-bg: rgba(34, 197, 94, 0.15);
       --bear: #ff3b5c;
@@ -90,450 +97,758 @@
     }
 
     /* =========================================================
-       BASE & FUTURISTIC AMBIENT BACKGROUND
+       RESET & AMBIENT CYBER CANVAS
        ========================================================= */
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% 10%, var(--bg-glow-1), transparent 42%),
-        radial-gradient(circle at 88% 85%, var(--bg-glow-2), transparent 44%),
-        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
       color: var(--text);
       min-height: 100vh;
+      overflow-x: hidden;
       line-height: 1.5;
-      padding-bottom: 84px;
-      transition: background-color 0.35s ease, color 0.35s ease;
+      padding-bottom: 92px;
+      position: relative;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 16px;
+    /* Animated Nebula Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.85;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 460px; height: 460px;
+      background: var(--orb-1);
+      top: -120px; left: -100px;
+    }
+
+    .orb-2 {
+      width: 520px; height: 520px;
+      background: var(--orb-2);
+      bottom: -150px; right: -120px;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 340px; height: 340px;
+      background: var(--orb-3);
+      top: 40%; left: 45%;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, -35px) scale(1.12); }
+    }
+
+    .font-display {
+      font-family: "Orbitron", "Inter", sans-serif;
     }
 
     /* =========================================================
-       HEADER & THEME SWITCHER
+       TOP LIVE TICKER MARQUEE
        ========================================================= */
-    header {
+    .ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.55);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      padding: 7px 0;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .ticker-track {
       display: flex;
-      justify-content: space-between;
+      gap: 28px;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .tick-item {
+      display: inline-flex;
       align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tick-sym { color: var(--muted); letter-spacing: 0.4px; }
+
+    /* =========================================================
+       TOP NAVIGATION HEADER
+       ========================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 9, 18, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 14px;
-      padding: 16px 20px;
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      margin-bottom: 18px;
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
+      cursor: pointer;
     }
 
-    .brand-orb {
+    .brand-emblem {
       width: 40px;
       height: 40px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       display: grid;
       place-items: center;
+      color: #05070e;
+      font-family: "Orbitron", sans-serif;
       font-weight: 900;
-      color: #05070d;
-      font-size: 1.05rem;
-      box-shadow: 0 0 20px var(--accent-glow);
+      font-size: 1.15rem;
+      box-shadow: 0 0 22px var(--glow);
+      position: relative;
     }
 
-    .brand h1 {
-      font-size: 1.25rem;
-      letter-spacing: 0.8px;
-      font-weight: 800;
-    }
-
-    .brand h1 span {
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    .brand-title {
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #ffffff, var(--accent), var(--accent-2));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .brand p {
-      font-size: 0.78rem;
+    .brand-sub {
+      font-size: 0.68rem;
       color: var(--muted);
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .clock-pill {
-      font-size: 0.82rem;
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .badge {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.74rem;
-      letter-spacing: 0.5px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
     }
 
-    .badge.open {
-      background: var(--bull-bg);
-      color: var(--bull);
-      border: 1px solid var(--bull);
-      box-shadow: 0 0 14px rgba(0, 229, 153, 0.25);
+    /* Desktop Nav Pills */
+    .desktop-nav {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
     }
 
-    .badge.closed {
-      background: var(--bear-bg);
-      color: var(--bear);
-      border: 1px solid var(--bear);
+    .nav-link {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-link.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05070e;
+      box-shadow: 0 4px 18px var(--glow);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--bear);
+    }
+
+    .pulse-dot.open {
+      background: var(--bull);
+      box-shadow: 0 0 10px var(--bull);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.9); opacity: 1; }
+      70% { transform: scale(1.6); opacity: 0.25; }
+      100% { transform: scale(0.9); opacity: 1; }
     }
 
     .theme-select {
-      background: var(--surface-solid);
+      background: var(--glass-strong);
       color: var(--text);
-      border: 1px solid var(--border-strong);
-      padding: 6px 12px;
+      border: 1px solid var(--border-hi);
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
       outline: none;
     }
 
     /* =========================================================
-       NAVIGATION (MULTI-PAGE ROUTING INSIDE SINGLE FILE)
+       MAIN CONTAINER & PAGE VIEWS
        ========================================================= */
-    .nav-bar {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px;
     }
 
-    .nav-btn {
-      flex: 1;
-      min-width: 140px;
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 12px 16px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.88rem;
-      letter-spacing: 0.3px;
-      transition: all 0.22s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      backdrop-filter: blur(12px);
-    }
-
-    .nav-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
-      transform: translateY(-1px);
-    }
-
-    .nav-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #05070d;
-      border-color: transparent;
-      box-shadow: 0 6px 22px var(--accent-glow);
-    }
-
-    /* =========================================================
-       PAGES & CARDS
-       ========================================================= */
-    .page {
+    .page-view {
       display: none;
-      animation: fadeSlide 0.28s ease;
+      animation: pageEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .page.active {
+    .page-view.active {
       display: block;
     }
 
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .card {
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+    /* =========================================================
+       GLASS CARDS & SHARED ELEMENTS
+       ========================================================= */
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 20px;
+      padding: 20px;
       margin-bottom: 18px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.42);
+      position: relative;
+      overflow: hidden;
     }
 
-    .card-head {
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.55;
+    }
+
+    .section-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 16px;
     }
 
-    .card-head h2 {
-      font-size: 1.08rem;
+    .section-head h2 {
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.8px;
       font-weight: 800;
-      letter-spacing: 0.4px;
     }
 
-    .pill-tag {
-      font-size: 0.74rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--accent);
-      background: rgba(255, 255, 255, 0.04);
-      font-weight: 600;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 0.83rem;
-    }
-
+    .muted { color: var(--muted); font-size: 0.84rem; }
     .bull { color: var(--bull); font-weight: 700; }
     .bear { color: var(--bear); font-weight: 700; }
 
-    /* =========================================================
-       TOP 5 MOMENTUM STOCKS TABLE
-       ========================================================= */
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      min-width: 680px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 12px 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 0.74rem;
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.6px;
     }
 
-    tbody tr:hover {
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .strike-chip {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 8px;
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04060c;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 12px;
       font-weight: 800;
-      font-size: 0.82rem;
-      letter-spacing: 0.3px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px var(--glow);
     }
 
-    .strike-chip.ce {
-      background: var(--bull-bg);
-      color: var(--bull);
-      border: 1px solid rgba(0, 229, 153, 0.4);
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
     }
 
-    .strike-chip.pe {
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border-hi);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-danger {
       background: var(--bear-bg);
       color: var(--bear);
-      border: 1px solid rgba(255, 77, 109, 0.4);
+      border: 1px solid rgba(255, 71, 105, 0.45);
+      box-shadow: none;
     }
 
-    .rank-badge {
-      display: inline-grid;
-      place-items: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #05070d;
-      font-weight: 900;
-      font-size: 0.75rem;
-      margin-right: 6px;
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.76rem;
+      border-radius: 9px;
     }
 
     /* =========================================================
-       INDEX SIGNALS GRID (NIFTY / SENSEX / BANKNIFTY)
+       PAGE 1: HOME PAGE (HERO + COMMAND TELEMETRY)
        ========================================================= */
-    .index-grid {
+    .hero {
+      padding: 34px 26px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 85% 20%, var(--orb-1), transparent 55%),
+        radial-gradient(circle at 15% 85%, var(--orb-2), transparent 55%),
+        var(--glass);
+      border: 1px solid var(--border-hi);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(1.75rem, 4.4vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      backdrop-filter: blur(14px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hi);
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin: 6px 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .engine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
     }
 
-    .idx-card {
-      background: var(--surface);
+    .engine-card {
+      background: var(--glass);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.22s ease;
+    }
+
+    .engine-card:hover {
+      border-color: var(--border-hi);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .engine-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-hi);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    /* =========================================================
+       PAGE 2: SIGNAL PAGE (INDICES + TOP 5 MOMENTUM)
+       ========================================================= */
+    .signal-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .sub-tab {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .sub-tab.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 16px var(--glow);
+    }
+
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .idx-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
       position: relative;
       overflow: hidden;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
+    .idx-card.bull-glow { border-top: 2px solid var(--bull); }
+    .idx-card.bear-glow { border-top: 2px solid var(--bear); }
+
     .idx-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
+      transform: translateY(-3px);
+      border-color: var(--border-hi);
     }
 
-    .idx-top {
+    .idx-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .idx-name {
-      font-size: 1.15rem;
+    .idx-title {
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.08rem;
       font-weight: 800;
     }
 
-    .idx-price {
+    .idx-spot {
       font-size: 1.55rem;
       font-weight: 900;
-      margin: 2px 0;
       font-variant-numeric: tabular-nums;
+      margin: 2px 0;
     }
 
-    .signal-pill {
+    .sig-badge {
       padding: 6px 12px;
       border-radius: 10px;
+      font-family: "Orbitron", sans-serif;
       font-weight: 800;
-      font-size: 0.78rem;
-      letter-spacing: 0.5px;
+      font-size: 0.74rem;
+      letter-spacing: 0.6px;
     }
 
-    .signal-pill.buy {
+    .sig-badge.ce {
       background: var(--bull-bg);
       color: var(--bull);
       border: 1px solid var(--bull);
+      box-shadow: 0 0 14px rgba(0, 240, 160, 0.25);
     }
 
-    .signal-pill.sell {
+    .sig-badge.pe {
       background: var(--bear-bg);
       color: var(--bear);
       border: 1px solid var(--bear);
+      box-shadow: 0 0 14px rgba(255, 71, 105, 0.25);
     }
 
-    .tf-box {
-      background: rgba(0, 0, 0, 0.28);
+    .tf-panel {
+      background: rgba(0, 0, 0, 0.34);
       border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 12px 14px;
       margin-bottom: 10px;
     }
 
-    .tf-title {
-      font-size: 0.72rem;
+    .tf-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.9px;
       color: var(--accent);
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 8px;
     }
 
-    .ind-row {
+    .ind-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
 
-    .ind-tag {
-      font-size: 0.75rem;
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    .ind-pill {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
     }
 
-    .ind-tag.ok {
-      border-color: rgba(0, 229, 153, 0.45);
-      color: var(--bull);
-      background: var(--bull-bg);
-    }
+    .ind-pill.bull { background: var(--bull-bg); border: 1px solid rgba(0, 240, 160, 0.35); }
+    .ind-pill.bear { background: var(--bear-bg); border: 1px solid rgba(255, 71, 105, 0.35); }
 
-    .ind-tag.down {
-      border-color: rgba(255, 77, 109, 0.45);
-      color: var(--bear);
-      background: var(--bear-bg);
-    }
-
-    .levels-grid {
+    .levels-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 8px;
+      gap: 7px;
+      margin-top: 10px;
     }
 
-    .lvl {
-      background: rgba(255, 255, 255, 0.03);
-      padding: 8px;
-      border-radius: 8px;
+    .lvl-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 8px 6px;
       text-align: center;
     }
 
-    .lvl span {
+    .lvl-box span {
       display: block;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       color: var(--muted);
       text-transform: uppercase;
+      margin-bottom: 2px;
     }
 
-    .lvl strong {
-      font-size: 0.88rem;
+    .lvl-box strong {
+      font-size: 0.86rem;
       font-variant-numeric: tabular-nums;
     }
 
+    /* Momentum Table */
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.87rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 13px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .rank-num {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05070e;
+      font-family: "Orbitron", sans-serif;
+      font-weight: 900;
+      font-size: 0.74rem;
+      margin-right: 8px;
+    }
+
+    .meter-track {
+      width: 84px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .strike-tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.3px;
+    }
+
+    .strike-tag.ce { background: var(--bull-bg); color: var(--bull); border: 1px solid rgba(0, 240, 160, 0.4); }
+    .strike-tag.pe { background: var(--bear-bg); color: var(--bear); border: 1px solid rgba(255, 71, 105, 0.4); }
+
     /* =========================================================
-       RESULTS PAGE (DAILY / WEEKLY / MONTHLY P&L)
+       PAGE 3: PROFIT ANALYSIS PAGE (CHARTS + DAY/WEEK/MONTH)
        ========================================================= */
-    .pnl-hero-grid {
+    .pnl-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
@@ -541,121 +856,140 @@
     }
 
     .pnl-card {
-      background: var(--surface);
+      background: var(--glass);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 18px;
       position: relative;
     }
 
-    .pnl-card.featured {
-      border-color: var(--border-strong);
-      box-shadow: 0 0 28px var(--accent-glow);
+    .pnl-card.glow-card {
+      border-color: var(--border-hi);
+      box-shadow: 0 0 30px var(--glow);
     }
 
-    .pnl-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .pnl-value {
-      font-size: 1.8rem;
+    .pnl-val {
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.7rem;
       font-weight: 900;
       margin: 6px 0 4px;
       font-variant-numeric: tabular-nums;
     }
 
-    .pnl-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
     }
 
-    /* =========================================================
-       FORMS & BUTTONS
-       ========================================================= */
+    .chart-box {
+      width: 100%;
+      height: 220px;
+      position: relative;
+    }
+
+    .chart-box svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Forms */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
     label {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     input, select {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 11px 12px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(0, 0, 0, 0.42);
       color: var(--text);
       font-size: 0.9rem;
       outline: none;
+      transition: border-color 0.2s;
     }
 
     input:focus, select:focus {
       border-color: var(--accent);
     }
 
-    .btn {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #05070d;
+    /* =========================================================
+       MOBILE BOTTOM DOCK NAVIGATION
+       ========================================================= */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 90;
+      background: rgba(10, 14, 26, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-hi);
+      border-radius: 20px;
+      padding: 7px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .dock-btn {
       border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.85rem;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 6px;
+      border-radius: 14px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      transition: all 0.2s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px var(--accent-glow);
+    .dock-btn .dock-ico { font-size: 1.15rem; }
+
+    .dock-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05070e;
+      box-shadow: 0 4px 16px var(--glow);
     }
 
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.76rem;
-      border-radius: 8px;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-danger {
-      background: var(--bear-bg);
-      color: var(--bear);
-      border: 1px solid rgba(255, 77, 109, 0.4);
-    }
-
+    /* Toast */
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--surface-solid);
+      top: 76px;
+      right: 16px;
+      background: var(--glass-strong);
       border: 1px solid var(--accent);
       color: var(--text);
       padding: 12px 18px;
       border-radius: 12px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
       opacity: 0;
       pointer-events: none;
-      transform: translateY(12px);
+      transform: translateY(-10px);
       transition: all 0.25s ease;
       z-index: 999;
     }
@@ -665,75 +999,211 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 600px) {
-      .levels-grid { grid-template-columns: repeat(2, 1fr); }
-      .nav-btn { min-width: 45%; font-size: 0.82rem; padding: 10px; }
-      header { padding: 14px; }
+    @media (max-width: 820px) {
+      .desktop-nav { display: none; }
+      .mobile-dock { display: grid; }
+      .charts-grid { grid-template-columns: 1fr; }
+      .hero { padding: 24px 18px; }
+      .levels-row { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- HEADER -->
-    <header>
-      <div class="brand">
-        <div class="brand-orb">Æ</div>
+  <!-- AMBIENT CYBER BACKGROUND -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- LIVE SCROLLING MARKET TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="navigate('home')">
+        <div class="brand-emblem">H</div>
         <div>
-          <h1>AETHER <span>F&O DESK</span></h1>
-          <p>NSE Top-5 Momentum • Dual-TF Index Signals • P&L Tracker</p>
+          <div class="brand-title">HRITHIK</div>
+          <div class="brand-sub">Quantum F&O Terminal</div>
         </div>
       </div>
-      <div class="header-right">
-        <span id="ist-clock" class="clock-pill">--:--:-- IST</span>
-        <span id="market-badge" class="badge closed">Checking...</span>
-        <select id="theme-switcher" class="theme-select" aria-label="Select Theme">
+
+      <!-- Desktop Individual Page Navigation -->
+      <nav class="desktop-nav">
+        <button class="nav-link active" data-page="home" onclick="navigate('home')">◈ Home</button>
+        <button class="nav-link" data-page="signals" onclick="navigate('signals')">⚡ Signal Page</button>
+        <button class="nav-link" data-page="profit" onclick="navigate('profit')">📊 Profit Analysis</button>
+      </nav>
+
+      <div class="header-controls">
+        <div class="live-pill">
+          <span id="status-dot" class="pulse-dot"></span>
+          <span id="ist-clock">--:--:--</span>
+        </div>
+        <select id="theme-select" class="theme-select" aria-label="Theme">
           <option value="royal-gold">Royal Gold</option>
           <option value="nebula-violet">Nebula Violet</option>
-          <option value="emerald-cyber">Emerald Cyber</option>
-          <option value="crimson-sovereign">Crimson Sovereign</option>
+          <option value="quantum-emerald">Quantum Emerald</option>
+          <option value="imperial-crimson">Imperial Crimson</option>
         </select>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- PAGE NAVIGATION -->
-    <nav class="nav-bar">
-      <button class="nav-btn active" data-page="stocks" onclick="goToPage('stocks')">
-        ⚡ Top 5 Momentum (1 OTM)
-      </button>
-      <button class="nav-btn" data-page="indices" onclick="goToPage('indices')">
-        📡 Index Signals (15m / 5m)
-      </button>
-      <button class="nav-btn" data-page="results" onclick="goToPage('results')">
-        🏆 Results & P&L Page
-      </button>
-      <button class="nav-btn" data-page="calculator" onclick="goToPage('calculator')">
-        🧮 Risk & R:R Calc
-      </button>
-    </nav>
-
+  <div class="container">
     <!-- =========================================================
-         PAGE 1: NSE TOP 5 MOMENTUM STOCKS WITH 1 OTM STRIKE
+         INDIVIDUAL PAGE 1: HOME PAGE (#home)
          ========================================================= -->
-    <main id="page-stocks" class="page active">
-      <div class="card">
-        <div class="card-head">
+    <section id="page-home" class="page-view active">
+      <div class="hero">
+        <div class="hero-eyebrow">
+          <span>●</span> NSE FUTURES & OPTIONS COMMAND CENTER
+        </div>
+        <h1>WELCOME TO <span>HRITHIK</span><br />PRECISION OPTIONS DESK</h1>
+        <p>
+          Built for disciplined intraday execution — combining NSE Top-5 Momentum 1-OTM strike selection,
+          15-min VWAP + ADX + Supertrend index confluence with 5-min high R:R entries, and real-time Day, Week & Month profit analytics.
+        </p>
+        <div class="hero-actions">
+          <button class="btn" onclick="navigate('signals')">⚡ Open Signal Page</button>
+          <button class="btn btn-outline" onclick="navigate('profit')">📊 Open Profit Analysis</button>
+        </div>
+      </div>
+
+      <!-- Command Telemetry KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Today's Net Profit</div>
+          <div class="kpi-val" id="home-day-pnl">₹0</div>
+          <div class="muted" id="home-day-sub">Synced with Profit Analysis</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Monthly Net Profit</div>
+          <div class="kpi-val" id="home-month-pnl">₹0</div>
+          <div class="muted" id="home-winrate-sub">Win Rate: 0%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Top Momentum Leader</div>
+          <div class="kpi-val bull" id="home-top-stock">TRENT</div>
+          <div class="muted" id="home-top-strike">1 OTM Strike Ready</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">NSE Session Status</div>
+          <div class="kpi-val" id="home-market-state" style="font-size:1.25rem;">CHECKING</div>
+          <div class="muted">09:15 AM – 03:30 PM IST</div>
+        </div>
+      </div>
+
+      <!-- Two Core Engines Overview -->
+      <div class="engine-grid">
+        <div class="engine-card">
           <div>
-            <h2>NSE Top 5 Momentum Stocks — 1 OTM Strike</h2>
-            <p class="muted">Auto-calculates 1 OTM CE (Bullish) or 1 OTM PE (Bearish) based on Spot LTP & strike step</p>
+            <div class="engine-icon">⚡</div>
+            <h3 class="font-display" style="font-size:1.02rem; margin-bottom:6px;">NSE TOP-5 MOMENTUM (1 OTM)</h3>
+            <p class="muted">
+              Automatically ranks the top 5 moving NSE F&O stocks of the day and locks onto the exact 1 OTM Call (CE) or Put (PE) strike with pre-defined Stop-Loss and high R:R targets.
+            </p>
           </div>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <span class="pill-tag" id="feed-status">Sample Feed • API Ready</span>
-            <button class="btn btn-sm btn-ghost" onclick="simulateTick()">↻ Refresh Tick</button>
-          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigate('signals', 'stocks')">View Top 5 Stocks →</button>
         </div>
 
+        <div class="engine-card">
+          <div>
+            <div class="engine-icon">📡</div>
+            <h3 class="font-display" style="font-size:1.02rem; margin-bottom:6px;">INDEX 15m / 5m CONFLUENCE</h3>
+            <p class="muted">
+              Tracks NIFTY 50, SENSEX & BANKNIFTY using 15-min VWAP + ADX + Supertrend trend confirmation paired with razor-sharp 5-min entry setups (R:R ≥ 1:2).
+            </p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigate('signals', 'indices')">View Index Signals →</button>
+        </div>
+
+        <div class="engine-card">
+          <div>
+            <div class="engine-icon">🏆</div>
+            <h3 class="font-display" style="font-size:1.02rem; margin-bottom:6px;">PROFIT ANALYSIS ENGINE</h3>
+            <p class="muted">
+              Track your exact overall profit for the Current Day, Current Week, and Current Month with a visual equity curve, win-rate tracker, and persistent trade ledger.
+            </p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigate('profit')">Open Profit Analysis →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INDIVIDUAL PAGE 2: SIGNAL PAGE (#signals)
+         ========================================================= -->
+    <section id="page-signals" class="page-view">
+      <div class="section-head">
+        <div>
+          <h2>LIVE F&O SIGNAL MATRIX</h2>
+          <p class="muted">15m Bias + 5m Entry Index Setups & Top 5 NSE Momentum 1-OTM Strikes</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="simulateTick()">↻ Refresh Tick</button>
+          <button class="btn btn-sm" onclick="toggleCalc()">🧮 R:R Calc</button>
+        </div>
+      </div>
+
+      <!-- Optional Slide-Down Risk Calculator -->
+      <div id="calc-drawer" class="glass-card" style="display:none;">
+        <div class="section-head" style="margin-bottom:12px;">
+          <h2>QUICK OPTION RISK & R:R CALCULATOR</h2>
+          <button class="btn btn-outline btn-sm" onclick="toggleCalc()">✕ Close</button>
+        </div>
+        <div class="form-grid">
+          <div><label>Entry (₹)</label><input type="number" id="c-entry" value="140" /></div>
+          <div><label>Stop-Loss (₹)</label><input type="number" id="c-sl" value="120" /></div>
+          <div><label>Target (₹)</label><input type="number" id="c-tgt" value="190" /></div>
+          <div><label>Quantity (Lot × Lots)</label><input type="number" id="c-qty" value="75" /></div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <button class="btn btn-sm" onclick="calcRisk()">Calculate</button>
+          <div style="display:flex; gap:18px; flex-wrap:wrap; font-size:0.9rem;">
+            <span>Max Risk: <strong class="bear" id="out-risk">₹1,500</strong></span>
+            <span>Target Profit: <strong class="bull" id="out-reward">₹3,750</strong></span>
+            <span>R:R: <strong style="color:var(--accent);" id="out-rr">1 : 2.50</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="signal-tabs">
+        <button class="sub-tab active" data-filter="all" onclick="filterSignals('all')">All Signals</button>
+        <button class="sub-tab" data-filter="indices" onclick="filterSignals('indices')">NIFTY / SENSEX / BANKNIFTY (15m/5m)</button>
+        <button class="sub-tab" data-filter="stocks" onclick="filterSignals('stocks')">Top 5 NSE Momentum (1 OTM)</button>
+      </div>
+
+      <!-- INDEX SIGNALS BLOCK -->
+      <div id="block-indices">
+        <div class="section-head" style="margin-bottom:12px;">
+          <h2 style="font-size:0.92rem; color:var(--accent);">📡 INDEX CONFLUENCE — 15m (VWAP + ADX + SUPERTREND) → 5m ENTRY</h2>
+          <span class="chip">High R:R Setups</span>
+        </div>
+        <div class="index-grid" id="indices-grid"></div>
+      </div>
+
+      <!-- TOP 5 MOMENTUM STOCKS BLOCK -->
+      <div id="block-stocks" class="glass-card">
+        <div class="section-head">
+          <div>
+            <h2>⚡ NSE TOP 5 MOMENTUM STOCKS — 1 OTM STRIKE</h2>
+            <p class="muted">Sorted by strongest intraday % move • Auto 1-OTM CE (Bull) / PE (Bear)</p>
+          </div>
+          <span class="chip">Sample Feed • API Ready</span>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Rank & Stock</th>
                 <th>Spot LTP (₹)</th>
-                <th>Day Chg</th>
+                <th>Momentum</th>
                 <th>1 OTM Strike</th>
                 <th>Option Entry / SL / Tgt</th>
                 <th>R:R</th>
@@ -744,58 +1214,68 @@
           </table>
         </div>
       </div>
-    </main>
+    </section>
 
     <!-- =========================================================
-         PAGE 2: NIFTY, SENSEX, BANKNIFTY SIGNALS (15m + 5m)
+         INDIVIDUAL PAGE 3: PROFIT ANALYSIS PAGE (#profit)
          ========================================================= -->
-    <main id="page-indices" class="page">
-      <div class="card" style="margin-bottom: 16px;">
-        <div class="card-head" style="margin-bottom:0; padding-bottom:0; border:none;">
-          <div>
-            <h2>NIFTY • SENSEX • BANKNIFTY Confluence Engine</h2>
-            <p class="muted">15-Min Analysis (VWAP + ADX + Supertrend) → 5-Min Entry Setup with High R:R (≥ 1:2)</p>
-          </div>
-          <span class="pill-tag">15m Bias + 5m Entry</span>
+    <section id="page-profit" class="page-view">
+      <div class="section-head">
+        <div>
+          <h2>PROFIT ANALYSIS & PERFORMANCE</h2>
+          <p class="muted">Overall Profit for Current Day, Current Week & Current Month</p>
+        </div>
+        <span class="chip" id="analysis-badge">0 Trades Logged</span>
+      </div>
+
+      <!-- Day / Week / Month Hero Cards -->
+      <div class="pnl-grid">
+        <div class="pnl-card glow-card">
+          <div class="kpi-label">Overall Profit — Current Day</div>
+          <div class="pnl-val" id="pnl-day">₹0</div>
+          <div class="muted" id="pnl-day-meta">0 trades today</div>
+        </div>
+        <div class="pnl-card">
+          <div class="kpi-label">Overall Profit — Current Week</div>
+          <div class="pnl-val" id="pnl-week">₹0</div>
+          <div class="muted" id="pnl-week-meta">0 trades this week</div>
+        </div>
+        <div class="pnl-card">
+          <div class="kpi-label">Overall Profit — Current Month</div>
+          <div class="pnl-val" id="pnl-month">₹0</div>
+          <div class="muted" id="pnl-month-meta">0 trades this month</div>
+        </div>
+        <div class="pnl-card">
+          <div class="kpi-label">Win Rate & Profit Factor</div>
+          <div class="pnl-val" id="pnl-winrate" style="color:var(--accent);">0%</div>
+          <div class="muted" id="pnl-winrate-meta">0W / 0L • PF 0.00</div>
         </div>
       </div>
 
-      <div class="index-grid" id="indices-grid"></div>
-    </main>
+      <!-- Visual Analytics Charts -->
+      <div class="charts-grid">
+        <div class="glass-card" style="margin-bottom:0;">
+          <div class="section-head" style="margin-bottom:10px;">
+            <h2 style="font-size:0.9rem;">CUMULATIVE EQUITY CURVE</h2>
+            <span class="muted" id="equity-total">Net: ₹0</span>
+          </div>
+          <div class="chart-box" id="equity-chart"></div>
+        </div>
 
-    <!-- =========================================================
-         PAGE 3: SEPARATE RESULTS PAGE (DAY / WEEK / MONTH P&L)
-         ========================================================= -->
-    <main id="page-results" class="page">
-      <!-- Overall Profit Hero Cards -->
-      <div class="pnl-hero-grid">
-        <div class="pnl-card featured">
-          <div class="pnl-label">Overall Profit — Current Day</div>
-          <div class="pnl-value" id="pnl-day">₹0</div>
-          <div class="pnl-sub" id="pnl-day-meta">0 trades today</div>
-        </div>
-        <div class="pnl-card">
-          <div class="pnl-label">Overall Profit — Current Week</div>
-          <div class="pnl-value" id="pnl-week">₹0</div>
-          <div class="pnl-sub" id="pnl-week-meta">0 trades this week</div>
-        </div>
-        <div class="pnl-card">
-          <div class="pnl-label">Overall Profit — Current Month</div>
-          <div class="pnl-value" id="pnl-month">₹0</div>
-          <div class="pnl-sub" id="pnl-month-meta">0 trades this month</div>
-        </div>
-        <div class="pnl-card">
-          <div class="pnl-label">Overall Win Rate</div>
-          <div class="pnl-value" id="pnl-winrate" style="color: var(--accent);">0%</div>
-          <div class="pnl-sub" id="pnl-winrate-meta">0W / 0L logged</div>
+        <div class="glass-card" style="margin-bottom:0;">
+          <div class="section-head" style="margin-bottom:10px;">
+            <h2 style="font-size:0.9rem;">DAY / WEEK / MONTH COMPARISON</h2>
+            <span class="muted">INR (₹)</span>
+          </div>
+          <div class="chart-box" id="period-chart"></div>
         </div>
       </div>
 
       <!-- Log New Trade Form -->
-      <div class="card">
-        <div class="card-head">
-          <h2>Log Completed Trade</h2>
-          <span class="muted">Saved automatically in your browser</span>
+      <div class="glass-card" style="margin-top:18px;">
+        <div class="section-head">
+          <h2>LOG COMPLETED TRADE</h2>
+          <span class="muted">Auto-saved locally on your device</span>
         </div>
         <div class="form-grid">
           <div>
@@ -804,7 +1284,7 @@
           </div>
           <div>
             <label for="log-symbol">Instrument / Strike</label>
-            <input type="text" id="log-symbol" placeholder="e.g. NIFTY 24200 CE" />
+            <input type="text" id="log-symbol" placeholder="e.g. NIFTY 24250 CE" />
           </div>
           <div>
             <label for="log-segment">Segment</label>
@@ -815,25 +1295,29 @@
           </div>
           <div>
             <label for="log-rr">R:R Achieved</label>
-            <input type="text" id="log-rr" placeholder="e.g. 1:2.5" value="1:2.2" />
+            <input type="text" id="log-rr" value="1:2.5" />
           </div>
           <div>
             <label for="log-pnl">Net Profit / Loss (₹)</label>
-            <input type="number" id="log-pnl" placeholder="e.g. 3200 or -1200" />
+            <input type="number" id="log-pnl" placeholder="e.g. 3500 or -1200" />
           </div>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn" onclick="addManualTrade()">+ Save to Results</button>
-          <button class="btn btn-ghost" onclick="resetDemoTrades()">Load Sample Results</button>
-          <button class="btn btn-danger" onclick="clearAllTrades()">Clear All</button>
+          <button class="btn btn-sm" onclick="addTrade()">+ Save Trade</button>
+          <button class="btn btn-outline btn-sm" onclick="restoreSampleTrades()">Load Sample Data</button>
+          <button class="btn btn-danger btn-sm" onclick="clearTrades()">Clear All</button>
         </div>
       </div>
 
       <!-- Trade Ledger -->
-      <div class="card">
-        <div class="card-head">
-          <h2>Trade Results Ledger</h2>
-          <span class="pill-tag" id="ledger-count">0 Entries</span>
+      <div class="glass-card">
+        <div class="section-head">
+          <h2>TRADE LEDGER</h2>
+          <select id="ledger-filter" class="theme-select" onchange="renderProfitAnalysis()">
+            <option value="all">All Segments</option>
+            <option value="F&O Stock">F&O Stock (1 OTM)</option>
+            <option value="Index Signal">Index Signal (15m/5m)</option>
+          </select>
         </div>
         <div class="table-wrap">
           <table>
@@ -844,168 +1328,239 @@
                 <th>Segment</th>
                 <th>R:R</th>
                 <th>Net P&L (₹)</th>
-                <th>Remove</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody id="ledger-body"></tbody>
           </table>
         </div>
       </div>
-    </main>
-
-    <!-- =========================================================
-         PAGE 4: QUICK RISK & R:R CALCULATOR
-         ========================================================= -->
-    <main id="page-calculator" class="page">
-      <div class="card">
-        <div class="card-head">
-          <h2>Option Position & R:R Calculator</h2>
-          <span class="pill-tag">Strict Risk Control</span>
-        </div>
-        <div class="form-grid">
-          <div>
-            <label for="c-entry">Option Entry (₹)</label>
-            <input type="number" id="c-entry" value="140" />
-          </div>
-          <div>
-            <label for="c-sl">Stop-Loss (₹)</label>
-            <input type="number" id="c-sl" value="120" />
-          </div>
-          <div>
-            <label for="c-tgt">Target (₹)</label>
-            <input type="number" id="c-tgt" value="190" />
-          </div>
-          <div>
-            <label for="c-qty">Total Quantity (Lot × Lots)</label>
-            <input type="number" id="c-qty" value="75" />
-          </div>
-        </div>
-        <button class="btn" onclick="calcRisk()">Calculate Setup</button>
-
-        <div class="pnl-hero-grid" style="margin-top: 16px; margin-bottom: 0;">
-          <div class="pnl-card">
-            <div class="pnl-label">Max Risk</div>
-            <div class="pnl-value bear" id="out-risk">₹1,500</div>
-          </div>
-          <div class="pnl-card">
-            <div class="pnl-label">Target Profit</div>
-            <div class="pnl-value bull" id="out-reward">₹3,750</div>
-          </div>
-          <div class="pnl-card">
-            <div class="pnl-label">Risk : Reward</div>
-            <div class="pnl-value" id="out-rr" style="color: var(--accent);">1 : 2.50</div>
-          </div>
-        </div>
-      </div>
-    </main>
+    </section>
   </div>
 
-  <div id="toast" class="toast">Saved!</div>
+  <!-- MOBILE BOTTOM DOCK -->
+  <nav class="mobile-dock">
+    <button class="dock-btn active" data-page="home" onclick="navigate('home')">
+      <span class="dock-ico">◈</span>
+      <span>Home</span>
+    </button>
+    <button class="dock-btn" data-page="signals" onclick="navigate('signals')">
+      <span class="dock-ico">⚡</span>
+      <span>Signals</span>
+    </button>
+    <button class="dock-btn" data-page="profit" onclick="navigate('profit')">
+      <span class="dock-ico">📊</span>
+      <span>Profit</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast">Updated!</div>
 
   <script>
     /* =========================================================
-       1. CONFIGURATION (PLUG YOUR LIVE WORKER URL LATER HERE)
+       1. THEME SYSTEM
        ========================================================= */
-    const LIVE_API_ENDPOINT = ""; // Leave empty for built-in sample engine
-
-    /* =========================================================
-       2. THEME SWITCHER (PERSISTENT)
-       ========================================================= */
-    const themeSelect = document.getElementById("theme-switcher");
-    const savedTheme = localStorage.getItem("aether_theme") || "royal-gold";
+    const themeSelect = document.getElementById("theme-select");
+    const savedTheme = localStorage.getItem("hrithik_theme") || "royal-gold";
     document.documentElement.setAttribute("data-theme", savedTheme);
     themeSelect.value = savedTheme;
 
     themeSelect.addEventListener("change", (e) => {
       document.documentElement.setAttribute("data-theme", e.target.value);
-      localStorage.setItem("aether_theme", e.target.value);
-      showToast("Theme updated: " + e.target.options[e.target.selectedIndex].text);
+      localStorage.setItem("hrithik_theme", e.target.value);
+      showToast("Theme: " + e.target.options[e.target.selectedIndex].text);
     });
 
     /* =========================================================
-       3. MULTI-PAGE ROUTER (SEPARATE HASH PAGES: #stocks, #indices, #results)
+       2. INDIVIDUAL PAGE ROUTER (#home, #signals, #profit)
        ========================================================= */
-    function goToPage(pageName) {
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    function navigate(page, signalSubFilter = null) {
+      document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-link, .dock-btn").forEach(b => b.classList.remove("active"));
 
-      const targetPage = document.getElementById("page-" + pageName);
-      const targetBtn = document.querySelector(`.nav-btn[data-page="${pageName}"]`);
-      if (targetPage && targetBtn) {
-        targetPage.classList.add("active");
-        targetBtn.classList.add("active");
-        window.location.hash = pageName;
+      const target = document.getElementById("page-" + page);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(`[data-page="${page}"]`).forEach(b => b.classList.add("active"));
+      window.location.hash = page;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (page === "signals" && signalSubFilter) {
+        filterSignals(signalSubFilter);
       }
-      if (pageName === "results") renderResults();
+      if (page === "profit" || page === "home") {
+        renderProfitAnalysis();
+      }
     }
 
-    function syncFromHash() {
-      const hash = window.location.hash.replace("#", "");
-      const valid = ["stocks", "indices", "results", "calculator"];
-      goToPage(valid.includes(hash) ? hash : "stocks");
+    function syncHash() {
+      const h = window.location.hash.replace("#", "");
+      const valid = ["home", "signals", "profit"];
+      navigate(valid.includes(h) ? h : "home");
     }
-    window.addEventListener("hashchange", syncFromHash);
+    window.addEventListener("hashchange", syncHash);
 
     /* =========================================================
-       4. LIVE IST CLOCK & NSE MARKET STATUS
+       3. LIVE IST CLOCK & NSE MARKET SESSION
        ========================================================= */
     function updateClock() {
       const now = new Date();
       const ist = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
-      document.getElementById("ist-clock").textContent =
-        ist.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }) + " IST";
+      const str = ist.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+      document.getElementById("ist-clock").textContent = str;
 
       const day = ist.getDay();
       const mins = ist.getHours() * 60 + ist.getMinutes();
-      const open = day >= 1 && day <= 5 && mins >= (9 * 60 + 15) && mins <= (15 * 60 + 30);
+      const isOpen = day >= 1 && day <= 5 && mins >= (9 * 60 + 15) && mins <= (15 * 60 + 30);
 
-      const badge = document.getElementById("market-badge");
-      badge.textContent = open ? "NSE LIVE" : "MARKET CLOSED";
-      badge.className = "badge " + (open ? "open" : "closed");
+      const dot = document.getElementById("status-dot");
+      dot.className = "pulse-dot " + (isOpen ? "open" : "");
+
+      const homeState = document.getElementById("home-market-state");
+      if (homeState) {
+        homeState.textContent = isOpen ? "NSE LIVE" : "CLOSED";
+        homeState.style.color = isOpen ? "var(--bull)" : "var(--bear)";
+      }
     }
 
     /* =========================================================
-       5. TOP 5 MOMENTUM STOCKS ENGINE WITH AUTO 1 OTM STRIKE
+       4. DATA ENGINE: TOP 5 MOMENTUM STOCKS & INDEX SIGNALS
        ========================================================= */
     let momentumStocks = [
-      { symbol: "TRENT", spot: 6842, step: 100, chg: 3.85, optPrice: 148, sl: 128, tgt: 196 },
-      { symbol: "BEL", spot: 314.5, step: 5, chg: 3.12, optPrice: 9.4, sl: 7.9, tgt: 13.0 },
-      { symbol: "TATAMOTORS", spot: 812.4, step: 10, chg: -2.74, optPrice: 24.5, sl: 20.5, tgt: 34.5 },
-      { symbol: "RELIANCE", spot: 1318.0, step: 20, chg: 2.35, optPrice: 31.2, sl: 26.2, tgt: 43.2 },
-      { symbol: "INFY", spot: 1844.0, step: 20, chg: -1.98, optPrice: 38.0, sl: 32.0, tgt: 52.0 }
+      { symbol: "TRENT", spot: 6842.0, step: 100, chg: 3.92, opt: 148.0, sl: 128.0, tgt: 198.0 },
+      { symbol: "BEL", spot: 314.8, step: 5, chg: 3.18, opt: 9.5, sl: 8.0, tgt: 13.2 },
+      { symbol: "TATAMOTORS", spot: 811.5, step: 10, chg: -2.84, opt: 24.5, sl: 20.5, tgt: 34.5 },
+      { symbol: "RELIANCE", spot: 1319.0, step: 20, chg: 2.41, opt: 31.0, sl: 26.0, tgt: 43.5 },
+      { symbol: "INFY", spot: 1842.0, step: 20, chg: -2.05, opt: 38.0, sl: 32.0, tgt: 53.0 }
     ];
 
-    function getOneOTM(spot, step, isBullish) {
+    const indexSignals = [
+      {
+        name: "NIFTY 50", exchange: "NSE", spot: 24188.50, step: 50, chg: "+0.74%", bias: "BULLISH",
+        tf15: { vwap: "Above VWAP", adx: "ADX 31.8", st: "Supertrend BUY" },
+        tf5: "5m Pullback to VWAP + Bullish Engulfing breakout",
+        entry: 132, sl: 112, tgt: 182
+      },
+      {
+        name: "SENSEX", exchange: "BSE", spot: 79652.10, step: 100, chg: "+0.63%", bias: "BULLISH",
+        tf15: { vwap: "Above VWAP", adx: "ADX 29.1", st: "Supertrend BUY" },
+        tf5: "5m Opening Range High breakout with volume surge",
+        entry: 245, sl: 210, tgt: 332
+      },
+      {
+        name: "BANKNIFTY", exchange: "NSE", spot: 51810.00, step: 100, chg: "-0.51%", bias: "BEARISH",
+        tf15: { vwap: "Below VWAP", adx: "ADX 28.2", st: "Supertrend SELL" },
+        tf5: "5m VWAP rejection + Lower-High breakdown confirmed",
+        entry: 210, sl: 180, tgt: 285
+      }
+    ];
+
+    function getOneOTM(spot, step, isBull) {
       const atm = Math.round(spot / step) * step;
-      const strike = isBullish ? atm + step : atm - step;
-      return { strike, type: isBullish ? "CE" : "PE" };
+      return { strike: isBull ? atm + step : atm - step, type: isBull ? "CE" : "PE" };
     }
 
-    function renderMomentumStocks() {
-      // Sort by absolute % momentum descending and take Top 5
-      const top5 = [...momentumStocks]
-        .sort((a, b) => Math.abs(b.chg) - Math.abs(a.chg))
-        .slice(0, 5);
+    function renderTicker() {
+      const items = [
+        ...indexSignals.map(i => ({ sym: i.name, price: i.spot.toLocaleString("en-IN"), chg: i.chg, bull: i.bias === "BULLISH" })),
+        ...momentumStocks.map(s => ({ sym: s.symbol, price: "₹" + s.spot.toFixed(1), chg: (s.chg >= 0 ? "+" : "") + s.chg.toFixed(2) + "%", bull: s.chg >= 0 }))
+      ];
+      const html = items.map(it => `
+        <span class="tick-item">
+          <span class="tick-sym">${it.sym}</span>
+          <span>${it.price}</span>
+          <span class="${it.bull ? "bull" : "bear"}">${it.chg}</span>
+        </span>
+      `).join("");
+      document.getElementById("ticker-track").innerHTML = html + html;
+    }
 
-      const tbody = document.getElementById("momentum-body");
-      tbody.innerHTML = top5.map((s, idx) => {
+    function renderSignals() {
+      // 1. Index Cards
+      document.getElementById("indices-grid").innerHTML = indexSignals.map(idx => {
+        const isBull = idx.bias === "BULLISH";
+        const otm = getOneOTM(idx.spot, idx.step, isBull);
+        const rr = ((idx.tgt - idx.entry) / Math.max(1, idx.entry - idx.sl)).toFixed(2);
+        const contract = `${idx.name} ${otm.strike} ${otm.type}`;
+        const cls = isBull ? "bull" : "bear";
+
+        return `
+          <div class="idx-card ${isBull ? "bull-glow" : "bear-glow"}">
+            <div class="idx-head">
+              <div>
+                <div class="idx-title">${idx.name} <span class="muted" style="font-size:0.72rem;">${idx.exchange}</span></div>
+                <div class="idx-spot">${idx.spot.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
+                <div class="${cls}" style="font-size:0.84rem;">${idx.chg}</div>
+              </div>
+              <span class="sig-badge ${otm.type.toLowerCase()}">${isBull ? "BUY CE" : "BUY PE"}</span>
+            </div>
+
+            <div class="tf-panel">
+              <div class="tf-label">
+                <span>15-Min Analysis</span>
+                <span class="${cls}">3/3 CONFIRMED</span>
+              </div>
+              <div class="ind-pills">
+                <span class="ind-pill ${cls}">✓ ${idx.tf15.vwap}</span>
+                <span class="ind-pill ${cls}">✓ ${idx.tf15.adx}</span>
+                <span class="ind-pill ${cls}">✓ ${idx.tf15.st}</span>
+              </div>
+            </div>
+
+            <div class="tf-panel">
+              <div class="tf-label">
+                <span>5-Min Entry Setup</span>
+                <span>${otm.strike} ${otm.type} (1 OTM)</span>
+              </div>
+              <p class="muted" style="font-size:0.8rem;">${idx.tf5}</p>
+              <div class="levels-row">
+                <div class="lvl-box"><span>Entry</span><strong>₹${idx.entry}</strong></div>
+                <div class="lvl-box"><span>SL</span><strong class="bear">₹${idx.sl}</strong></div>
+                <div class="lvl-box"><span>Target</span><strong class="bull">₹${idx.tgt}</strong></div>
+                <div class="lvl-box"><span>R:R</span><strong style="color:var(--accent);">1:${rr}</strong></div>
+              </div>
+            </div>
+
+            <button class="btn btn-sm" style="width:100%;" onclick="prefillTrade('${contract}', 'Index Signal', '1:${rr}')">
+              Log ${otm.strike} ${otm.type} to Profit Analysis →
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      // 2. Top 5 Momentum Stocks
+      const top5 = [...momentumStocks].sort((a, b) => Math.abs(b.chg) - Math.abs(a.chg)).slice(0, 5);
+      const leader = top5[0];
+      const leaderOtm = getOneOTM(leader.spot, leader.step, leader.chg >= 0);
+      document.getElementById("home-top-stock").textContent = leader.symbol;
+      document.getElementById("home-top-stock").className = "kpi-val " + (leader.chg >= 0 ? "bull" : "bear");
+      document.getElementById("home-top-strike").textContent = `${leader.chg >= 0 ? "+" : ""}${leader.chg.toFixed(2)}% • ${leaderOtm.strike} ${leaderOtm.type} (1 OTM)`;
+
+      document.getElementById("momentum-body").innerHTML = top5.map((s, i) => {
         const isBull = s.chg >= 0;
         const otm = getOneOTM(s.spot, s.step, isBull);
-        const rr = ((s.tgt - s.optPrice) / Math.max(0.1, s.optPrice - s.sl)).toFixed(2);
-        const contractName = `${s.symbol} ${otm.strike} ${otm.type}`;
+        const rr = ((s.tgt - s.opt) / Math.max(0.1, s.opt - s.sl)).toFixed(2);
+        const strength = Math.min(100, Math.round(Math.abs(s.chg) * 22));
+        const contract = `${s.symbol} ${otm.strike} ${otm.type}`;
+
         return `
           <tr>
-            <td><span class="rank-badge">${idx + 1}</span><strong>${s.symbol}</strong></td>
+            <td><span class="rank-num">${i + 1}</span><strong>${s.symbol}</strong></td>
             <td>₹${s.spot.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-            <td class="${isBull ? "bull" : "bear"}">${isBull ? "+" : ""}${s.chg.toFixed(2)}%</td>
-            <td><span class="strike-chip ${otm.type.toLowerCase()}">${otm.strike} ${otm.type} (1 OTM)</span></td>
             <td>
-              <strong>₹${s.optPrice.toFixed(1)}</strong>
+              <span class="${isBull ? "bull" : "bear"}">${isBull ? "+" : ""}${s.chg.toFixed(2)}%</span>
+              <div class="meter-track">
+                <div class="meter-fill" style="width:${strength}%; background:${isBull ? "var(--bull)" : "var(--bear)"};"></div>
+              </div>
+            </td>
+            <td><span class="strike-tag ${otm.type.toLowerCase()}">${otm.strike} ${otm.type} (1 OTM)</span></td>
+            <td>
+              <strong>₹${s.opt.toFixed(1)}</strong>
               <span class="muted"> | SL ₹${s.sl.toFixed(1)} | Tgt ₹${s.tgt.toFixed(1)}</span>
             </td>
-            <td><strong style="color:var(--accent)">1 : ${rr}</strong></td>
+            <td><strong style="color:var(--accent);">1 : ${rr}</strong></td>
             <td>
-              <button class="btn btn-sm btn-ghost" onclick="prefillTrade('${contractName}', 'F&O Stock', '1:${rr}')">
+              <button class="btn btn-outline btn-sm" onclick="prefillTrade('${contract}', 'F&O Stock', '1:${rr}')">
                 Log Trade
               </button>
             </td>
@@ -1014,320 +1569,313 @@
       }).join("");
     }
 
+    function filterSignals(type) {
+      document.querySelectorAll(".sub-tab").forEach(t => t.classList.remove("active"));
+      const activeTab = document.querySelector(`.sub-tab[data-filter="${type}"]`);
+      if (activeTab) activeTab.classList.add("active");
+
+      document.getElementById("block-indices").style.display = (type === "all" || type === "indices") ? "block" : "none";
+      document.getElementById("block-stocks").style.display = (type === "all" || type === "stocks") ? "block" : "none";
+    }
+
     function simulateTick() {
       momentumStocks = momentumStocks.map(s => {
-        const drift = (Math.random() - 0.48) * 0.4;
-        const newChg = +(s.chg + drift).toFixed(2);
-        const newSpot = +(s.spot * (1 + drift / 100)).toFixed(2);
-        return { ...s, chg: newChg, spot: newSpot };
+        const d = (Math.random() - 0.48) * 0.45;
+        return { ...s, chg: +(s.chg + d).toFixed(2), spot: +(s.spot * (1 + d / 100)).toFixed(2) };
       });
-      renderMomentumStocks();
-      showToast("Updated momentum tick & recalculated 1 OTM strikes");
+      renderSignals();
+      renderTicker();
+      showToast("Tick refreshed & 1-OTM strikes updated");
+    }
+
+    function toggleCalc() {
+      const el = document.getElementById("calc-drawer");
+      el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+
+    function calcRisk() {
+      const e = parseFloat(document.getElementById("c-entry").value) || 0;
+      const s = parseFloat(document.getElementById("c-sl").value) || 0;
+      const t = parseFloat(document.getElementById("c-tgt").value) || 0;
+      const q = parseFloat(document.getElementById("c-qty").value) || 0;
+      const risk = Math.abs(e - s) * q;
+      const rew = Math.abs(t - e) * q;
+      const rr = risk > 0 ? (rew / risk).toFixed(2) : "0.00";
+      document.getElementById("out-risk").textContent = "₹" + risk.toLocaleString("en-IN");
+      document.getElementById("out-reward").textContent = "₹" + rew.toLocaleString("en-IN");
+      document.getElementById("out-rr").textContent = "1 : " + rr;
     }
 
     /* =========================================================
-       6. INDEX SIGNALS ENGINE (NIFTY, SENSEX, BANKNIFTY)
-          15-MIN ANALYSIS (VWAP + ADX + SUPERTREND) -> 5-MIN ENTRY
+       5. PROFIT ANALYSIS ENGINE (DAY / WEEK / MONTH + SVG CHARTS)
        ========================================================= */
-    const indexSignals = [
-      {
-        name: "NIFTY 50",
-        exchange: "NSE",
-        spot: 24185.50,
-        step: 50,
-        chg: "+0.72%",
-        bias: "BULLISH",
-        tf15: { vwap: "Above VWAP", adx: "ADX 31.4 (Strong)", supertrend: "Supertrend BUY" },
-        tf5: "5m Pullback to VWAP + Bullish Engulfing confirmed",
-        entry: 132,
-        sl: 112,
-        target: 182
-      },
-      {
-        name: "SENSEX",
-        exchange: "BSE",
-        spot: 79640.20,
-        step: 100,
-        chg: "+0.61%",
-        bias: "BULLISH",
-        tf15: { vwap: "Above VWAP", adx: "ADX 28.9 (Trending)", supertrend: "Supertrend BUY" },
-        tf5: "5m Breakout above Opening Range High with Volume",
-        entry: 245,
-        sl: 210,
-        target: 330
-      },
-      {
-        name: "BANKNIFTY",
-        exchange: "NSE",
-        spot: 51820.00,
-        step: 100,
-        chg: "-0.48%",
-        bias: "BEARISH",
-        tf15: { vwap: "Below VWAP", adx: "ADX 27.6 (Strong)", supertrend: "Supertrend SELL" },
-        tf5: "5m Rejection from VWAP + Lower High Breakdown",
-        entry: 210,
-        sl: 180,
-        target: 285
-      }
-    ];
+    const STORE_KEY = "hrithik_fo_trades_v3";
 
-    function renderIndexSignals() {
-      const grid = document.getElementById("indices-grid");
-      grid.innerHTML = indexSignals.map(idx => {
-        const isBull = idx.bias === "BULLISH";
-        const otm = getOneOTM(idx.spot, idx.step, isBull);
-        const rr = ((idx.target - idx.entry) / Math.max(1, idx.entry - idx.sl)).toFixed(2);
-        const contract = `${idx.name} ${otm.strike} ${otm.type}`;
-        const tagClass = isBull ? "ok" : "down";
-
-        return `
-          <div class="idx-card">
-            <div class="idx-top">
-              <div>
-                <div class="idx-name">${idx.name} <span class="muted" style="font-size:0.75rem;">${idx.exchange}</span></div>
-                <div class="idx-price">${idx.spot.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
-                <div class="${isBull ? "bull" : "bear"}" style="font-size:0.84rem;">${idx.chg}</div>
-              </div>
-              <span class="signal-pill ${isBull ? "buy" : "sell"}">
-                ${isBull ? "BUY CE" : "BUY PE"}
-              </span>
-            </div>
-
-            <div class="tf-box">
-              <div class="tf-title">15-Min Analysis (Bias Confirmation)</div>
-              <div class="ind-row">
-                <span class="ind-tag ${tagClass}">✓ ${idx.tf15.vwap}</span>
-                <span class="ind-tag ${tagClass}">✓ ${idx.tf15.adx}</span>
-                <span class="ind-tag ${tagClass}">✓ ${idx.tf15.supertrend}</span>
-              </div>
-            </div>
-
-            <div class="tf-box">
-              <div class="tf-title">5-Min Entry Setup • ${otm.strike} ${otm.type} (1 OTM)</div>
-              <p class="muted" style="font-size:0.8rem; margin-bottom:8px;">${idx.tf5}</p>
-              <div class="levels-grid">
-                <div class="lvl"><span>Entry</span><strong>₹${idx.entry}</strong></div>
-                <div class="lvl"><span>Stop-Loss</span><strong class="bear">₹${idx.sl}</strong></div>
-                <div class="lvl"><span>Target</span><strong class="bull">₹${idx.target}</strong></div>
-                <div class="lvl"><span>R:R</span><strong style="color:var(--accent)">1:${rr}</strong></div>
-              </div>
-            </div>
-
-            <button class="btn btn-sm" style="width:100%;" onclick="prefillTrade('${contract}', 'Index Signal', '1:${rr}')">
-              Log ${otm.strike} ${otm.type} to Results Page →
-            </button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    /* =========================================================
-       7. RESULTS PAGE (DAILY / WEEKLY / MONTHLY P&L TRACKER)
-       ========================================================= */
-    const STORAGE_KEY = "aether_fo_trades_v2";
-
-    function getTodayISO(offsetDays = 0) {
+    function getISTDateISO(offsetDays = 0) {
       const now = new Date();
       const ist = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
       ist.setDate(ist.getDate() + offsetDays);
-      const y = ist.getFullYear();
-      const m = String(ist.getMonth() + 1).padStart(2, "0");
-      const d = String(ist.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
+      return `${ist.getFullYear()}-${String(ist.getMonth() + 1).padStart(2, "0")}-${String(ist.getDate()).padStart(2, "0")}`;
     }
 
-    function getDefaultTrades() {
+    function sampleTrades() {
       return [
-        { id: 1, date: getTodayISO(0), symbol: "NIFTY 24250 CE", segment: "Index Signal", rr: "1:2.5", pnl: 3750 },
-        { id: 2, date: getTodayISO(0), symbol: "TRENT 6900 CE", segment: "F&O Stock", rr: "1:2.4", pnl: 2400 },
-        { id: 3, date: getTodayISO(-2), symbol: "BANKNIFTY 51700 PE", segment: "Index Signal", rr: "1:2.5", pnl: 2250 },
-        { id: 4, date: getTodayISO(-3), symbol: "RELIANCE 1340 CE", segment: "F&O Stock", rr: "1:1.0", pnl: -1250 },
-        { id: 5, date: getTodayISO(-12), symbol: "SENSEX 79700 CE", segment: "Index Signal", rr: "1:2.4", pnl: 4100 }
+        { id: 101, date: getISTDateISO(-14), symbol: "SENSEX 79700 CE", segment: "Index Signal", rr: "1:2.4", pnl: 4200 },
+        { id: 102, date: getISTDateISO(-9), symbol: "RELIANCE 1340 CE", segment: "F&O Stock", rr: "1:1.0", pnl: -1350 },
+        { id: 103, date: getISTDateISO(-4), symbol: "BANKNIFTY 51700 PE", segment: "Index Signal", rr: "1:2.5", pnl: 3150 },
+        { id: 104, date: getISTDateISO(-2), symbol: "BEL 320 CE", segment: "F&O Stock", rr: "1:2.2", pnl: 1950 },
+        { id: 105, date: getISTDateISO(0), symbol: "NIFTY 24250 CE", segment: "Index Signal", rr: "1:2.5", pnl: 3750 },
+        { id: 106, date: getISTDateISO(0), symbol: "TRENT 6900 CE", segment: "F&O Stock", rr: "1:2.4", pnl: 2500 }
       ];
     }
 
     function loadTrades() {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORE_KEY);
       if (!raw) {
-        const defaults = getDefaultTrades();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaults));
-        return defaults;
+        const s = sampleTrades();
+        localStorage.setItem(STORE_KEY, JSON.stringify(s));
+        return s;
       }
       try { return JSON.parse(raw); } catch { return []; }
     }
 
-    function saveTrades(trades) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(trades));
-      renderResults();
+    function saveTrades(list) {
+      localStorage.setItem(STORE_KEY, JSON.stringify(list));
+      renderProfitAnalysis();
     }
 
-    function formatINR(num) {
-      const sign = num > 0 ? "+" : num < 0 ? "-" : "";
-      return `${sign}₹${Math.abs(num).toLocaleString("en-IN")}`;
+    function fmtINR(val) {
+      const sign = val > 0 ? "+" : val < 0 ? "-" : "";
+      return `${sign}₹${Math.abs(val).toLocaleString("en-IN")}`;
     }
 
-    function setPnlCard(elId, val) {
-      const el = document.getElementById(elId);
-      el.textContent = formatINR(val);
-      el.className = "pnl-value " + (val >= 0 ? "bull" : "bear");
+    function paintVal(id, val, baseClass) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = fmtINR(val);
+      el.className = `${baseClass} ${val >= 0 ? "bull" : "bear"}`;
     }
 
-    function renderResults() {
-      const trades = loadTrades().sort((a, b) => b.date.localeCompare(a.date));
-      const todayStr = getTodayISO(0);
-      const todayDate = new Date(todayStr + "T00:00:00");
+    function renderProfitAnalysis() {
+      const allTrades = loadTrades();
+      const filterSeg = document.getElementById("ledger-filter")?.value || "all";
 
-      // Start of current week (Monday)
-      const dayOfWeek = todayDate.getDay(); // 0=Sun
-      const diffToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+      const todayISO = getISTDateISO(0);
+      const todayDate = new Date(todayISO + "T00:00:00");
+      const dow = todayDate.getDay();
+      const diffMon = dow === 0 ? 6 : dow - 1;
       const weekStart = new Date(todayDate);
-      weekStart.setDate(todayDate.getDate() - diffToMonday);
+      weekStart.setDate(todayDate.getDate() - diffMon);
+      const monthPrefix = todayISO.slice(0, 7);
 
-      const currentMonthPrefix = todayStr.slice(0, 7); // YYYY-MM
+      let dayPnl = 0, dayCnt = 0;
+      let weekPnl = 0, weekCnt = 0;
+      let monthPnl = 0, monthCnt = 0;
+      let wins = 0, losses = 0, grossWin = 0, grossLoss = 0;
 
-      let dayPnl = 0, dayCount = 0;
-      let weekPnl = 0, weekCount = 0;
-      let monthPnl = 0, monthCount = 0;
-      let wins = 0, losses = 0;
+      allTrades.forEach(t => {
+        const p = Number(t.pnl) || 0;
+        const dt = new Date(t.date + "T00:00:00");
+        if (p > 0) { wins++; grossWin += p; }
+        else if (p < 0) { losses++; grossLoss += Math.abs(p); }
 
-      trades.forEach(t => {
-        const pnl = Number(t.pnl) || 0;
-        const tDate = new Date(t.date + "T00:00:00");
-
-        if (pnl > 0) wins++;
-        else if (pnl < 0) losses++;
-
-        if (t.date === todayStr) {
-          dayPnl += pnl;
-          dayCount++;
-        }
-        if (tDate >= weekStart && tDate <= todayDate) {
-          weekPnl += pnl;
-          weekCount++;
-        }
-        if (t.date.startsWith(currentMonthPrefix)) {
-          monthPnl += pnl;
-          monthCount++;
-        }
+        if (t.date === todayISO) { dayPnl += p; dayCnt++; }
+        if (dt >= weekStart && dt <= todayDate) { weekPnl += p; weekCnt++; }
+        if (t.date.startsWith(monthPrefix)) { monthPnl += p; monthCnt++; }
       });
 
-      setPnlCard("pnl-day", dayPnl);
-      document.getElementById("pnl-day-meta").textContent = `${dayCount} trade(s) today`;
+      paintVal("pnl-day", dayPnl, "pnl-val");
+      document.getElementById("pnl-day-meta").textContent = `${dayCnt} trade(s) today`;
 
-      setPnlCard("pnl-week", weekPnl);
-      document.getElementById("pnl-week-meta").textContent = `${weekCount} trade(s) this week`;
+      paintVal("pnl-week", weekPnl, "pnl-val");
+      document.getElementById("pnl-week-meta").textContent = `${weekCnt} trade(s) this week`;
 
-      setPnlCard("pnl-month", monthPnl);
-      document.getElementById("pnl-month-meta").textContent = `${monthCount} trade(s) this month`;
+      paintVal("pnl-month", monthPnl, "pnl-val");
+      document.getElementById("pnl-month-meta").textContent = `${monthCnt} trade(s) this month`;
 
-      const totalWL = wins + losses;
-      const winRate = totalWL > 0 ? Math.round((wins / totalWL) * 100) : 0;
-      document.getElementById("pnl-winrate").textContent = `${winRate}%`;
-      document.getElementById("pnl-winrate-meta").textContent = `${wins}W / ${losses}L overall`;
-      document.getElementById("ledger-count").textContent = `${trades.length} Entries`;
+      const total = wins + losses;
+      const wr = total > 0 ? Math.round((wins / total) * 100) : 0;
+      const pf = grossLoss > 0 ? (grossWin / grossLoss).toFixed(2) : (grossWin > 0 ? "∞" : "0.00");
+      document.getElementById("pnl-winrate").textContent = `${wr}%`;
+      document.getElementById("pnl-winrate-meta").textContent = `${wins}W / ${losses}L • PF ${pf}`;
+      document.getElementById("analysis-badge").textContent = `${allTrades.length} Trades Logged`;
+
+      // Sync Home KPIs
+      paintVal("home-day-pnl", dayPnl, "kpi-val");
+      document.getElementById("home-day-sub").textContent = `${dayCnt} trade(s) logged today`;
+      paintVal("home-month-pnl", monthPnl, "kpi-val");
+      document.getElementById("home-winrate-sub").textContent = `Win Rate: ${wr}% (${wins}W / ${losses}L)`;
+
+      // Render Charts
+      renderEquityChart(allTrades);
+      renderPeriodChart(dayPnl, weekPnl, monthPnl);
+
+      // Render Ledger
+      const filtered = allTrades
+        .filter(t => filterSeg === "all" || t.segment === filterSeg)
+        .sort((a, b) => b.date.localeCompare(a.date));
 
       const tbody = document.getElementById("ledger-body");
-      if (trades.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center; padding:24px;">No trades logged yet. Add a trade above to track Day, Week & Month P&L.</td></tr>`;
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center; padding:24px;">No trades found. Log your trades above to see analytics.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = trades.map(t => `
+      tbody.innerHTML = filtered.map(t => `
         <tr>
           <td>${t.date}</td>
           <td><strong>${t.symbol}</strong></td>
           <td class="muted">${t.segment}</td>
           <td>${t.rr || "-"}</td>
-          <td class="${t.pnl >= 0 ? "bull" : "bear"}">${formatINR(Number(t.pnl))}</td>
-          <td><button class="btn btn-sm btn-danger" onclick="deleteTrade(${t.id})">✕</button></td>
+          <td class="${t.pnl >= 0 ? "bull" : "bear"}">${fmtINR(Number(t.pnl))}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="removeTrade(${t.id})">✕</button></td>
         </tr>
       `).join("");
     }
 
-    function addManualTrade() {
-      const date = document.getElementById("log-date").value || getTodayISO(0);
+    function renderEquityChart(trades) {
+      const box = document.getElementById("equity-chart");
+      const sorted = [...trades].sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+
+      let cum = 0;
+      const pts = [{ label: "Start", val: 0 }];
+      sorted.forEach(t => {
+        cum += Number(t.pnl) || 0;
+        pts.push({ label: t.date.slice(5), val: cum });
+      });
+
+      document.getElementById("equity-total").textContent = `Net: ${fmtINR(cum)}`;
+
+      const W = 500, H = 190, pad = 24;
+      const vals = pts.map(p => p.val);
+      const minV = Math.min(...vals, 0);
+      const maxV = Math.max(...vals, 1000);
+      const range = Math.max(1, maxV - minV);
+
+      const coords = pts.map((p, idx) => {
+        const x = pad + (idx / Math.max(1, pts.length - 1)) * (W - pad * 2);
+        const y = H - pad - ((p.val - minV) / range) * (H - pad * 2);
+        return { x, y, val: p.val, label: p.label };
+      });
+
+      const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+      const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${H - pad} L ${coords[0].x.toFixed(1)} ${H - pad} Z`;
+      const strokeColor = cum >= 0 ? "var(--bull)" : "var(--bear)";
+
+      const dots = coords.map(c =>
+        `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="${strokeColor}" stroke="#05070e" stroke-width="1.5" />`
+      ).join("");
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="eqGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          <line x1="${pad}" y1="${H - pad}" x2="${W - pad}" y2="${H - pad}" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4" />
+          <path d="${areaPath}" fill="url(#eqGrad)" />
+          <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          ${dots}
+        </svg>
+      `;
+    }
+
+    function renderPeriodChart(day, week, month) {
+      const box = document.getElementById("period-chart");
+      const data = [
+        { label: "DAY", val: day },
+        { label: "WEEK", val: week },
+        { label: "MONTH", val: month }
+      ];
+      const maxAbs = Math.max(1000, ...data.map(d => Math.abs(d.val)));
+      const W = 340, H = 190, baseY = 148, maxBarH = 105;
+
+      const bars = data.map((d, i) => {
+        const x = 42 + i * 100;
+        const barH = Math.max(8, (Math.abs(d.val) / maxAbs) * maxBarH);
+        const y = baseY - barH;
+        const color = d.val >= 0 ? "var(--bull)" : "var(--bear)";
+        return `
+          <rect x="${x}" y="${y.toFixed(1)}" width="54" height="${barH.toFixed(1)}" rx="8" fill="${color}" opacity="0.88" />
+          <text x="${x + 27}" y="${(y - 8).toFixed(1)}" text-anchor="middle" fill="${color}" font-size="11" font-weight="700">${fmtINR(d.val)}</text>
+          <text x="${x + 27}" y="${baseY + 20}" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">${d.label}</text>
+        `;
+      }).join("");
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}">
+          <line x1="20" y1="${baseY}" x2="${W - 20}" y2="${baseY}" stroke="rgba(255,255,255,0.14)" />
+          ${bars}
+        </svg>
+      `;
+    }
+
+    function addTrade() {
+      const date = document.getElementById("log-date").value || getISTDateISO(0);
       const symbol = document.getElementById("log-symbol").value.trim();
       const segment = document.getElementById("log-segment").value;
       const rr = document.getElementById("log-rr").value.trim() || "1:2";
       const pnl = parseFloat(document.getElementById("log-pnl").value);
 
       if (!symbol || isNaN(pnl)) {
-        showToast("Enter both Instrument name and Net P&L (₹)");
+        showToast("Enter Instrument name & Net P&L (₹)");
         return;
       }
 
-      const trades = loadTrades();
-      trades.push({ id: Date.now(), date, symbol, segment, rr, pnl });
-      saveTrades(trades);
-
+      const list = loadTrades();
+      list.push({ id: Date.now(), date, symbol, segment, rr, pnl });
+      saveTrades(list);
       document.getElementById("log-symbol").value = "";
       document.getElementById("log-pnl").value = "";
-      showToast("Trade saved to Results!");
+      showToast("Saved to Profit Analysis!");
     }
 
     function prefillTrade(symbol, segment, rr) {
-      goToPage("results");
-      document.getElementById("log-date").value = getTodayISO(0);
+      navigate("profit");
+      document.getElementById("log-date").value = getISTDateISO(0);
       document.getElementById("log-symbol").value = symbol;
       document.getElementById("log-segment").value = segment;
       document.getElementById("log-rr").value = rr;
-      document.getElementById("log-pnl").focus();
-      showToast(`Ready to log ${symbol} — enter final P&L`);
+      setTimeout(() => document.getElementById("log-pnl").focus(), 200);
+      showToast(`Ready to log ${symbol}`);
     }
 
-    function deleteTrade(id) {
-      const trades = loadTrades().filter(t => t.id !== id);
-      saveTrades(trades);
-      showToast("Entry removed");
+    function removeTrade(id) {
+      saveTrades(loadTrades().filter(t => t.id !== id));
+      showToast("Trade removed");
     }
 
-    function resetDemoTrades() {
-      saveTrades(getDefaultTrades());
-      showToast("Sample results restored");
+    function restoreSampleTrades() {
+      saveTrades(sampleTrades());
+      showToast("Sample profit data loaded");
     }
 
-    function clearAllTrades() {
+    function clearTrades() {
       saveTrades([]);
-      showToast("All results cleared");
+      showToast("All trades cleared");
     }
 
     /* =========================================================
-       8. RISK CALCULATOR
+       6. TOAST & INIT
        ========================================================= */
-    function calcRisk() {
-      const entry = parseFloat(document.getElementById("c-entry").value) || 0;
-      const sl = parseFloat(document.getElementById("c-sl").value) || 0;
-      const tgt = parseFloat(document.getElementById("c-tgt").value) || 0;
-      const qty = parseFloat(document.getElementById("c-qty").value) || 0;
-
-      const risk = Math.abs(entry - sl) * qty;
-      const reward = Math.abs(tgt - entry) * qty;
-      const rr = risk > 0 ? (reward / risk).toFixed(2) : "0.00";
-
-      document.getElementById("out-risk").textContent = "₹" + risk.toLocaleString("en-IN");
-      document.getElementById("out-reward").textContent = "₹" + reward.toLocaleString("en-IN");
-      document.getElementById("out-rr").textContent = "1 : " + rr;
-    }
-
-    /* =========================================================
-       9. TOAST HELPER & INIT
-       ========================================================= */
-    let toastTimer;
+    let toastT;
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+      clearTimeout(toastT);
+      toastT = setTimeout(() => el.classList.remove("show"), 2300);
     }
 
-    document.getElementById("log-date").value = getTodayISO(0);
-    renderMomentumStocks();
-    renderIndexSignals();
-    renderResults();
+    document.getElementById("log-date").value = getISTDateISO(0);
+    renderTicker();
+    renderSignals();
+    renderProfitAnalysis();
     updateClock();
     setInterval(updateClock, 1000);
-    syncFromHash();
+    syncHash();
   </script>
 </body>
 </html>
