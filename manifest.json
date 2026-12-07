@@ -1,20 +1,22 @@
 {
-  "name": "Trading Scanner",
-  "short_name": "Trader",
-  "start_url": "./",
+  "name": "HRITHIK PRO Terminal",
+  "short_name": "HrithikTerminal",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#050914",
+  "theme_color": "#050914",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "https://cdn-icons-png.flaticon.com/512/2422/2422796.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "icon-512.png",
+      "src": "https://cdn-icons-png.flaticon.com/512/2422/2422796.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
