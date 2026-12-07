@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HRITHIK PRO | 30-Stock ORB & NSE Option Scanner</title>
-<meta name="description" content="Dual Confirmation 15m/5m ORB, pre-market order flow radar, live trade tracking, and 15% SL / 30% TP execution.">
+<meta name="description" content="Dual Confirmation 15m/5m ORB, live dynamic 1 OTM strike engine, pre-market order flow radar, and 15% SL / 30% TP execution.">
 <meta name="theme-color" content="#050914">
 <link rel="manifest" href="manifest.json">
 <meta name="color-scheme" content="dark">
@@ -155,7 +155,7 @@ h1{font-size:17px; margin:0; font-weight:800; letter-spacing:1px; line-height:1.
 }
 .orb-card.ce{border-top:3px solid var(--up);}
 .orb-card.pe{border-top:3px solid var(--dn);}
-.orb-tag{padding:3px 10px; border-radius:8px; font-weight:800; font-size:11.5px;}
+.orb-tag{padding:4px 12px; border-radius:8px; font-weight:800; font-size:13px;}
 .orb-tag.ce{background:color-mix(in srgb,var(--up) 18%,transparent); color:var(--up); border:1px solid var(--up);}
 .orb-tag.pe{background:color-mix(in srgb,var(--dn) 18%,transparent); color:var(--dn); border:1px solid var(--dn);}
 
@@ -166,14 +166,14 @@ h1{font-size:17px; margin:0; font-weight:800; letter-spacing:1px; line-height:1.
 .lvl b{display:block; font-size:14px; margin-top:2px; font-family:"JetBrains Mono",monospace;}
 
 .stock-grid{
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; margin-top:10px;
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; margin-top:10px;
 }
 .stk-chip{
   background:var(--glass); border:1px solid var(--bd); border-radius:12px;
   padding:10px 12px; display:flex; justify-content:space-between; align-items:center;
-  cursor:pointer; transition:border-color .2s;
+  cursor:pointer; transition:all .2s;
 }
-.stk-chip:hover{border-color:var(--bd-hi);}
+.stk-chip:hover{border-color:var(--bd-hi); transform:translateY(-1px);}
 .stk-chip.top-buy{border-color:var(--up); background:color-mix(in srgb,var(--up) 10%,var(--glass));}
 .stk-chip.top-sell{border-color:var(--dn); background:color-mix(in srgb,var(--dn) 10%,var(--glass));}
 
@@ -184,7 +184,7 @@ h1{font-size:17px; margin:0; font-weight:800; letter-spacing:1px; line-height:1.
 .btn.ghost{background:var(--bg-solid); color:var(--tx); border:1px solid var(--bd);}
 .btn.sm{padding:5px 10px; font-size:11.5px;}
 
-/* Navigation Dock (Mobile & Desktop) */
+/* Navigation Dock */
 nav{
   position:fixed; bottom:12px; left:12px; right:12px; z-index:25;
   background:var(--nav-bg); backdrop-filter:blur(22px);
@@ -223,7 +223,7 @@ th{color:var(--mu); font-size:11.5px; text-transform:uppercase;}
 <header class="tb">
   <div class="brand" onclick="goTab('dash')">
     <div class="logo-box">H</div>
-    <div><h1>HRITHIK PRO</h1><span class="sub">30-STOCK ORB & PRE-MARKET TERMINAL</span></div>
+    <div><h1>HRITHIK PRO</h1><span class="sub">30-STOCK ORB &middot; 1 OTM STRIKE ENGINE</span></div>
   </div>
   <div class="ticks" id="ticks">
     <span class="tk mu">Connecting market indices...</span>
@@ -284,14 +284,14 @@ th{color:var(--mu); font-size:11.5px; text-transform:uppercase;}
       </div>
     </div>
 
-    <!-- ORB Dual-Confirmation Action Cards -->
+    <!-- ORB Dual-Confirmation Action Cards with Dynamic 1 OTM Strikes -->
     <div class="orb-dual-wrap" id="dualCards"></div>
 
     <!-- 30-Stock Heatmap Grid -->
     <div class="box">
       <div class="dh">
         <b>📊 30 Liquid Nifty &amp; Bank Nifty Basket</b>
-        <span class="mu" style="font-size:12px;">Auto Sorted by % Opening Strength</span>
+        <span class="mu" style="font-size:12px;">Auto Sorted by % Opening Strength &middot; Live 1 OTM Contracts</span>
       </div>
       <div class="stock-grid" id="stkGrid"></div>
     </div>
@@ -320,7 +320,7 @@ th{color:var(--mu); font-size:11.5px; text-transform:uppercase;}
             <tr>
               <td class="mono mu">2026-12-07</td>
               <td><b>SBIN 840 CE</b></td>
-              <td><span class="orb-tag ce">BUY</span></td>
+              <td><span class="orb-tag ce" style="font-size:11px; padding:2px 8px;">BUY</span></td>
               <td class="mono">₹24.50 &rarr; ₹31.85</td>
               <td class="mono u"><b>+₹11,025</b></td>
               <td><span class="pill live">Target 30% Hit</span></td>
@@ -333,7 +333,7 @@ th{color:var(--mu); font-size:11.5px; text-transform:uppercase;}
 </main>
 
 <nav>
-  <button class="on" data-tab="dash" onclick="goTab('dash')">🎯 ORB &amp; Auction</button>
+  <button class="on" data-tab="dash" onclick="goTab('dash')">🎯 ORB &amp; 1 OTM Engine</button>
   <button data-tab="profit" onclick="goTab('profit')">📊 Trade Log</button>
 </nav>
 
@@ -343,7 +343,7 @@ th{color:var(--mu); font-size:11.5px; text-transform:uppercase;}
 // --- CONFIGURATION ---
 const WORKER_URL = 'https://stranger-fyers.hrithikrainask0048.workers.dev';
 
-// Top 30 Liquid Basket Specs
+// Top 30 Liquid Basket Specs with Strike Intervals & Lot Sizes
 const BASKET_30 = [
   { sym: "HDFCBANK", step: 10, lot: 550, spot: 1785.4, chg: 0.85 },
   { sym: "ICICIBANK", step: 10, lot: 700, spot: 1290.0, chg: 1.12 },
@@ -379,12 +379,29 @@ const BASKET_30 = [
 
 let activeBasket = JSON.parse(JSON.stringify(BASKET_30));
 
-function calc1OTM(spot, step, isBull) {
-  const atm = Math.round(spot / step) * step;
-  return isBull ? atm + step : atm - step;
+// Dynamic 1 OTM Strike & Option Contract Identifier
+function get1OTMContract(stock, isCall) {
+  const spot = Number(stock.spot) || 0;
+  const step = Number(stock.step) || 10;
+  
+  // 1. Calculate Exact ATM Strike
+  const atmStrike = Math.round(spot / step) * step;
+  
+  // 2. Derive 1 OTM Strike
+  const strike = isCall ? (atmStrike + step) : (atmStrike - step);
+  const type = isCall ? 'CE' : 'PE';
+  
+  // 3. Current Month Contract Symbol (e.g., NSE:SBIN26DEC840CE)
+  const d = new Date();
+  const yr = String(d.getFullYear()).slice(-2);
+  const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  const mon = months[d.getMonth()];
+  const fyersSymbol = `NSE:${stock.sym}${yr}${mon}${strike}${type}`;
+  
+  return { strike, type, fyersSymbol, atmStrike };
 }
 
-// 1. Navigation
+// Navigation
 function goTab(t) {
   document.querySelectorAll('section').forEach(s => s.classList.remove('on'));
   document.querySelectorAll('nav button').forEach(b => b.classList.remove('on'));
@@ -392,7 +409,7 @@ function goTab(t) {
   document.querySelector(`nav button[data-tab="${t}"]`).classList.add('on');
 }
 
-// 2. Pre-Market Auction Loader (from Cloudflare Worker)
+// Pre-Market Auction Loader (from Cloudflare Worker)
 async function loadPreMarket(force) {
   const bList = document.getElementById('preBuyersList');
   const sList = document.getElementById('preSellersList');
@@ -414,7 +431,6 @@ async function loadPreMarket(force) {
     }
   } catch(e) {}
 
-  // Fallback to top basket movers
   fallbackAuctionData();
 }
 
@@ -453,15 +469,20 @@ function fallbackAuctionData() {
   document.getElementById('preTime').textContent = 'Opening Gap Flow (Live Sync)';
 }
 
-// 3. Render ORB Cards & 30-Basket
+// Render ORB Engine with Exact 1 OTM Strikes
 function renderORB() {
-  activeBasket.sort((a, b) => b.chg - a.chg);
+  if (!activeBasket || !activeBasket.length) return;
+
+  // Sort descending by % Change
+  activeBasket.sort((a, b) => (b.chg || 0) - (a.chg || 0));
   const topGainer = activeBasket[0];
   const topLoser = activeBasket[activeBasket.length - 1];
 
-  const gStrike = calc1OTM(topGainer.spot, topGainer.step, true);
-  const lStrike = calc1OTM(topLoser.spot, topLoser.step, false);
+  // Derive Current 1 OTM Contracts
+  const gainerOpt = get1OTMContract(topGainer, true);
+  const loserOpt = get1OTMContract(topLoser, false);
 
+  // Dynamic Rule-Based Premium Levels
   const gPrem = +(topGainer.spot * 0.024).toFixed(2);
   const lPrem = +(topLoser.spot * 0.024).toFixed(2);
 
@@ -470,23 +491,26 @@ function renderORB() {
     <div class="orb-card ce">
       <div style="display:flex; justify-content:space-between; align-items:flex-start;">
         <div>
-          <span class="pill live" style="font-size:10px;">15m ORH &rarr; 5m Confirmation</span>
-          <div style="font-size:18px; font-weight:800; margin-top:4px;">${topGainer.sym} <span class="u">(+${topGainer.chg.toFixed(2)}%)</span></div>
-          <span class="mu" style="font-size:12px;">Spot ₹${topGainer.spot} | Lot Size: ${topGainer.lot}</span>
+          <span class="pill live" style="font-size:10px;">TOP GAINER &middot; CALL SETUP</span>
+          <div style="font-size:18px; font-weight:800; margin-top:4px;">${topGainer.sym} <span class="u">(+${Number(topGainer.chg).toFixed(2)}%)</span></div>
+          <span class="mu" style="font-size:12px;">Spot ₹${topGainer.spot} | ATM: ${gainerOpt.atmStrike} | Lot: ${topGainer.lot}</span>
         </div>
-        <span class="orb-tag ce">BUY ${gStrike} CE</span>
+        <div style="text-align:right;">
+          <span class="orb-tag ce" style="display:inline-block; margin-bottom:4px;">BUY ${gainerOpt.strike} ${gainerOpt.type}</span>
+          <div class="mu mono" style="font-size:10.5px;">1 OTM STRIKE</div>
+        </div>
       </div>
 
       <div class="grid4">
         <div class="lvl"><small>Stock 15m ORH</small><b>₹${(topGainer.spot * 1.004).toFixed(1)}</b></div>
-        <div class="lvl"><small>Opt Entry</small><b class="u">₹${gPrem}</b></div>
-        <div class="lvl"><small>15% Stop</small><b class="d">₹${(gPrem * 0.85).toFixed(2)}</b></div>
-        <div class="lvl"><small>30% Target</small><b class="u">₹${(gPrem * 1.30).toFixed(2)}</b></div>
+        <div class="lvl"><small>Est. Entry</small><b class="u">₹${gPrem}</b></div>
+        <div class="lvl"><small>15% Stop Loss</small><b class="d">₹${(gPrem * 0.85).toFixed(2)}</b></div>
+        <div class="lvl"><small>30% Take Profit</small><b class="u">₹${(gPrem * 1.30).toFixed(2)}</b></div>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
-        <span class="mu" style="font-size:11.5px;">Breakeven Cost Lock at: <b>₹${(gPrem * 1.15).toFixed(2)}</b></span>
-        <button class="btn sm" onclick="showToast('CE Execution Armed!')">Arm CE Trade</button>
+        <span class="mu" style="font-size:11.5px;">Breakeven Lock at: <b>₹${(gPrem * 1.15).toFixed(2)}</b> (+15%)</span>
+        <button class="btn sm" onclick="copyStrikeSymbol('${gainerOpt.fyersSymbol}')">Copy ${gainerOpt.strike} CE Ticker</button>
       </div>
     </div>
 
@@ -494,48 +518,58 @@ function renderORB() {
     <div class="orb-card pe">
       <div style="display:flex; justify-content:space-between; align-items:flex-start;">
         <div>
-          <span class="pill" style="color:var(--dn); border-color:var(--dn); font-size:10px;">15m ORL &rarr; 5m Confirmation</span>
-          <div style="font-size:18px; font-weight:800; margin-top:4px;">${topLoser.sym} <span class="d">(${topLoser.chg.toFixed(2)}%)</span></div>
-          <span class="mu" style="font-size:12px;">Spot ₹${topLoser.spot} | Lot Size: ${topLoser.lot}</span>
+          <span class="pill" style="color:var(--dn); border-color:var(--dn); font-size:10px;">TOP LOSER &middot; PUT SETUP</span>
+          <div style="font-size:18px; font-weight:800; margin-top:4px;">${topLoser.sym} <span class="d">(${Number(topLoser.chg).toFixed(2)}%)</span></div>
+          <span class="mu" style="font-size:12px;">Spot ₹${topLoser.spot} | ATM: ${loserOpt.atmStrike} | Lot: ${topLoser.lot}</span>
         </div>
-        <span class="orb-tag pe">BUY ${lStrike} PE</span>
+        <div style="text-align:right;">
+          <span class="orb-tag pe" style="display:inline-block; margin-bottom:4px;">BUY ${loserOpt.strike} ${loserOpt.type}</span>
+          <div class="mu mono" style="font-size:10.5px;">1 OTM STRIKE</div>
+        </div>
       </div>
 
       <div class="grid4">
         <div class="lvl"><small>Stock 15m ORL</small><b>₹${(topLoser.spot * 0.996).toFixed(1)}</b></div>
-        <div class="lvl"><small>Opt Entry</small><b class="d">₹${lPrem}</b></div>
-        <div class="lvl"><small>15% Stop</small><b class="d">₹${(lPrem * 0.85).toFixed(2)}</b></div>
-        <div class="lvl"><small>30% Target</small><b class="u">₹${(lPrem * 1.30).toFixed(2)}</b></div>
+        <div class="lvl"><small>Est. Entry</small><b class="d">₹${lPrem}</b></div>
+        <div class="lvl"><small>15% Stop Loss</small><b class="d">₹${(lPrem * 0.85).toFixed(2)}</b></div>
+        <div class="lvl"><small>30% Take Profit</small><b class="u">₹${(lPrem * 1.30).toFixed(2)}</b></div>
       </div>
 
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
-        <span class="mu" style="font-size:11.5px;">Breakeven Cost Lock at: <b>₹${(lPrem * 1.15).toFixed(2)}</b></span>
-        <button class="btn sm" onclick="showToast('PE Execution Armed!')">Arm PE Trade</button>
+        <span class="mu" style="font-size:11.5px;">Breakeven Lock at: <b>₹${(lPrem * 1.15).toFixed(2)}</b> (+15%)</span>
+        <button class="btn sm" onclick="copyStrikeSymbol('${loserOpt.fyersSymbol}')">Copy ${loserOpt.strike} PE Ticker</button>
       </div>
     </div>
   `;
 
-  // Render 30 Heatmap
+  // Render 30 Heatmap with 1 OTM Strikes
   document.getElementById('stkGrid').innerHTML = activeBasket.map((s, idx) => {
     const isTop = idx === 0;
     const isBot = idx === activeBasket.length - 1;
     const cls = isTop ? 'stk-chip top-buy' : isBot ? 'stk-chip top-sell' : 'stk-chip';
+    const dynamic1OTM = get1OTMContract(s, (s.chg || 0) >= 0);
     return `
       <div class="${cls}">
         <div>
           <b style="font-size:13.5px;">${s.sym}</b>
-          <div class="mu mono" style="font-size:11.5px;">₹${s.spot.toFixed(1)}</div>
+          <div class="mu mono" style="font-size:11px;">1 OTM: <b>${dynamic1OTM.strike} ${dynamic1OTM.type}</b></div>
         </div>
         <div style="text-align:right;">
-          <b class="mono ${s.chg >= 0 ? 'u' : 'd'}">${s.chg >= 0 ? '+' : ''}${s.chg.toFixed(2)}%</b>
-          <div class="mu" style="font-size:10.5px;">Lot: ${s.lot}</div>
+          <b class="mono ${(s.chg || 0) >= 0 ? 'u' : 'd'}">${(s.chg || 0) >= 0 ? '+' : ''}${Number(s.chg).toFixed(2)}%</b>
+          <div class="mu" style="font-size:10.5px;">Spot: ₹${s.spot}</div>
         </div>
       </div>
     `;
   }).join('');
 }
 
-// 4. Synchronization via Cloudflare Worker
+// Copy Symbol to Clipboard
+function copyStrikeSymbol(sym) {
+  navigator.clipboard.writeText(sym);
+  showToast('Copied: ' + sym);
+}
+
+// Synchronization via Cloudflare Worker
 async function syncLiveNow() {
   try {
     const syms = activeBasket.map(s => s.sym).join(',');
@@ -550,7 +584,7 @@ async function syncLiveNow() {
             match.chg = data.q[k].chp || match.chg;
           }
         });
-        showToast('Live FYERS Quotes Synced!');
+        showToast('Live Quotes & 1 OTM Synced!');
       }
     }
   } catch(e) {}
@@ -559,7 +593,7 @@ async function syncLiveNow() {
   loadPreMarket(false);
 }
 
-// 5. Timer & Countdown
+// Clock & Countdown
 function tickClock() {
   const now = new Date();
   const ist = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
@@ -584,6 +618,10 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function logSampleTrade() {
+  showToast('Demo Trade Logged to Ledger');
 }
 
 // Theme handling
