@@ -3,219 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>HRITHIK PRO | 30-Stock ORB & NSE Option Scanner</title>
-<meta name="description" content="Dual Confirmation 15m/5m ORB, live dynamic 1 OTM strike engine, pre-market order flow radar, and 15% SL / 30% TP execution.">
+<title>HRITHIK PRO | ₹30k Capital & 10% Risk Terminal</title>
 <meta name="theme-color" content="#050914">
-<link rel="manifest" href="manifest.json">
-<meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>
-(function(){
-  try {
-    var t = localStorage.getItem('hrithik-theme') || 'cyber';
-    document.documentElement.setAttribute('data-theme', t);
-  } catch(e) {
-    document.documentElement.setAttribute('data-theme', 'cyber');
-  }
-})();
-</script>
 <style>
 :root, html[data-theme="cyber"]{
-  --bg:#050914; --bg-solid:#0A1124; --card:rgba(13,22,42,.78); --line:rgba(0,229,255,.14);
-  --bd:rgba(0,229,255,.24); --bd-hi:rgba(0,229,255,.52); --tx:#ECFEFF; --mu:#84A0C2;
-  --ac:#00E5FF; --acx:#03131A; --bl:#00E5FF; --blx:#03131A; --accent2:#3B82F6;
-  --up:#00FFA3; --dn:#FF3366; --warn:#FFB800;
-  --glass:linear-gradient(155deg,rgba(16,30,58,.84),rgba(7,12,26,.94));
-  --glass-hi:linear-gradient(155deg,rgba(0,229,255,.13),rgba(9,16,34,.95));
-  --nav-bg:rgba(6,11,24,.88); --hdr-bg:rgba(5,9,20,.84); --sheet-bg:rgba(8,14,30,.96);
-  --dot:rgba(0,229,255,.08); --aura:rgba(0,229,255,.18); --aura2:rgba(59,130,246,.12);
-  --spec:rgba(0,229,255,.28); --shadow:0 16px 40px -16px rgba(0,0,0,.92),0 0 28px -14px rgba(0,229,255,.28);
-  --radius:16px;
+  --bg:#050914; --bg-solid:#0A1124; --card:rgba(13,22,42,.85); --line:rgba(0,229,255,.16);
+  --bd:rgba(0,229,255,.24); --bd-hi:rgba(0,229,255,.55); --tx:#ECFEFF; --mu:#84A0C2;
+  --ac:#00E5FF; --acx:#03131A; --bl:#00E5FF; --up:#00FFA3; --dn:#FF3366; --warn:#FFB800;
+  --glass:linear-gradient(155deg,rgba(16,30,58,.88),rgba(7,12,26,.95));
+  --nav-bg:rgba(6,11,24,.92); --hdr-bg:rgba(5,9,20,.88);
+  --radius:14px;
 }
-html[data-theme="nebula"]{
-  --bg:#070514; --bg-solid:#110C26; --card:rgba(21,14,46,.80); --line:rgba(168,85,247,.16);
-  --bd:rgba(168,85,247,.28); --bd-hi:rgba(236,72,153,.52); --tx:#F5F3FF; --mu:#A295C4;
-  --ac:#A855F7; --acx:#140724; --bl:#C084FC; --blx:#140724; --accent2:#EC4899;
-  --up:#00FFA3; --dn:#FF3B5C; --warn:#FBBF24;
-  --glass:linear-gradient(155deg,rgba(28,18,58,.86),rgba(10,7,24,.95));
-  --glass-hi:linear-gradient(155deg,rgba(168,85,247,.16),rgba(14,9,32,.96));
-  --nav-bg:rgba(10,7,24,.88); --hdr-bg:rgba(7,5,20,.84); --sheet-bg:rgba(13,9,30,.96);
-  --dot:rgba(192,132,252,.085); --aura:rgba(168,85,247,.20); --aura2:rgba(236,72,153,.12);
-  --spec:rgba(192,132,252,.30); --shadow:0 16px 40px -16px rgba(0,0,0,.92),0 0 30px -14px rgba(168,85,247,.34);
-  --radius:16px;
-}
-html[data-theme="gold"]{
-  --bg:#080705; --bg-solid:#14120C; --card:rgba(24,20,13,.84); --line:rgba(245,183,49,.14);
-  --bd:rgba(245,183,49,.26); --bd-hi:rgba(255,209,102,.54); --tx:#FAF6EE; --mu:#A69B84;
-  --ac:#F5B731; --acx:#1A1302; --bl:#F5B731; --blx:#1A1302; --accent2:#D97706;
-  --up:#10D98D; --dn:#F43F5E; --warn:#FFD166;
-  --glass:linear-gradient(155deg,rgba(32,27,17,.88),rgba(13,11,8,.96));
-  --glass-hi:linear-gradient(155deg,rgba(245,183,49,.14),rgba(16,13,9,.97));
-  --nav-bg:rgba(13,11,8,.88); --hdr-bg:rgba(8,7,5,.84); --sheet-bg:rgba(16,14,10,.96);
-  --dot:rgba(245,183,49,.075); --aura:rgba(245,183,49,.16); --aura2:rgba(16,217,141,.08);
-  --spec:rgba(255,209,102,.24); --shadow:0 16px 40px -16px rgba(0,0,0,.92),0 0 28px -14px rgba(245,183,49,.26);
-  --radius:16px;
-}
-
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{
   margin:0; background:var(--bg)!important; color:var(--tx);
-  font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-family:"Space Grotesk",system-ui,sans-serif;
   font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased;
 }
-body{
-  position:relative; overflow-x:hidden; min-height:100vh;
-}
-body::before{
-  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
-  background:radial-gradient(960px 440px at 50% -12%,var(--aura),transparent 65%),
-             radial-gradient(640px 420px at 92% 4%,var(--aura2),transparent 62%);
-}
-body::after{
-  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
-  background-image:radial-gradient(var(--dot) 1px,transparent 1px);
-  background-size:24px 24px;
-}
-main{position:relative; z-index:1; max-width:1320px; margin:0 auto; padding:10px 16px 95px;}
-
-.mono{font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums;}
+main{max-width:1100px; margin:0 auto; padding:12px 16px 100px;}
+.mono{font-family:"JetBrains Mono",monospace;}
 .u{color:var(--up)} .d{color:var(--dn)} .mu{color:var(--mu)}
 
 header.tb{
-  position:sticky; top:0; z-index:12; display:flex; align-items:center; gap:12px;
+  position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between;
   padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
   background:var(--hdr-bg); backdrop-filter:blur(20px); border-bottom:1px solid var(--line);
 }
-.brand{display:flex; align-items:center; gap:10px; flex:none; cursor:pointer;}
+.brand{display:flex; align-items:center; gap:10px; cursor:pointer;}
 .logo-box{
-  width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--ac),var(--accent2));
+  width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--ac),#3B82F6);
   display:grid; place-items:center; color:#03080d; font-weight:800; font-size:18px;
 }
-h1{font-size:17px; margin:0; font-weight:800; letter-spacing:1px; line-height:1.1;}
-.sub{display:block; color:var(--mu); font-size:10.5px; letter-spacing:.5px;}
+h1{font-size:16px; margin:0; font-weight:800; letter-spacing:1px;}
+.sub{display:block; color:var(--mu); font-size:10px;}
+.pill{font-size:11px; padding:3px 10px; border-radius:12px; border:1px solid var(--bd); color:var(--mu);}
+.pill.live{color:var(--up); border-color:var(--up); background:rgba(0,255,163,.1);}
 
-.ticks{display:flex; gap:10px; overflow-x:auto; scrollbar-width:none; flex:1; min-width:0;}
-.tk{
-  flex:none; display:flex; align-items:center; gap:8px; padding:6px 12px;
-  border-radius:10px; background:var(--glass); border:1px solid var(--bd); font-size:12.5px; white-space:nowrap;
-}
-.hr{display:flex; align-items:center; gap:8px; flex:none; margin-left:auto;}
-.pill{font-size:12px; padding:3px 10px; border-radius:12px; border:1px solid var(--bd); color:var(--mu);}
-.pill.live{color:var(--up); border-color:var(--up); background:color-mix(in srgb,var(--up) 12%,transparent);}
-
-.th-pills{display:flex; gap:4px; padding:3px; border-radius:999px; background:var(--bg-solid); border:1px solid var(--bd);}
-.th-p{
-  border:0; background:transparent; color:var(--mu); font:inherit; font-size:11px; font-weight:600;
-  padding:3px 8px; border-radius:999px; cursor:pointer;
-}
-.th-p.on{background:var(--glass-hi); color:var(--ac); border:1px solid var(--ac);}
-@media(max-width:768px){.th-pills{display:none;}}
-
-/* 5m Radar Bar */
-.radar-bar{
-  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
-  padding:12px 16px; margin:10px 0 14px; border-radius:var(--radius);
-  background:linear-gradient(120deg,color-mix(in srgb,var(--bl) 14%,var(--bg-solid)),color-mix(in srgb,var(--accent2) 10%,var(--bg-solid)));
-  border:1px solid var(--bd-hi); box-shadow:var(--shadow);
-}
-.radar-l{display:flex; align-items:center; gap:10px;}
-.radar-dot{width:9px; height:9px; border-radius:50%; background:var(--up); box-shadow:0 0 10px var(--up); animation:pulse 1.8s infinite;}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.2);}}
-.radar-clk{
-  font-family:"JetBrains Mono",monospace; font-size:15px; font-weight:700;
-  padding:5px 12px; border-radius:10px; background:var(--bg); border:1px solid var(--bd); color:var(--bl);
-}
-
-/* Pre-Market Order Flow Box */
-.pre-box{margin-bottom:14px; background:var(--glass); border:1px solid var(--bd); border-radius:var(--radius); padding:14px;}
-.dh{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;}
-.dh b{font-size:15px; display:flex; align-items:center; gap:7px;}
-.pre-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
-@media(max-width:680px){.pre-grid{grid-template-columns:1fr;}}
-.pre-card{border-radius:12px; padding:12px; border:1px solid var(--bd); background:rgba(0,0,0,.25);}
-.pre-card.buy{border-color:color-mix(in srgb,var(--up) 36%,var(--bd));}
-.pre-card.sell{border-color:color-mix(in srgb,var(--dn) 36%,var(--bd));}
-.pre-row{display:flex; flex-direction:column; gap:4px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.06); cursor:pointer;}
-.pre-row:last-child{border-bottom:0;}
-.pre-row-top{display:flex; justify-content:space-between; font-size:13.5px; font-weight:700;}
-.pre-bar-wrap{position:relative; height:6px; border-radius:3px; background:rgba(255,255,255,.08); overflow:hidden; margin:3px 0;}
-.pre-bar-fill{height:100%; border-radius:3px;}
-.pre-bar-fill.buy{background:linear-gradient(90deg,#1b7f58,var(--up));}
-.pre-bar-fill.sell{background:linear-gradient(90deg,#9c2438,var(--dn));}
-.pre-row-sub{display:flex; justify-content:space-between; font-size:11px; color:var(--mu); font-family:"JetBrains Mono",monospace;}
-
-/* 30-Stock Dynamic ORB Grid */
-.orb-dual-wrap{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;}
-@media(max-width:820px){.orb-dual-wrap{grid-template-columns:1fr;}}
-.orb-card{
+/* KPI Tiles Grid */
+.kpi-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px;}
+@media(max-width:768px){.kpi-grid{grid-template-columns:repeat(2,1fr);}}
+.tile{
   background:var(--glass); border:1px solid var(--bd); border-radius:var(--radius);
-  padding:16px; position:relative; overflow:hidden;
+  padding:14px; position:relative; overflow:hidden;
 }
-.orb-card.ce{border-top:3px solid var(--up);}
-.orb-card.pe{border-top:3px solid var(--dn);}
-.orb-tag{padding:4px 12px; border-radius:8px; font-weight:800; font-size:13px;}
-.orb-tag.ce{background:color-mix(in srgb,var(--up) 18%,transparent); color:var(--up); border:1px solid var(--up);}
-.orb-tag.pe{background:color-mix(in srgb,var(--dn) 18%,transparent); color:var(--dn); border:1px solid var(--dn);}
+.tile small{display:block; color:var(--mu); font-size:11px; text-transform:uppercase; font-weight:600;}
+.tile b{display:block; font-size:22px; margin-top:4px; font-family:"JetBrains Mono",monospace;}
+.tile .sub-txt{font-size:11px; color:var(--mu); margin-top:2px;}
 
-.grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:10px 0;}
-@media(max-width:480px){.grid4{grid-template-columns:repeat(2,1fr);}}
-.lvl{background:var(--bg-solid); border:1px solid var(--line); border-radius:9px; padding:7px 8px; text-align:center;}
-.lvl small{display:block; font-size:10.5px; color:var(--mu); text-transform:uppercase;}
-.lvl b{display:block; font-size:14px; margin-top:2px; font-family:"JetBrains Mono",monospace;}
-
-.stock-grid{
-  display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; margin-top:10px;
+/* Trade Cards */
+.box{background:var(--glass); border:1px solid var(--bd); border-radius:var(--radius); padding:16px; margin-bottom:14px;}
+.dh{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; flex-wrap:wrap; gap:8px;}
+.dh b{font-size:15px; display:flex; align-items:center; gap:7px;}
+.trade-card{
+  background:var(--bg-solid); border:1px solid var(--bd); border-radius:12px;
+  padding:14px; margin-bottom:10px; position:relative;
 }
-.stk-chip{
-  background:var(--glass); border:1px solid var(--bd); border-radius:12px;
-  padding:10px 12px; display:flex; justify-content:space-between; align-items:center;
-  cursor:pointer; transition:all .2s;
-}
-.stk-chip:hover{border-color:var(--bd-hi); transform:translateY(-1px);}
-.stk-chip.top-buy{border-color:var(--up); background:color-mix(in srgb,var(--up) 10%,var(--glass));}
-.stk-chip.top-sell{border-color:var(--dn); background:color-mix(in srgb,var(--dn) 10%,var(--glass));}
+.trade-card.ce{border-left:4px solid var(--up);}
+.trade-card.pe{border-left:4px solid var(--dn);}
+.tc-top{display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:10px;}
+.tc-sym{font-size:17px; font-weight:800;}
+.badge{font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px;}
+.badge.ce{background:rgba(0,255,163,.15); color:var(--up); border:1px solid var(--up);}
+.badge.pe{background:rgba(255,51,102,.15); color:var(--dn); border:1px solid var(--dn);}
+.badge.done{background:rgba(132,160,194,.15); color:var(--mu); border:1px solid var(--line);}
 
-.btn{
-  border:0; background:linear-gradient(135deg,var(--ac),var(--accent2)); color:#03080d;
-  font-weight:700; font-size:12.5px; padding:8px 14px; border-radius:9px; cursor:pointer;
-}
-.btn.ghost{background:var(--bg-solid); color:var(--tx); border:1px solid var(--bd);}
-.btn.sm{padding:5px 10px; font-size:11.5px;}
+.grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:8px;}
+@media(max-width:600px){.grid4{grid-template-columns:repeat(2,1fr);}}
+.lvl{background:rgba(5,9,20,.6); border:1px solid var(--line); border-radius:8px; padding:6px 8px; text-align:center;}
+.lvl small{display:block; font-size:10px; color:var(--mu); text-transform:uppercase;}
+.lvl b{display:block; font-size:13.5px; font-family:"JetBrains Mono",monospace; margin-top:2px;}
 
-/* Navigation Dock */
+.tc-foot{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,.05);
+  font-size:12px;
+}
+
+/* Table Styles */
+.table-wrap{overflow-x:auto;}
+table{width:100%; border-collapse:collapse; font-size:13px;}
+th,td{padding:8px 10px; text-align:right; border-bottom:1px solid var(--line);}
+th:first-child,td:first-child{text-align:left;}
+th{color:var(--mu); font-size:11px; text-transform:uppercase;}
+
+/* Bottom Navigation */
 nav{
-  position:fixed; bottom:12px; left:12px; right:12px; z-index:25;
+  position:fixed; bottom:12px; left:12px; right:12px; z-index:30;
   background:var(--nav-bg); backdrop-filter:blur(22px);
-  border:1px solid var(--bd-hi); border-radius:20px; padding:6px 12px;
-  display:flex; justify-content:space-around; align-items:center;
-}
-@media(min-width:1000px){
-  nav{max-width:580px; left:50%; transform:translateX(-50%);}
+  border:1px solid var(--bd-hi); border-radius:20px; padding:6px;
+  display:flex; justify-content:space-around; max-width:440px; margin:0 auto;
 }
 nav button{
-  border:0; background:transparent; color:var(--mu); font:inherit; font-size:11.5px;
-  font-weight:700; cursor:pointer; padding:6px 12px; border-radius:12px;
+  border:0; background:transparent; color:var(--mu); font:inherit; font-size:12px;
+  font-weight:700; cursor:pointer; padding:8px 16px; border-radius:14px;
 }
-nav button.on{color:var(--ac); background:color-mix(in srgb,var(--ac) 14%,transparent);}
+nav button.on{color:var(--ac); background:rgba(0,229,255,.14);}
 
 section{display:none;}
 section.on{display:block;}
 
-.box{background:var(--glass); border:1px solid var(--bd); border-radius:var(--radius); padding:16px; margin-bottom:14px;}
-.table-wrap{overflow-x:auto;}
-table{width:100%; border-collapse:collapse; font-size:13.5px;}
-th,td{padding:8px 10px; text-align:right; border-bottom:1px solid var(--line);}
-th:first-child,td:first-child{text-align:left;}
-th{color:var(--mu); font-size:11.5px; text-transform:uppercase;}
-
-.toast{
-  position:fixed; top:70px; right:16px; z-index:99; background:var(--bg-solid);
-  border:1px solid var(--ac); color:var(--tx); padding:10px 16px; border-radius:10px;
-  font-size:12.5px; font-weight:600; opacity:0; pointer-events:none; transition:all .2s;
+.btn{
+  border:0; background:linear-gradient(135deg,var(--ac),#3B82F6); color:#03080d;
+  font-weight:700; font-size:12px; padding:7px 12px; border-radius:8px; cursor:pointer;
 }
-.toast.show{opacity:1; transform:translateY(0);}
+.btn.sm{padding:4px 8px; font-size:11px;}
 </style>
 </head>
 <body>
@@ -223,109 +117,70 @@ th{color:var(--mu); font-size:11.5px; text-transform:uppercase;}
 <header class="tb">
   <div class="brand" onclick="goTab('dash')">
     <div class="logo-box">H</div>
-    <div><h1>HRITHIK PRO</h1><span class="sub">30-STOCK ORB &middot; 1 OTM STRIKE ENGINE</span></div>
+    <div><h1>HRITHIK TERMINAL</h1><span class="sub">MAX 3 TRADES/DAY &middot; ₹30,000 CAPITAL (10% RISK)</span></div>
   </div>
-  <div class="ticks" id="ticks">
-    <span class="tk mu">Connecting market indices...</span>
-  </div>
-  <div class="hr">
+  <div style="display:flex; align-items:center; gap:8px;">
     <span class="pill" id="mkt">Checking Market...</span>
-    <div class="th-pills" id="thPills">
-      <button class="th-p on" data-th="cyber">Cyan</button>
-      <button class="th-p" data-th="nebula">Violet</button>
-      <button class="th-p" data-th="gold">Gold</button>
-    </div>
-    <button class="btn ghost sm" onclick="syncLiveNow()">↻ Sync</button>
+    <span class="pill mono" id="clock">--:--:--</span>
   </div>
 </header>
 
 <main>
-  <!-- TAB 1: DASHBOARD & ORB ENGINE -->
+  <!-- TAB 1: DASHBOARD (MAX 3 TRADES) -->
   <section id="tab-dash" class="on">
-    <!-- 5m Live Radar -->
-    <div class="radar-bar">
-      <div class="radar-l">
-        <span class="radar-dot"></span>
-        <div>
-          <b id="radarTitle" style="font-size:13.5px; letter-spacing:.05em;">30-STOCK ORB &middot; SCANNING LIVE</b>
-          <span class="mu" style="display:block; font-size:11.5px;">15m Range Base &rarr; 5m Dual Breakout (15% SL / 30% TP)</span>
-        </div>
+    <div class="kpi-grid">
+      <div class="tile">
+        <small>Total Capital</small>
+        <b>₹30,000</b>
+        <div class="sub-txt">Daily Risk: ₹3,000 (10%)</div>
       </div>
-      <div style="display:flex; align-items:center; gap:8px;">
-        <span class="mu" style="font-size:11px; text-transform:uppercase;">Next 5m Close</span>
-        <span class="radar-clk" id="radarClk">00:00</span>
+      <div class="tile">
+        <small>Daily Trade Slots</small>
+        <b id="tradeSlots">0 / 3</b>
+        <div class="sub-txt" id="slotsStatus">3 slots available</div>
       </div>
-    </div>
-
-    <!-- Pre-Market Order Flow Radar (9:00 - 9:08 AM Auction) -->
-    <div class="pre-box">
-      <div class="dh">
-        <b>⚡ Pre-Market Order Flow Radar (9:00 &ndash; 9:08 AM Auction)</b>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="mu" id="preTime" style="font-size:12px;">Connecting to Worker...</span>
-          <button class="btn ghost sm" onclick="loadPreMarket(true)">Refresh Auction</button>
-        </div>
+      <div class="tile">
+        <small>Today's Net P&amp;L</small>
+        <b id="dayPnl" class="u">+₹0</b>
+        <div class="sub-txt" id="dayPnlR">0.00 R (1R = ₹1,000)</div>
       </div>
-      <div class="pre-grid">
-        <div class="pre-card buy">
-          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-            <b class="u">&#9650; Top 3 Buyers (Demand Imbalance)</b>
-            <span class="pill live" style="font-size:10.5px; padding:1px 8px;">BUY DOMINANCE</span>
-          </div>
-          <div id="preBuyersList"><p class="mu" style="font-size:12.5px;">Waiting for auction data...</p></div>
-        </div>
-        <div class="pre-card sell">
-          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-            <b class="d">&#9660; Top 3 Sellers (Supply Imbalance)</b>
-            <span class="pill" style="color:var(--dn); border-color:var(--dn); font-size:10.5px; padding:1px 8px;">SELL DOMINANCE</span>
-          </div>
-          <div id="preSellersList"><p class="mu" style="font-size:12.5px;">Waiting for auction data...</p></div>
-        </div>
+      <div class="tile">
+        <small>Win Rate (Today)</small>
+        <b id="dayWr">0%</b>
+        <div class="sub-txt" id="winLossCount">0W - 0L</div>
       </div>
     </div>
 
-    <!-- ORB Dual-Confirmation Action Cards with Dynamic 1 OTM Strikes -->
-    <div class="orb-dual-wrap" id="dualCards"></div>
-
-    <!-- 30-Stock Heatmap Grid -->
+    <!-- Active & Locked Trades for Today -->
     <div class="box">
       <div class="dh">
-        <b>📊 30 Liquid Nifty &amp; Bank Nifty Basket</b>
-        <span class="mu" style="font-size:12px;">Auto Sorted by % Opening Strength &middot; Live 1 OTM Contracts</span>
+        <b>🎯 Today's Executions (Max 3 Allowed &middot; ₹1,000 Risk / ₹2,000 TP)</b>
+        <button class="btn sm" onclick="simulateNewTrade()">+ Simulate Trade</button>
       </div>
-      <div class="stock-grid" id="stkGrid"></div>
+      <div id="tradesList"></div>
     </div>
   </section>
 
-  <!-- TAB 2: TRADE LEDGER & PROFIT -->
-  <section id="tab-profit">
+  <!-- TAB 2: SEPARATE DAILY P/L ANALYTICS -->
+  <section id="tab-analytics">
     <div class="box">
       <div class="dh">
-        <b>📈 Verified Trade Ledger</b>
-        <button class="btn sm" onclick="logSampleTrade()">＋ Log Demo Trade</button>
+        <b>📊 Daily P&amp;L History &amp; Scorecard</b>
+        <span class="mu" style="font-size:12px;">Analyzed Daily Performance vs ₹3,000 (10%) Daily Cap</span>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Date</th>
-              <th>Symbol &amp; Strike</th>
-              <th>Action</th>
-              <th>Entry &rarr; Exit</th>
-              <th>Net P&amp;L (₹)</th>
-              <th>Status</th>
+              <th>Trades Executed</th>
+              <th>Total Entry &rarr; Exit</th>
+              <th>Win / Loss</th>
+              <th>Net Result (₹)</th>
+              <th>Return on Capital</th>
             </tr>
           </thead>
-          <tbody id="tradeRows">
-            <tr>
-              <td class="mono mu">2026-12-07</td>
-              <td><b>SBIN 840 CE</b></td>
-              <td><span class="orb-tag ce" style="font-size:11px; padding:2px 8px;">BUY</span></td>
-              <td class="mono">₹24.50 &rarr; ₹31.85</td>
-              <td class="mono u"><b>+₹11,025</b></td>
-              <td><span class="pill live">Target 30% Hit</span></td>
-            </tr>
-          </tbody>
+          <tbody id="dailyPnlTable"></tbody>
         </table>
       </div>
     </div>
@@ -333,313 +188,209 @@ th{color:var(--mu); font-size:11.5px; text-transform:uppercase;}
 </main>
 
 <nav>
-  <button class="on" data-tab="dash" onclick="goTab('dash')">🎯 ORB &amp; 1 OTM Engine</button>
-  <button data-tab="profit" onclick="goTab('profit')">📊 Trade Log</button>
+  <button class="on" data-tab="dash" onclick="goTab('dash')">📊 Dashboard</button>
+  <button data-tab="analytics" onclick="goTab('analytics')">📈 Daily P&amp;L Analysis</button>
 </nav>
 
-<div id="toast" class="toast">Live Data Updated</div>
-
 <script>
-// --- CONFIGURATION ---
-const WORKER_URL = 'https://stranger-fyers.hrithikrainask0048.workers.dev';
+const MAX_DAY_TRADES = 3;
+const BASE_CAPITAL = 30000;
+const DAILY_RISK_LIMIT = 3000;  // 10% of Capital
+const RISK_PER_TRADE = 1000;    // ₹3,000 / 3 trades
+const TARGET_PER_TRADE = 2000;  // 1:2 R:R
+const STORAGE_KEY = 'hrithik_trades_v30k_10pct';
 
-// Top 30 Liquid Basket Specs with Strike Intervals & Lot Sizes
-const BASKET_30 = [
-  { sym: "HDFCBANK", step: 10, lot: 550, spot: 1785.4, chg: 0.85 },
-  { sym: "ICICIBANK", step: 10, lot: 700, spot: 1290.0, chg: 1.12 },
-  { sym: "SBIN", step: 5, lot: 1500, spot: 834.5, chg: 1.95 },
-  { sym: "KOTAKBANK", step: 20, lot: 400, spot: 1820.0, chg: -0.45 },
-  { sym: "AXISBANK", step: 10, lot: 625, spot: 1180.0, chg: 0.60 },
-  { sym: "RELIANCE", step: 20, lot: 500, spot: 1324.0, chg: 1.45 },
-  { sym: "INFY", step: 20, lot: 400, spot: 1845.0, chg: -0.80 },
-  { sym: "TCS", step: 50, lot: 175, spot: 4210.0, chg: 0.25 },
-  { sym: "TATAMOTORS", step: 10, lot: 700, spot: 808.0, chg: -2.35 },
-  { sym: "TATASTEEL", step: 1, lot: 5500, spot: 148.2, chg: 0.40 },
-  { sym: "BAJFINANCE", step: 50, lot: 125, spot: 6850.0, chg: 1.20 },
-  { sym: "BHARTIARTL", step: 10, lot: 475, spot: 1610.0, chg: 0.95 },
-  { sym: "LT", step: 20, lot: 150, spot: 3670.0, chg: 0.35 },
-  { sym: "ITC", step: 5, lot: 1600, spot: 478.0, chg: -0.15 },
-  { sym: "INDUSINDBK", step: 10, lot: 500, spot: 1025.0, chg: -1.85 },
-  { sym: "BANKBARODA", step: 2.5, lot: 2925, spot: 242.0, chg: 1.05 },
-  { sym: "PNB", step: 1, lot: 8000, spot: 104.5, chg: 0.75 },
-  { sym: "CANBK", step: 1, lot: 6750, spot: 102.0, chg: 0.65 },
-  { sym: "FEDERALBNK", step: 1, lot: 5000, spot: 198.0, chg: 0.40 },
-  { sym: "IDFCFIRSTB", step: 1, lot: 7500, spot: 66.5, chg: -0.90 },
-  { sym: "HINDALCO", step: 5, lot: 1400, spot: 655.0, chg: 1.30 },
-  { sym: "JSWSTEEL", step: 5, lot: 675, spot: 980.0, chg: 0.55 },
-  { sym: "MARUTI", step: 100, lot: 50, spot: 11200.0, chg: -0.70 },
-  { sym: "M&M", step: 20, lot: 350, spot: 2940.0, chg: 1.70 },
-  { sym: "SUNPHARMA", step: 10, lot: 350, spot: 1820.0, chg: 0.45 },
-  { sym: "HCLTECH", step: 20, lot: 350, spot: 1860.0, chg: -0.50 },
-  { sym: "WIPRO", step: 5, lot: 1500, spot: 560.0, chg: -0.30 },
-  { sym: "NTPC", step: 2.5, lot: 1500, spot: 365.0, chg: 0.80 },
-  { sym: "POWERGRID", step: 2.5, lot: 1800, spot: 320.0, chg: 0.50 },
-  { sym: "ADANIENT", step: 20, lot: 300, spot: 2460.0, chg: -1.65 }
+// Default / Historic Day Ledger
+const DEFAULT_HISTORY = [
+  { date: '2026-12-04', trades: 3, wins: 2, losses: 1, pnl: 3000 },
+  { date: '2026-12-03', trades: 2, wins: 2, losses: 0, pnl: 4000 },
+  { date: '2026-12-02', trades: 3, wins: 1, losses: 2, pnl: 0 },
+  { date: '2026-12-01', trades: 3, wins: 0, losses: 3, pnl: -3000 }
 ];
 
-let activeBasket = JSON.parse(JSON.stringify(BASKET_30));
-
-// Dynamic 1 OTM Strike & Option Contract Identifier
-function get1OTMContract(stock, isCall) {
-  const spot = Number(stock.spot) || 0;
-  const step = Number(stock.step) || 10;
-  
-  // 1. Calculate Exact ATM Strike
-  const atmStrike = Math.round(spot / step) * step;
-  
-  // 2. Derive 1 OTM Strike
-  const strike = isCall ? (atmStrike + step) : (atmStrike - step);
-  const type = isCall ? 'CE' : 'PE';
-  
-  // 3. Current Month Contract Symbol (e.g., NSE:SBIN26DEC840CE)
-  const d = new Date();
-  const yr = String(d.getFullYear()).slice(-2);
-  const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-  const mon = months[d.getMonth()];
-  const fyersSymbol = `NSE:${stock.sym}${yr}${mon}${strike}${type}`;
-  
-  return { strike, type, fyersSymbol, atmStrike };
+function getStoredTrades() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [
+      {
+        id: 1,
+        sym: 'SBIN 840 CE',
+        type: 'CE',
+        entryPx: 24.50,
+        entryTime: '09:35 AM',
+        exitPx: 31.85,
+        exitTime: '10:45 AM',
+        slPx: 20.80,
+        tpPx: 31.85,
+        status: 'TARGET_HIT (+2.0R)',
+        pnl: 2000
+      },
+      {
+        id: 2,
+        sym: 'TATAMOTORS 800 PE',
+        type: 'PE',
+        entryPx: 19.20,
+        entryTime: '10:15 AM',
+        exitPx: 16.30,
+        exitTime: '10:50 AM',
+        slPx: 16.30,
+        tpPx: 24.95,
+        status: 'SL_HIT (-1.0R)',
+        pnl: -1000
+      }
+    ];
+  } catch(e) {
+    return [];
+  }
 }
 
-// Navigation
-function goTab(t) {
+function saveTrades(trades) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(trades));
+  } catch(e) {}
+}
+
+function goTab(tabId) {
   document.querySelectorAll('section').forEach(s => s.classList.remove('on'));
   document.querySelectorAll('nav button').forEach(b => b.classList.remove('on'));
-  document.getElementById('tab-' + t).classList.add('on');
-  document.querySelector(`nav button[data-tab="${t}"]`).classList.add('on');
+  document.getElementById('tab-' + tabId).classList.add('on');
+  document.querySelector(`nav button[data-tab="${tabId}"]`).classList.add('on');
 }
 
-// Pre-Market Auction Loader (from Cloudflare Worker)
-async function loadPreMarket(force) {
-  const bList = document.getElementById('preBuyersList');
-  const sList = document.getElementById('preSellersList');
-  const tEl = document.getElementById('preTime');
+function renderDashboard() {
+  const trades = getStoredTrades();
+  const slotsUsed = trades.length;
+  
+  document.getElementById('tradeSlots').textContent = `${slotsUsed} / ${MAX_DAY_TRADES}`;
+  document.getElementById('slotsStatus').textContent = slotsUsed >= MAX_DAY_TRADES 
+    ? 'Daily limit reached (Locked)' 
+    : `${MAX_DAY_TRADES - slotsUsed} slots remaining`;
 
-  try {
-    const ctl = new AbortController();
-    const to = setTimeout(() => ctl.abort(), 6000);
-    const res = await fetch(WORKER_URL + '/preopen', { signal: ctl.signal }).catch(() => null);
-    clearTimeout(to);
+  let totalDayPnl = 0;
+  let wins = 0, losses = 0;
 
-    if (res && res.ok) {
-      const data = await res.json().catch(() => null);
-      if (data && data.ok && (data.buyers?.length || data.sellers?.length)) {
-        renderPreUI(data);
-        if (tEl) tEl.textContent = 'Auction Discovered (Worker Sync)';
-        return;
-      }
-    }
-  } catch(e) {}
+  trades.forEach(t => {
+    totalDayPnl += t.pnl;
+    if (t.pnl > 0) wins++;
+    else if (t.pnl < 0) losses++;
+  });
 
-  fallbackAuctionData();
-}
+  const pnlEl = document.getElementById('dayPnl');
+  pnlEl.textContent = (totalDayPnl >= 0 ? '+₹' : '-₹') + Math.abs(totalDayPnl).toLocaleString('en-IN');
+  pnlEl.className = totalDayPnl >= 0 ? 'u' : 'd';
+  document.getElementById('dayPnlR').textContent = `${(totalDayPnl / RISK_PER_TRADE).toFixed(2)} R (1R = ₹1,000)`;
 
-function renderPreUI(data) {
-  const bList = document.getElementById('preBuyersList');
-  const sList = document.getElementById('preSellersList');
+  const totalClosed = wins + losses;
+  const wr = totalClosed > 0 ? Math.round((wins / totalClosed) * 100) : 0;
+  document.getElementById('dayWr').textContent = `${wr}%`;
+  document.getElementById('winLossCount').textContent = `${wins}W - ${losses}L`;
 
-  const row = (item, isBuy) => {
-    const dom = isBuy ? item.buyPct : (100 - item.buyPct);
-    return `
-      <div class="pre-row">
-        <div class="pre-row-top">
-          <span><b>${item.sym}</b></span>
-          <span class="${item.pChg >= 0 ? 'u' : 'd'}">₹${item.price} (${item.pChg >= 0 ? '+' : ''}${item.pChg.toFixed(2)}%)</span>
-        </div>
-        <div class="pre-bar-wrap">
-          <div class="pre-bar-fill ${isBuy ? 'buy' : 'sell'}" style="width:${dom}%"></div>
-        </div>
-        <div class="pre-row-sub">
-          <span class="${isBuy ? 'u' : 'd'}">${dom}% ${isBuy ? 'Demand' : 'Supply'}</span>
-          <span>${item.extra || 'Opening Imbalance'}</span>
-        </div>
-      </div>
-    `;
-  };
+  // Render Trade List
+  const container = document.getElementById('tradesList');
+  if (!trades.length) {
+    container.innerHTML = '<p class="mu" style="font-size:13px; text-align:center; padding:20px 0;">No trades taken today. Max 3 entries allowed (₹1,000 Risk each).</p>';
+    return;
+  }
 
-  bList.innerHTML = (data.buyers || []).slice(0, 3).map(b => row(b, true)).join('');
-  sList.innerHTML = (data.sellers || []).slice(0, 3).map(s => row(s, false)).join('');
-}
-
-function fallbackAuctionData() {
-  activeBasket.sort((a,b) => b.chg - a.chg);
-  const buyers = activeBasket.slice(0, 3).map(r => ({ sym: r.sym, price: r.spot, pChg: r.chg, buyPct: 84 }));
-  const sellers = activeBasket.slice(-3).reverse().map(r => ({ sym: r.sym, price: r.spot, pChg: r.chg, buyPct: 22 }));
-  renderPreUI({ buyers, sellers });
-  document.getElementById('preTime').textContent = 'Opening Gap Flow (Live Sync)';
-}
-
-// Render ORB Engine with Exact 1 OTM Strikes
-function renderORB() {
-  if (!activeBasket || !activeBasket.length) return;
-
-  // Sort descending by % Change
-  activeBasket.sort((a, b) => (b.chg || 0) - (a.chg || 0));
-  const topGainer = activeBasket[0];
-  const topLoser = activeBasket[activeBasket.length - 1];
-
-  // Derive Current 1 OTM Contracts
-  const gainerOpt = get1OTMContract(topGainer, true);
-  const loserOpt = get1OTMContract(topLoser, false);
-
-  // Dynamic Rule-Based Premium Levels
-  const gPrem = +(topGainer.spot * 0.024).toFixed(2);
-  const lPrem = +(topLoser.spot * 0.024).toFixed(2);
-
-  document.getElementById('dualCards').innerHTML = `
-    <!-- Top Gainer (CE Setup) -->
-    <div class="orb-card ce">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+  container.innerHTML = trades.map(t => `
+    <div class="trade-card ${t.type.toLowerCase()}">
+      <div class="tc-top">
         <div>
-          <span class="pill live" style="font-size:10px;">TOP GAINER &middot; CALL SETUP</span>
-          <div style="font-size:18px; font-weight:800; margin-top:4px;">${topGainer.sym} <span class="u">(+${Number(topGainer.chg).toFixed(2)}%)</span></div>
-          <span class="mu" style="font-size:12px;">Spot ₹${topGainer.spot} | ATM: ${gainerOpt.atmStrike} | Lot: ${topGainer.lot}</span>
+          <span class="tc-sym">${t.sym}</span>
+          <span class="badge ${t.type.toLowerCase()}">${t.type}</span>
         </div>
         <div style="text-align:right;">
-          <span class="orb-tag ce" style="display:inline-block; margin-bottom:4px;">BUY ${gainerOpt.strike} ${gainerOpt.type}</span>
-          <div class="mu mono" style="font-size:10.5px;">1 OTM STRIKE</div>
+          <b class="mono ${t.pnl >= 0 ? 'u' : 'd'}" style="font-size:15px;">${t.pnl >= 0 ? '+' : ''}₹${t.pnl.toLocaleString('en-IN')}</b>
+          <span class="badge done" style="display:block; margin-top:2px;">${t.status}</span>
         </div>
       </div>
-
       <div class="grid4">
-        <div class="lvl"><small>Stock 15m ORH</small><b>₹${(topGainer.spot * 1.004).toFixed(1)}</b></div>
-        <div class="lvl"><small>Est. Entry</small><b class="u">₹${gPrem}</b></div>
-        <div class="lvl"><small>15% Stop Loss</small><b class="d">₹${(gPrem * 0.85).toFixed(2)}</b></div>
-        <div class="lvl"><small>30% Take Profit</small><b class="u">₹${(gPrem * 1.30).toFixed(2)}</b></div>
+        <div class="lvl"><small>Entry Price &amp; Time</small><b>₹${t.entryPx.toFixed(2)} (${t.entryTime})</b></div>
+        <div class="lvl"><small>Exit Price &amp; Time</small><b>₹${t.exitPx.toFixed(2)} (${t.exitTime})</b></div>
+        <div class="lvl"><small>Stop Loss (-₹1,000)</small><b class="d">₹${t.slPx.toFixed(2)}</b></div>
+        <div class="lvl"><small>Target (+₹2,000)</small><b class="u">₹${t.tpPx.toFixed(2)}</b></div>
       </div>
-
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
-        <span class="mu" style="font-size:11.5px;">Breakeven Lock at: <b>₹${(gPrem * 1.15).toFixed(2)}</b> (+15%)</span>
-        <button class="btn sm" onclick="copyStrikeSymbol('${gainerOpt.fyersSymbol}')">Copy ${gainerOpt.strike} CE Ticker</button>
+      <div class="tc-foot">
+        <span class="mu">Per-Trade Risk: ₹${RISK_PER_TRADE.toLocaleString('en-IN')} (3.33% of Capital)</span>
+        <span class="mono">${((t.pnl / BASE_CAPITAL) * 100).toFixed(2)}% Return on Capital</span>
       </div>
     </div>
+  `).join('');
+}
 
-    <!-- Top Loser (PE Setup) -->
-    <div class="orb-card pe">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-        <div>
-          <span class="pill" style="color:var(--dn); border-color:var(--dn); font-size:10px;">TOP LOSER &middot; PUT SETUP</span>
-          <div style="font-size:18px; font-weight:800; margin-top:4px;">${topLoser.sym} <span class="d">(${Number(topLoser.chg).toFixed(2)}%)</span></div>
-          <span class="mu" style="font-size:12px;">Spot ₹${topLoser.spot} | ATM: ${loserOpt.atmStrike} | Lot: ${topLoser.lot}</span>
-        </div>
-        <div style="text-align:right;">
-          <span class="orb-tag pe" style="display:inline-block; margin-bottom:4px;">BUY ${loserOpt.strike} ${loserOpt.type}</span>
-          <div class="mu mono" style="font-size:10.5px;">1 OTM STRIKE</div>
-        </div>
-      </div>
+function renderDailyAnalytics() {
+  const tbody = document.getElementById('dailyPnlTable');
+  const todayTrades = getStoredTrades();
+  let todayPnl = 0, todayWins = 0, todayLosses = 0;
+  
+  todayTrades.forEach(t => {
+    todayPnl += t.pnl;
+    if (t.pnl > 0) todayWins++; else todayLosses++;
+  });
 
-      <div class="grid4">
-        <div class="lvl"><small>Stock 15m ORL</small><b>₹${(topLoser.spot * 0.996).toFixed(1)}</b></div>
-        <div class="lvl"><small>Est. Entry</small><b class="d">₹${lPrem}</b></div>
-        <div class="lvl"><small>15% Stop Loss</small><b class="d">₹${(lPrem * 0.85).toFixed(2)}</b></div>
-        <div class="lvl"><small>30% Take Profit</small><b class="u">₹${(lPrem * 1.30).toFixed(2)}</b></div>
-      </div>
+  const fullHistory = [
+    { date: '2026-12-07 (Today)', trades: todayTrades.length, wins: todayWins, losses: todayLosses, pnl: todayPnl },
+    ...DEFAULT_HISTORY
+  ];
 
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
-        <span class="mu" style="font-size:11.5px;">Breakeven Lock at: <b>₹${(lPrem * 1.15).toFixed(2)}</b> (+15%)</span>
-        <button class="btn sm" onclick="copyStrikeSymbol('${loserOpt.fyersSymbol}')">Copy ${loserOpt.strike} PE Ticker</button>
-      </div>
-    </div>
-  `;
-
-  // Render 30 Heatmap with 1 OTM Strikes
-  document.getElementById('stkGrid').innerHTML = activeBasket.map((s, idx) => {
-    const isTop = idx === 0;
-    const isBot = idx === activeBasket.length - 1;
-    const cls = isTop ? 'stk-chip top-buy' : isBot ? 'stk-chip top-sell' : 'stk-chip';
-    const dynamic1OTM = get1OTMContract(s, (s.chg || 0) >= 0);
+  tbody.innerHTML = fullHistory.map(row => {
+    const roc = ((row.pnl / BASE_CAPITAL) * 100).toFixed(2);
     return `
-      <div class="${cls}">
-        <div>
-          <b style="font-size:13.5px;">${s.sym}</b>
-          <div class="mu mono" style="font-size:11px;">1 OTM: <b>${dynamic1OTM.strike} ${dynamic1OTM.type}</b></div>
-        </div>
-        <div style="text-align:right;">
-          <b class="mono ${(s.chg || 0) >= 0 ? 'u' : 'd'}">${(s.chg || 0) >= 0 ? '+' : ''}${Number(s.chg).toFixed(2)}%</b>
-          <div class="mu" style="font-size:10.5px;">Spot: ₹${s.spot}</div>
-        </div>
-      </div>
+      <tr>
+        <td class="mono"><b>${row.date}</b></td>
+        <td class="mono">${row.trades} / 3</td>
+        <td class="mu">${row.trades > 0 ? 'Logged' : 'No Trades'}</td>
+        <td class="mono">${row.wins}W / ${row.losses}L</td>
+        <td class="mono ${row.pnl >= 0 ? 'u' : 'd'}"><b>${row.pnl >= 0 ? '+' : '-'}₹${Math.abs(row.pnl).toLocaleString('en-IN')}</b></td>
+        <td class="mono ${row.pnl >= 0 ? 'u' : 'd'}">${roc >= 0 ? '+' : ''}${roc}%</td>
+      </tr>
     `;
   }).join('');
 }
 
-// Copy Symbol to Clipboard
-function copyStrikeSymbol(sym) {
-  navigator.clipboard.writeText(sym);
-  showToast('Copied: ' + sym);
+function simulateNewTrade() {
+  const trades = getStoredTrades();
+  if (trades.length >= MAX_DAY_TRADES) {
+    alert('Maximum 3 trades limit reached for today (₹3,000 daily risk cap hit).');
+    return;
+  }
+
+  trades.push({
+    id: Date.now(),
+    sym: 'RELIANCE 1340 CE',
+    type: 'CE',
+    entryPx: 32.00,
+    entryTime: '11:20 AM',
+    exitPx: 41.60,
+    exitTime: '11:55 AM',
+    slPx: 27.20,
+    tpPx: 41.60,
+    status: 'TARGET_HIT (+2.0R)',
+    pnl: TARGET_PER_TRADE
+  });
+
+  saveTrades(trades);
+  renderDashboard();
+  renderDailyAnalytics();
 }
 
-// Synchronization via Cloudflare Worker
-async function syncLiveNow() {
-  try {
-    const syms = activeBasket.map(s => s.sym).join(',');
-    const res = await fetch(`${WORKER_URL}/q?s=${encodeURIComponent(syms)}`).catch(() => null);
-    if (res && res.ok) {
-      const data = await res.json().catch(() => null);
-      if (data && data.ok && data.q) {
-        Object.keys(data.q).forEach(k => {
-          const match = activeBasket.find(s => s.sym === k);
-          if (match && data.q[k].c > 0) {
-            match.spot = data.q[k].c;
-            match.chg = data.q[k].chp || match.chg;
-          }
-        });
-        showToast('Live Quotes & 1 OTM Synced!');
-      }
-    }
-  } catch(e) {}
-
-  renderORB();
-  loadPreMarket(false);
-}
-
-// Clock & Countdown
 function tickClock() {
   const now = new Date();
   const ist = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+  document.getElementById('clock').textContent = ist.toLocaleTimeString('en-IN', { hour12: false });
+  
   const mins = ist.getHours() * 60 + ist.getMinutes();
-  const isOpen = (mins >= 555 && mins < 930 && ist.getDay() >= 1 && ist.getDay() <= 5);
-
+  const isOpen = mins >= 555 && mins < 930 && ist.getDay() >= 1 && ist.getDay() <= 5;
   const mkt = document.getElementById('mkt');
-  if (mkt) {
-    mkt.textContent = isOpen ? 'Market Open' : 'Market Closed';
-    mkt.classList.toggle('live', isOpen);
-  }
-
-  // 5m Countdown
-  const rem = (5 - (ist.getMinutes() % 5)) * 60 - ist.getSeconds();
-  const mm = String(Math.floor(rem / 60)).padStart(2, '0');
-  const ss = String(rem % 60).padStart(2, '0');
-  document.getElementById('radarClk').textContent = `${mm}:${ss}`;
+  mkt.textContent = isOpen ? 'Market Open' : 'Market Closed';
+  mkt.classList.toggle('live', isOpen);
 }
 
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2200);
-}
-
-function logSampleTrade() {
-  showToast('Demo Trade Logged to Ledger');
-}
-
-// Theme handling
-document.getElementById('thPills').addEventListener('click', e => {
-  const p = e.target.closest('.th-p');
-  if (!p) return;
-  document.querySelectorAll('.th-p').forEach(b => b.classList.remove('on'));
-  p.classList.add('on');
-  document.documentElement.setAttribute('data-theme', p.dataset.th);
-  localStorage.setItem('hrithik-theme', p.dataset.th);
-});
-
-// Init
-renderORB();
-loadPreMarket(false);
+// Initial Boot
+renderDashboard();
+renderDailyAnalytics();
 tickClock();
 setInterval(tickClock, 1000);
-setInterval(syncLiveNow, 30000);
 </script>
 </body>
 </html>
