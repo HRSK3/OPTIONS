@@ -10,11 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* =====================================================================
-       PRO THEMES (INSPIRED BY FINEX + TRADEVISION + AGROTRADE)
-       ===================================================================== */
-    :root,
-    [data-theme="finex-cyan"] {
+    :root, [data-theme="finex-cyan"] {
       --bg-0: #02060a;
       --bg-1: #061017;
       --card: rgba(8, 20, 29, 0.78);
@@ -77,11 +73,7 @@
       --particle-2: 56, 189, 248;
     }
 
-    /* =====================================================================
-       RESET & BASE
-       ===================================================================== */
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg-0);
@@ -97,1021 +89,282 @@
     .bear { color: var(--bear); }
     .muted { color: var(--muted); }
 
-    /* Interactive Particle Wave Canvas */
-    #bg-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -2;
-      pointer-events: none;
-    }
-
+    #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
     .bg-vignette {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 18% 8%, rgba(var(--particle), 0.14), transparent 40%),
-        radial-gradient(circle at 85% 88%, rgba(var(--particle-2), 0.12), transparent 44%);
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(circle at 18% 8%, rgba(var(--particle), 0.14), transparent 40%),
+                  radial-gradient(circle at 85% 88%, rgba(var(--particle-2), 0.12), transparent 44%);
     }
 
-    /* =====================================================================
-       APP SHELL (DESKTOP SIDEBAR + MAIN STAGE + MOBILE DOCK)
-       ===================================================================== */
-    .app-shell {
-      display: flex;
-      min-height: 100vh;
-    }
-
-    /* Desktop Pro Sidebar (TradeVision Style) */
+    .app-shell { display: flex; min-height: 100vh; }
     .sidebar {
-      width: 248px;
-      flex-shrink: 0;
-      background: rgba(4, 10, 16, 0.88);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-right: 1px solid var(--border);
-      padding: 20px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      z-index: 40;
+      width: 248px; flex-shrink: 0; background: rgba(4, 10, 16, 0.88);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border-right: 1px solid var(--border); padding: 20px 16px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: sticky; top: 0; height: 100vh; z-index: 40;
     }
 
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 4px 6px 20px;
-      cursor: pointer;
-    }
-
+    .brand-row { display: flex; align-items: center; gap: 11px; padding: 4px 6px 20px; cursor: pointer; }
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 38px; height: 38px; border-radius: 11px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      color: #03080d;
-      font-family: "Space Grotesk", sans-serif;
-      font-weight: 800;
-      font-size: 1.2rem;
+      display: grid; place-items: center; color: #03080d;
+      font-family: "Space Grotesk", sans-serif; font-weight: 800; font-size: 1.2rem;
       box-shadow: 0 0 22px var(--glow);
     }
+    .brand-name { font-family: "Space Grotesk", sans-serif; font-size: 1.22rem; font-weight: 700; letter-spacing: 1px; display: flex; align-items: center; gap: 6px; }
+    .pro-tag { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.8px; padding: 2px 6px; border-radius: 5px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #03080d; }
 
-    .brand-name {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.22rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pro-tag {
-      font-size: 0.6rem;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #03080d;
-    }
-
-    .side-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
+    .side-nav { display: flex; flex-direction: column; gap: 6px; }
     .side-btn {
-      width: 100%;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      transition: all 0.2s ease;
-      text-align: left;
+      width: 100%; border: 1px solid transparent; background: transparent; color: var(--muted);
+      padding: 12px 14px; border-radius: 12px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 11px; transition: all 0.2s ease; text-align: left;
     }
-
-    .side-btn:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.04);
-    }
-
+    .side-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
     .side-btn.active {
-      color: var(--accent);
-      background: linear-gradient(90deg, rgba(var(--particle), 0.16), rgba(var(--particle), 0.03));
-      border-color: var(--border-hi);
-      box-shadow: inset 3px 0 0 var(--accent), 0 0 18px rgba(var(--particle), 0.12);
+      color: var(--accent); background: linear-gradient(90deg, rgba(var(--particle), 0.16), rgba(var(--particle), 0.03));
+      border-color: var(--border-hi); box-shadow: inset 3px 0 0 var(--accent), 0 0 18px rgba(var(--particle), 0.12);
     }
 
-    /* Sidebar AI Signal Core Widget (TradeVision style) */
     .ai-side-card {
       background: linear-gradient(180deg, rgba(var(--particle), 0.12), rgba(4, 12, 18, 0.9));
-      border: 1px solid var(--border-hi);
-      border-radius: 16px;
-      padding: 16px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
+      border: 1px solid var(--border-hi); border-radius: 16px; padding: 16px; text-align: center; position: relative; overflow: hidden;
     }
-
     .ai-orb {
-      width: 68px;
-      height: 68px;
-      margin: 10px auto 12px;
-      border-radius: 50%;
+      width: 68px; height: 68px; margin: 10px auto 12px; border-radius: 50%;
       background: radial-gradient(circle, rgba(var(--particle), 0.35), transparent 70%);
-      border: 1.5px solid var(--accent);
-      display: grid;
-      place-items: center;
-      font-family: "Space Grotesk", sans-serif;
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--accent);
+      border: 1.5px solid var(--accent); display: grid; place-items: center;
+      font-family: "Space Grotesk", sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--accent);
       box-shadow: 0 0 28px var(--glow), inset 0 0 18px var(--glow);
       animation: pulseOrb 2.4s ease-in-out infinite;
     }
-
     @keyframes pulseOrb {
       0%, 100% { transform: scale(1); box-shadow: 0 0 22px var(--glow); }
       50% { transform: scale(1.06); box-shadow: 0 0 36px var(--glow); }
     }
+    .conf-bar { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; margin: 6px 0 12px; }
+    .conf-fill { height: 100%; width: 84%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; box-shadow: 0 0 10px var(--glow); }
 
-    .conf-bar {
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 6px 0 12px;
-    }
-
-    .conf-fill {
-      height: 100%;
-      width: 84%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      border-radius: 999px;
-      box-shadow: 0 0 10px var(--glow);
-    }
-
-    /* Main Content Stage */
-    .main-stage {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 92px;
-    }
-
-    /* Top Header Bar */
+    .main-stage { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-bottom: 92px; }
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 35;
-      background: rgba(3, 8, 13, 0.8);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      position: sticky; top: 0; z-index: 35; background: rgba(3, 8, 13, 0.8);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid var(--border);
+      padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-
-    .mobile-brand {
-      display: none;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .page-heading {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-
-    .top-right {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
+    .mobile-brand { display: none; align-items: center; gap: 9px; }
+    .page-heading { font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.3px; }
+    .top-right { display: flex; align-items: center; gap: 9px; }
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      font-size: 0.74rem;
-      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); font-size: 0.74rem; font-weight: 600;
     }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--bear);
-    }
-
-    .live-dot.open {
-      background: var(--bull);
-      box-shadow: 0 0 10px var(--bull);
-      animation: blink 1.5s infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.3); }
-    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bear); }
+    .live-dot.open { background: var(--bull); box-shadow: 0 0 10px var(--bull); animation: blink 1.5s infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.3); } }
 
     .theme-pick {
-      background: var(--card-solid);
-      color: var(--text);
-      border: 1px solid var(--border-hi);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      outline: none;
+      background: var(--card-solid); color: var(--text); border: 1px solid var(--border-hi);
+      padding: 6px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; cursor: pointer; outline: none;
     }
 
-    /* Stage Inner Container */
-    .stage-body {
-      max-width: 1220px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 18px 20px;
-    }
-
+    .stage-body { max-width: 1220px; width: 100%; margin: 0 auto; padding: 18px 20px; }
     .page { display: none; animation: fadeUp 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
     .page.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* =====================================================================
-       PREMIUM CARDS & BUTTONS
-       ===================================================================== */
     .card {
-      background: var(--card);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      position: relative;
-      overflow: hidden;
+      background: var(--card); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border); border-radius: 20px; padding: 18px; position: relative; overflow: hidden;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     }
-
     .card::after {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(var(--particle), 0.65), transparent);
-      pointer-events: none;
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(var(--particle), 0.65), transparent); pointer-events: none;
     }
-
-    .card-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .card-kicker {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .card-title {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
+    .card-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .card-kicker { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
+    .card-title { font-family: "Space Grotesk", sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.3px; }
 
     .btn {
-      border: none;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #03080d;
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 10px 18px;
-      border-radius: 12px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      box-shadow: 0 6px 22px var(--glow);
-      transition: transform 0.18s ease, filter 0.18s ease;
+      border: none; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #03080d; font-weight: 800; font-size: 0.82rem; padding: 10px 18px; border-radius: 12px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      box-shadow: 0 6px 22px var(--glow); transition: transform 0.18s ease, filter 0.18s ease;
     }
-
     .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: none;
-    }
-
+    .btn-ghost { background: rgba(255, 255, 255, 0.05); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
     .btn-ghost:hover { border-color: var(--border-hi); background: rgba(255, 255, 255, 0.09); }
-
-    .btn-danger {
-      background: var(--bear-bg);
-      color: var(--bear);
-      border: 1px solid rgba(255, 71, 105, 0.4);
-      box-shadow: none;
-    }
-
+    .btn-danger { background: var(--bear-bg); color: var(--bear); border: 1px solid rgba(255, 71, 105, 0.4); box-shadow: none; }
     .btn-sm { padding: 7px 12px; font-size: 0.75rem; border-radius: 9px; }
 
-    /* =====================================================================
-       HOME PAGE — FINEX HERO + TRADEVISION BENTO GRID
-       ===================================================================== */
     .finex-hero {
       background: linear-gradient(155deg, rgba(var(--particle), 0.12), rgba(6, 16, 23, 0.92) 55%, rgba(var(--particle-2), 0.08));
-      border: 1px solid var(--border-hi);
-      border-radius: 24px;
-      padding: 22px;
-      margin-bottom: 18px;
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55), 0 0 40px rgba(var(--particle), 0.08);
-      position: relative;
-      overflow: hidden;
+      border: 1px solid var(--border-hi); border-radius: 24px; padding: 22px; margin-bottom: 18px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55), 0 0 40px rgba(var(--particle), 0.08); position: relative; overflow: hidden;
     }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 10px;
-    }
-
-    .hero-big-num {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2rem, 5vw, 2.95rem);
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      line-height: 1.1;
-      margin: 4px 0 6px;
-    }
-
-    .growth-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--bull-bg);
-      color: var(--bull);
-      border: 1px solid rgba(0, 229, 153, 0.3);
-    }
-
-    .growth-pill.neg {
-      background: var(--bear-bg);
-      color: var(--bear);
-      border-color: rgba(255, 71, 105, 0.35);
-    }
-
-    .tf-pills {
-      display: flex;
-      gap: 6px;
-      background: rgba(0, 0, 0, 0.35);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .tf-pill {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .tf-pill.active {
-      background: rgba(var(--particle), 0.22);
-      color: var(--accent);
-      box-shadow: 0 0 12px rgba(var(--particle), 0.25);
-    }
-
-    .hero-chart-wrap {
-      height: 175px;
-      width: 100%;
-      margin: 10px 0 14px;
-    }
-
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; }
+    .hero-big-num { font-family: "Space Grotesk", sans-serif; font-size: clamp(2rem, 5vw, 2.95rem); font-weight: 700; letter-spacing: -0.5px; line-height: 1.1; margin: 4px 0 6px; }
+    .growth-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.82rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--bull-bg); color: var(--bull); border: 1px solid rgba(0, 229, 153, 0.3); }
+    .growth-pill.neg { background: var(--bear-bg); color: var(--bear); border-color: rgba(255, 71, 105, 0.35); }
+    .tf-pills { display: flex; gap: 6px; background: rgba(0, 0, 0, 0.35); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+    .tf-pill { border: none; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .tf-pill.active { background: rgba(var(--particle), 0.22); color: var(--accent); box-shadow: 0 0 12px rgba(var(--particle), 0.25); }
+    .hero-chart-wrap { height: 175px; width: 100%; margin: 10px 0 14px; }
     .hero-chart-wrap svg { width: 100%; height: 100%; overflow: visible; }
 
-    /* Finex Quick Action Tiles */
-    .quick-actions {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .qa-tile {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px 10px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.22s ease;
-      color: var(--text);
-    }
-
-    .qa-tile:hover {
-      border-color: var(--border-hi);
-      transform: translateY(-2px);
-    }
-
-    .qa-tile.glow {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #03080d;
-      border-color: transparent;
-      box-shadow: 0 8px 28px var(--glow);
-      font-weight: 800;
-    }
-
+    .quick-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+    .qa-tile { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); border-radius: 16px; padding: 13px 10px; text-align: center; cursor: pointer; transition: all 0.22s ease; color: var(--text); }
+    .qa-tile:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+    .qa-tile.glow { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #03080d; border-color: transparent; box-shadow: 0 8px 28px var(--glow); font-weight: 800; }
     .qa-ico { font-size: 1.25rem; display: block; margin-bottom: 4px; }
     .qa-lbl { font-size: 0.74rem; font-weight: 700; }
 
-    /* 4 Sparkline KPI Cards (TradeVision Style) */
-    .spark-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .spark-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      backdrop-filter: blur(16px);
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
+    .spark-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .spark-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; backdrop-filter: blur(16px); transition: border-color 0.2s, transform 0.2s; }
     .spark-card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
-
-    .spark-val {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      margin: 6px 0 8px;
-    }
-
-    .spark-row {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
+    .spark-val { font-family: "Space Grotesk", sans-serif; font-size: 1.45rem; font-weight: 700; margin: 6px 0 8px; }
+    .spark-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
     .mini-svg { width: 92px; height: 32px; overflow: visible; }
 
-    /* Bento Grid (Candlestick + Radar/Sentiment) */
-    .bento-2 {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    /* Candlestick Chart Box */
+    .bento-2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin-bottom: 18px; }
     .candle-box { width: 100%; height: 240px; }
     .candle-box svg { width: 100%; height: 100%; overflow: visible; }
 
-    /* AI Radar + Countdown Widget (TradeVision Style) */
-    .radar-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 0 4px;
-    }
-
-    .radar-ring {
-      width: 132px;
-      height: 132px;
-      border-radius: 50%;
-      position: relative;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle, rgba(var(--particle), 0.2), transparent 68%);
-      border: 1px solid rgba(var(--particle), 0.35);
-      margin-bottom: 14px;
-    }
-
-    .radar-ring::before, .radar-ring::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      border: 1px solid rgba(var(--particle), 0.3);
-      animation: ripple 2.8s linear infinite;
-    }
-
+    .radar-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 0 4px; }
+    .radar-ring { width: 132px; height: 132px; border-radius: 50%; position: relative; display: grid; place-items: center; background: radial-gradient(circle, rgba(var(--particle), 0.2), transparent 68%); border: 1px solid rgba(var(--particle), 0.35); margin-bottom: 14px; }
+    .radar-ring::before, .radar-ring::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(var(--particle), 0.3); animation: ripple 2.8s linear infinite; }
     .radar-ring::before { inset: 14px; animation-delay: 0s; }
     .radar-ring::after { inset: -8px; animation-delay: 1.4s; }
+    @keyframes ripple { 0% { transform: scale(0.85); opacity: 0.9; } 100% { transform: scale(1.18); opacity: 0; } }
+    .radar-core { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; color: #03080d; font-family: "Space Grotesk", sans-serif; font-weight: 900; font-size: 1.3rem; box-shadow: 0 0 28px var(--glow); z-index: 2; }
+    .countdown-num { font-family: "JetBrains Mono", monospace; font-size: 1.35rem; font-weight: 800; letter-spacing: 2px; color: var(--text); }
+    .gauge-box { display: flex; flex-direction: column; align-items: center; padding-top: 6px; }
 
-    @keyframes ripple {
-      0% { transform: scale(0.85); opacity: 0.9; }
-      100% { transform: scale(1.18); opacity: 0; }
-    }
+    .trust-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px 18px; }
+    .trust-item { display: flex; align-items: center; gap: 10px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.5px; color: var(--muted); text-transform: uppercase; }
+    .trust-ico { width: 34px; height: 34px; border-radius: 10px; background: rgba(var(--particle), 0.12); border: 1px solid var(--border-hi); display: grid; place-items: center; color: var(--accent); font-size: 0.95rem; flex-shrink: 0; }
 
-    .radar-core {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      color: #03080d;
-      font-family: "Space Grotesk", sans-serif;
-      font-weight: 900;
-      font-size: 1.3rem;
-      box-shadow: 0 0 28px var(--glow);
-      z-index: 2;
-    }
+    .filter-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .seg-tabs { display: flex; gap: 6px; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border); padding: 4px; border-radius: 13px; flex-wrap: wrap; }
+    .seg-tab { border: none; background: transparent; color: var(--muted); padding: 8px 14px; border-radius: 9px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .seg-tab.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #03080d; box-shadow: 0 4px 14px var(--glow); }
 
-    .countdown-num {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: var(--text);
-    }
-
-    /* Sentiment Arc Gauge */
-    .gauge-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-top: 6px;
-    }
-
-    /* Trust Footer Strip (TradeVision style) */
-    .trust-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 18px;
-    }
-
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .trust-ico {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(var(--particle), 0.12);
-      border: 1px solid var(--border-hi);
-      display: grid;
-      place-items: center;
-      color: var(--accent);
-      font-size: 0.95rem;
-      flex-shrink: 0;
-    }
-
-    /* =====================================================================
-       SIGNAL PAGE — DUAL ENGINE (INDICES 15m/5m + TOP 5 1-OTM STOCKS)
-       ===================================================================== */
-    .filter-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .seg-tabs {
-      display: flex;
-      gap: 6px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 13px;
-      flex-wrap: wrap;
-    }
-
-    .seg-tab {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .seg-tab.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #03080d;
-      box-shadow: 0 4px 14px var(--glow);
-    }
-
-    .idx-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .idx-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
+    .idx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; }
+    .idx-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px; position: relative; overflow: hidden; transition: transform 0.2s, border-color 0.2s; }
     .idx-card:hover { transform: translateY(-3px); border-color: var(--border-hi); }
     .idx-card.bull-top { border-top: 2px solid var(--bull); }
     .idx-card.bear-top { border-top: 2px solid var(--bear); }
-
-    .sig-tag {
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-family: "Space Grotesk", sans-serif;
-      font-weight: 800;
-      font-size: 0.75rem;
-      letter-spacing: 0.6px;
-    }
-
+    .sig-tag { padding: 6px 12px; border-radius: 10px; font-family: "Space Grotesk", sans-serif; font-weight: 800; font-size: 0.75rem; letter-spacing: 0.6px; }
     .sig-tag.ce { background: var(--bull-bg); color: var(--bull); border: 1px solid var(--bull); box-shadow: 0 0 14px rgba(0, 229, 153, 0.22); }
     .sig-tag.pe { background: var(--bear-bg); color: var(--bear); border: 1px solid var(--bear); box-shadow: 0 0 14px rgba(255, 71, 105, 0.22); }
-
-    .tf-box {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      padding: 11px 12px;
-      margin-top: 10px;
-    }
-
-    .tf-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 7px;
-    }
-
+    .tf-box { background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 14px; padding: 11px 12px; margin-top: 10px; }
+    .tf-head { display: flex; justify-content: space-between; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 800; color: var(--accent); margin-bottom: 7px; }
     .ind-pills { display: flex; flex-wrap: wrap; gap: 5px; }
-
-    .ind-chip {
-      font-size: 0.71rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 7px;
-    }
-
+    .ind-chip { font-size: 0.71rem; font-weight: 700; padding: 4px 8px; border-radius: 7px; }
     .ind-chip.ok { background: var(--bull-bg); color: var(--bull); border: 1px solid rgba(0, 229, 153, 0.32); }
     .ind-chip.dn { background: var(--bear-bg); color: var(--bear); border: 1px solid rgba(255, 71, 105, 0.32); }
-
-    .lvl-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 9px;
-    }
-
-    .lvl-cell {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 9px;
-      padding: 7px 4px;
-      text-align: center;
-    }
-
+    .lvl-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 9px; }
+    .lvl-cell { background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 9px; padding: 7px 4px; text-align: center; }
     .lvl-cell span { display: block; font-size: 0.62rem; color: var(--muted); text-transform: uppercase; }
     .lvl-cell strong { font-size: 0.84rem; }
 
-    /* Finex-Style Top 5 Momentum Stock Rows */
-    .stock-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    /* Dual Confirmation Cards */
+    .dual-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }
+    .dual-card {
+      background: var(--card); border: 1px solid var(--border-hi); border-radius: 20px;
+      padding: 18px; position: relative; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
     }
-
-    .stock-row {
-      display: grid;
-      grid-template-columns: 1.5fr 0.9fr 1fr 1.2fr 1.5fr 0.7fr auto;
-      align-items: center;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.028);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 16px;
-      padding: 13px 16px;
-      transition: all 0.2s ease;
+    .dual-card.bull { border-top: 3px solid var(--bull); }
+    .dual-card.bear { border-top: 3px solid var(--bear); }
+    .status-badge {
+      display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.5px; margin-bottom: 8px;
     }
+    .status-badge.waiting { background: rgba(255, 255, 255, 0.08); color: var(--muted); }
+    .status-badge.spot-hit { background: rgba(245, 192, 79, 0.2); color: #f5c04f; border: 1px solid #f5c04f; }
+    .status-badge.triggered { background: var(--bull-bg); color: var(--bull); border: 1px solid var(--bull); animation: pulseOrb 1.6s infinite; }
 
-    .stock-row:hover {
-      background: rgba(var(--particle), 0.07);
-      border-color: var(--border-hi);
-      transform: translateX(3px);
+    /* 30 Stock Dynamic Board */
+    .stock-grid-30 {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 14px;
     }
-
-    .stock-id { display: flex; align-items: center; gap: 11px; }
-
-    .stock-ava {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-family: "Space Grotesk", sans-serif;
-      font-weight: 800;
-      font-size: 0.88rem;
-      color: #03080d;
-      flex-shrink: 0;
+    .stock-chip-card {
+      background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;
+      transition: all 0.2s;
     }
+    .stock-chip-card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
+    .stock-chip-card.top-gainer { border: 1px solid var(--bull); background: var(--bull-bg); }
+    .stock-chip-card.top-loser { border: 1px solid var(--bear); background: var(--bear-bg); }
 
-    .otm-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 9px;
-      font-weight: 800;
-      font-size: 0.78rem;
-    }
-
-    .otm-pill.ce { background: var(--bull-bg); color: var(--bull); border: 1px solid rgba(0, 229, 153, 0.4); }
-    .otm-pill.pe { background: var(--bear-bg); color: var(--bear); border: 1px solid rgba(255, 71, 105, 0.4); }
-
-    /* =====================================================================
-       PROFIT ANALYSIS PAGE
-       ===================================================================== */
-    .profit-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .profit-hero-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .profit-hero-card.prime {
-      border-color: var(--border-hi);
-      box-shadow: 0 0 32px rgba(var(--particle), 0.16);
-    }
-
-    .profit-num {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.9rem;
-      font-weight: 700;
-      margin: 6px 0 4px;
-    }
-
-    .analytics-2 {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .donut-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 10px 0;
-    }
-
+    .profit-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .profit-hero-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; position: relative; overflow: hidden; }
+    .profit-hero-card.prime { border-color: var(--border-hi); box-shadow: 0 0 32px rgba(var(--particle), 0.16); }
+    .profit-num { font-family: "Space Grotesk", sans-serif; font-size: 1.9rem; font-weight: 700; margin: 6px 0 4px; }
+    .analytics-2 { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; margin-bottom: 18px; }
+    .donut-wrap { display: flex; align-items: center; justify-content: space-around; gap: 16px; flex-wrap: wrap; padding: 10px 0; }
     .legend-list { display: flex; flex-direction: column; gap: 10px; min-width: 140px; }
     .legend-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.82rem; }
     .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 7px; }
 
-    /* Ledger Table */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.86rem; }
     th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
     th { color: var(--muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.8px; }
     tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
 
-    /* =====================================================================
-       MODALS (QUICK LOG TRADE + R:R CALCULATOR)
-       ===================================================================== */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(2, 6, 12, 0.78);
-      backdrop-filter: blur(10px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; z-index: 120; background: rgba(2, 6, 12, 0.78);
+      backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 16px;
     }
-
     .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
-
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
     .modal-box {
-      width: 100%;
-      max-width: 480px;
-      background: var(--card-solid);
-      border: 1px solid var(--border-hi);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 35px var(--glow);
+      width: 100%; max-width: 480px; background: var(--card-solid); border: 1px solid var(--border-hi);
+      border-radius: 22px; padding: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 35px var(--glow);
     }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin: 14px 0 18px;
-    }
-
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0 18px; }
     .full-col { grid-column: 1 / -1; }
-
-    label {
-      display: block;
-      font-size: 0.7rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      font-weight: 700;
-      margin-bottom: 5px;
-    }
-
+    label { display: block; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; font-weight: 700; margin-bottom: 5px; }
     input, select {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.45);
-      color: var(--text);
-      font-size: 0.9rem;
-      outline: none;
+      width: 100%; padding: 11px 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.45); color: var(--text); font-size: 0.9rem; outline: none;
     }
-
     input:focus, select:focus { border-color: var(--accent); }
 
-    /* =====================================================================
-       FINEX MOBILE BOTTOM DOCK (WITH CENTER GLOWING + BUTTON)
-       ===================================================================== */
     .mobile-dock {
-      display: none;
-      position: fixed;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
-      z-index: 95;
-      background: rgba(6, 14, 22, 0.94);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--border-hi);
-      border-radius: 24px;
-      padding: 8px 10px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
-      grid-template-columns: 1fr 1fr 64px 1fr 1fr;
-      align-items: center;
+      display: none; position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 95;
+      background: rgba(6, 14, 22, 0.94); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-hi); border-radius: 24px; padding: 8px 10px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75); grid-template-columns: 1fr 1fr 64px 1fr 1fr; align-items: center;
     }
-
     .dock-item {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 6px 2px;
-      transition: color 0.2s;
+      border: none; background: transparent; color: var(--muted); display: flex; flex-direction: column;
+      align-items: center; gap: 3px; font-size: 0.68rem; font-weight: 700; cursor: pointer; padding: 6px 2px;
     }
-
-    .dock-item .ico { font-size: 1.15rem; }
     .dock-item.active { color: var(--accent); }
-
     .dock-fab {
-      width: 52px;
-      height: 52px;
-      margin: -26px auto 0;
-      border-radius: 50%;
-      border: 3px solid var(--bg-0);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #03080d;
-      font-size: 1.65rem;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      box-shadow: 0 0 26px var(--glow);
-      transition: transform 0.2s;
+      width: 52px; height: 52px; margin: -26px auto 0; border-radius: 50%; border: 3px solid var(--bg-0);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #03080d; font-size: 1.65rem;
+      font-weight: 800; display: grid; place-items: center; cursor: pointer; box-shadow: 0 0 26px var(--glow);
     }
 
-    .dock-fab:active { transform: scale(0.94); }
-
-    /* Toast */
     .toast {
-      position: fixed;
-      top: 72px;
-      right: 16px;
-      z-index: 200;
-      background: var(--card-solid);
-      border: 1px solid var(--accent);
-      color: var(--text);
-      padding: 11px 16px;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-10px);
-      transition: all 0.25s ease;
+      position: fixed; top: 72px; right: 16px; z-index: 200; background: var(--card-solid);
+      border: 1px solid var(--accent); color: var(--text); padding: 11px 16px; border-radius: 12px;
+      font-size: 0.82rem; font-weight: 600; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+      opacity: 0; pointer-events: none; transform: translateY(-10px); transition: all 0.25s ease;
     }
-
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* =====================================================================
-       RESPONSIVE BREAKPOINTS
-       ===================================================================== */
     @media (max-width: 1080px) {
       .spark-kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .idx-grid { grid-template-columns: 1fr; }
+      .idx-grid, .dual-grid { grid-template-columns: 1fr; }
       .bento-2, .analytics-2 { grid-template-columns: 1fr; }
       .trust-strip { grid-template-columns: repeat(2, 1fr); }
     }
-
     @media (max-width: 860px) {
       .sidebar { display: none; }
       .mobile-brand { display: flex; }
@@ -1120,23 +373,14 @@
       .stage-body { padding: 14px; }
       .profit-3 { grid-template-columns: 1fr; }
       .quick-actions { grid-template-columns: repeat(2, 1fr); }
-      .stock-row {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-      .stock-row .spark-col { display: none; }
     }
   </style>
 </head>
 <body>
-  <!-- ANIMATED 3D WAVE PARTICLE BACKGROUND -->
   <canvas id="bg-canvas"></canvas>
   <div class="bg-vignette"></div>
 
   <div class="app-shell">
-    <!-- =================================================================
-         DESKTOP PRO SIDEBAR (TRADEVISION STYLE)
-         ================================================================= -->
     <aside class="sidebar">
       <div>
         <div class="brand-row" onclick="go('home')">
@@ -1146,54 +390,39 @@
             <div class="muted" style="font-size:0.68rem;">NSE F&O Quant Desk</div>
           </div>
         </div>
-
         <nav class="side-nav">
-          <button class="side-btn active" data-page="home" onclick="go('home')">
-            <span>◈</span> Home Overview
-          </button>
-          <button class="side-btn" data-page="signals" onclick="go('signals')">
-            <span>⚡</span> Signal Page
-          </button>
-          <button class="side-btn" data-page="profit" onclick="go('profit')">
-            <span>📊</span> Profit Analysis
-          </button>
-          <button class="side-btn" onclick="openModal('log-modal')">
-            <span>＋</span> Log Trade P&L
-          </button>
-          <button class="side-btn" onclick="openModal('calc-modal')">
-            <span>🧮</span> R:R Calculator
-          </button>
+          <button class="side-btn active" data-page="home" onclick="go('home')"><span>◈</span> Home Overview</button>
+          <button class="side-btn" data-page="signals" onclick="go('signals')"><span>⚡</span> Signal Page</button>
+          <button class="side-btn" data-page="orb30" onclick="go('orb30')"><span>🎯</span> 30-Stock ORB</button>
+          <button class="side-btn" data-page="profit" onclick="go('profit')"><span>📊</span> Profit Analysis</button>
+          <button class="side-btn" onclick="openModal('fyers-modal')"><span>🔑</span> FYERS Token</button>
+          <button class="side-btn" onclick="openModal('log-modal')"><span>＋</span> Log Trade P&L</button>
+          <button class="side-btn" onclick="openModal('calc-modal')"><span>🧮</span> R:R Calculator</button>
         </nav>
       </div>
 
-      <!-- AI Signal Core Card -->
       <div class="ai-side-card">
-        <div class="card-kicker" style="color:var(--accent);">AI CONFLUENCE</div>
-        <div class="display bull" style="font-size:1.05rem; font-weight:700; margin-top:2px;">STRONG BUY</div>
-        <div class="ai-orb">AI</div>
+        <div class="card-kicker" style="color:var(--accent);">ORB DUAL ENGINE</div>
+        <div class="display bull" style="font-size:1.05rem; font-weight:700; margin-top:2px;">15m Base / 5m Break</div>
+        <div class="ai-orb">ORB</div>
         <div style="display:flex; justify-content:space-between; font-size:0.72rem;">
-          <span class="muted">Confidence</span>
-          <strong class="bull mono">86%</strong>
+          <span class="muted">Risk Rule</span>
+          <strong class="bull mono">15% SL / 30% TP</strong>
         </div>
         <div class="conf-bar"><div class="conf-fill"></div></div>
-        <button class="btn btn-sm" style="width:100%;" onclick="go('signals')">View Live Signals</button>
+        <button class="btn btn-sm" style="width:100%;" onclick="go('orb30')">View Active ORB →</button>
       </div>
     </aside>
 
-    <!-- =================================================================
-         MAIN STAGE
-         ================================================================= -->
     <div class="main-stage">
-      <!-- Top Bar -->
       <header class="topbar">
         <div class="mobile-brand" onclick="go('home')">
           <div class="brand-logo" style="width:34px; height:34px; font-size:1rem;">H</div>
           <div class="brand-name" style="font-size:1.05rem;">HRITHIK <span class="pro-tag">PRO</span></div>
         </div>
-
         <div class="page-heading" id="top-page-title">Home Overview</div>
-
         <div class="top-right">
+          <button class="btn btn-ghost btn-sm" onclick="openModal('fyers-modal')">🔑 API Key</button>
           <div class="status-pill">
             <span id="live-dot" class="live-dot"></span>
             <span id="clock-txt" class="mono">--:--:--</span>
@@ -1207,11 +436,8 @@
       </header>
 
       <div class="stage-body">
-        <!-- ===============================================================
-             PAGE 1: HOME PAGE (#home)
-             =============================================================== -->
+        <!-- PAGE 1: HOME PAGE -->
         <section id="page-home" class="page active">
-          <!-- Finex Pro Hero Portfolio / Profit Showcase -->
           <div class="finex-hero">
             <div class="hero-top">
               <div>
@@ -1229,19 +455,15 @@
                 <button class="tf-pill" onclick="setHeroRange('ALL', this)">ALL</button>
               </div>
             </div>
-
-            <!-- Glowing Neon Area Curve (Finex Style) -->
             <div class="hero-chart-wrap" id="hero-curve"></div>
-
-            <!-- Quick Action Tiles (Finex Style) -->
             <div class="quick-actions">
-              <div class="qa-tile glow" onclick="go('signals')">
+              <div class="qa-tile glow" onclick="go('orb30')">
+                <span class="qa-ico">🎯</span>
+                <span class="qa-lbl">30-Stock ORB</span>
+              </div>
+              <div class="qa-tile" onclick="go('signals')">
                 <span class="qa-ico">⚡</span>
                 <span class="qa-lbl">Live Signals</span>
-              </div>
-              <div class="qa-tile" onclick="go('signals', 'stocks')">
-                <span class="qa-ico">🚀</span>
-                <span class="qa-lbl">Top 5 (1 OTM)</span>
               </div>
               <div class="qa-tile" onclick="go('profit')">
                 <span class="qa-ico">📊</span>
@@ -1254,7 +476,6 @@
             </div>
           </div>
 
-          <!-- 4 TradeVision Sparkline KPI Cards -->
           <div class="spark-kpi-grid">
             <div class="spark-card">
               <div class="card-kicker">CURRENT DAY PROFIT</div>
@@ -1281,18 +502,16 @@
               </div>
             </div>
             <div class="spark-card">
-              <div class="card-kicker">TOP MOMENTUM (1 OTM)</div>
-              <div class="spark-val bull" id="kpi-leader">TRENT</div>
+              <div class="card-kicker">TOP OPENER (30 BASKET)</div>
+              <div class="spark-val bull" id="kpi-leader">SBIN</div>
               <div class="spark-row">
-                <span class="muted" style="font-size:0.75rem;" id="kpi-leader-sub">6900 CE</span>
+                <span class="muted" style="font-size:0.75rem;" id="kpi-leader-sub">+1.85% • 840 CE</span>
                 <svg class="mini-svg" id="spark-4"></svg>
               </div>
             </div>
           </div>
 
-          <!-- Bento Row: Live NIFTY Candlestick + AI Radar & Market Sentiment -->
           <div class="bento-2">
-            <!-- Candlestick Chart Card -->
             <div class="card">
               <div class="card-title-row">
                 <div>
@@ -1308,27 +527,23 @@
               <div class="candle-box" id="candle-chart"></div>
             </div>
 
-            <!-- Right Stack: AI Radar Countdown + Market Sentiment Gauge -->
             <div style="display:flex; flex-direction:column; gap:16px;">
               <div class="card">
                 <div class="card-title-row" style="margin-bottom:6px;">
-                  <div class="card-kicker">AI 5-MIN SIGNAL RADAR</div>
-                  <span class="bull mono" style="font-size:0.72rem; font-weight:700;">● SCANNING</span>
+                  <div class="card-kicker">5-MIN CANDLE COUNTDOWN</div>
+                  <span class="bull mono" style="font-size:0.72rem; font-weight:700;">● SYNCHRONIZED</span>
                 </div>
                 <div class="radar-wrap">
-                  <div class="radar-ring">
-                    <div class="radar-core">H</div>
-                  </div>
-                  <div class="muted" style="font-size:0.72rem; text-transform:uppercase; letter-spacing:1px;">Next 5m Candle Close</div>
+                  <div class="radar-ring"><div class="radar-core">H</div></div>
+                  <div class="muted" style="font-size:0.72rem; text-transform:uppercase; letter-spacing:1px;">Next 5m Close</div>
                   <div class="countdown-num" id="candle-timer">00 : 04 : 18</div>
-                  <button class="btn btn-sm" style="margin-top:12px; width:100%;" onclick="go('signals')">Open Signal Matrix →</button>
+                  <button class="btn btn-sm" style="margin-top:12px; width:100%;" onclick="go('orb30')">Launch 30-Stock Radar →</button>
                 </div>
               </div>
-
               <div class="card">
                 <div class="card-title-row" style="margin-bottom:4px;">
-                  <div class="card-kicker">MARKET MOMENTUM SENTIMENT</div>
-                  <span class="muted" style="font-size:0.72rem;">NSE F&O Breadth</span>
+                  <div class="card-kicker">MARKET SENTIMENT</div>
+                  <span class="muted" style="font-size:0.72rem;">30-Stock Breadth</span>
                 </div>
                 <div class="gauge-box">
                   <svg viewBox="0 0 220 120" style="width:210px; height:112px;">
@@ -1341,71 +556,64 @@
                     </defs>
                     <path d="M 22 102 A 88 88 0 0 1 198 102" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14" stroke-linecap="round" />
                     <path d="M 22 102 A 88 88 0 0 1 184 56" fill="none" stroke="url(#gaugeGrad)" stroke-width="14" stroke-linecap="round" />
-                    <text x="110" y="84" text-anchor="middle" fill="#f1f7fb" font-family="Space Grotesk" font-size="28" font-weight="700">82</text>
+                    <text x="110" y="84" text-anchor="middle" fill="#f1f7fb" font-family="Space Grotesk" font-size="28" font-weight="700" id="gauge-score">82</text>
                     <text x="110" y="104" text-anchor="middle" fill="#00e599" font-size="11" font-weight="700" letter-spacing="1">STRONG BULLISH</text>
                   </svg>
                 </div>
               </div>
             </div>
           </div>
+        </section>
 
-          <!-- TradeVision Bottom Feature Trust Strip -->
-          <div class="trust-strip">
-            <div class="trust-item"><div class="trust-ico">⚡</div><div>Real-Time Ready Feed</div></div>
-            <div class="trust-item"><div class="trust-ico">🧠</div><div>15m / 5m Confluence</div></div>
-            <div class="trust-item"><div class="trust-ico">🎯</div><div>1-OTM Strike Precision</div></div>
-            <div class="trust-item"><div class="trust-ico">🛡️</div><div>High R:R Risk Control</div></div>
+        <!-- PAGE 2: 30-STOCK TOP OPENING ORB ENGINE -->
+        <section id="page-orb30" class="page">
+          <div class="card-title-row" style="margin-bottom:14px;">
+            <div>
+              <div class="card-kicker" style="color:var(--accent);">DUAL CONFIRMATION ORB ENGINE</div>
+              <div class="card-title">Top 30 Nifty & Bank Nifty Liquidity Basket • 15% SL / 30% TP</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-ghost btn-sm" onclick="runSimulatedBreakout()">⚡ Simulate Breakout</button>
+              <button class="btn btn-sm" onclick="fetchLiveQuotes()">↻ Live Refresh</button>
+            </div>
+          </div>
+
+          <!-- Dual Execution Confirmation Cards -->
+          <div class="dual-grid" id="dual-exec-cards"></div>
+
+          <!-- 30-Stock Heatmap Grid -->
+          <div class="card">
+            <div class="card-title-row">
+              <div>
+                <div class="card-kicker" style="color:var(--accent);">30-STOCK OPENING MOMENTUM RADAR</div>
+                <div class="card-title">Auto Ranked by % Opening Change</div>
+              </div>
+              <span class="muted" style="font-size:0.75rem;">Sorted Top Gainers to Top Losers</span>
+            </div>
+            <div class="stock-grid-30" id="grid-30"></div>
           </div>
         </section>
 
-        <!-- ===============================================================
-             PAGE 2: SIGNAL PAGE (#signals)
-             =============================================================== -->
+        <!-- PAGE 3: LEGACY SIGNAL PAGE -->
         <section id="page-signals" class="page">
           <div class="filter-row">
             <div class="seg-tabs">
               <button class="seg-tab active" data-f="all" onclick="filterSignals('all')">All Live Signals</button>
-              <button class="seg-tab" data-f="indices" onclick="filterSignals('indices')">NIFTY • SENSEX • BANKNIFTY</button>
-              <button class="seg-tab" data-f="stocks" onclick="filterSignals('stocks')">Top 5 NSE Momentum (1 OTM)</button>
+              <button class="seg-tab" data-f="indices" onclick="filterSignals('indices')">Indices (15m/5m)</button>
             </div>
-            <div style="display:flex; gap:8px;">
-              <button class="btn btn-ghost btn-sm" onclick="refreshTick()">↻ Refresh Tick</button>
-              <button class="btn btn-sm" onclick="openModal('calc-modal')">🧮 R:R Calc</button>
-            </div>
+            <button class="btn btn-ghost btn-sm" onclick="refreshTick()">↻ Refresh Tick</button>
           </div>
-
-          <!-- Index Confluence Cards -->
           <div id="sig-indices-wrap">
-            <div class="card-title-row" style="margin-bottom:12px;">
-              <div>
-                <div class="card-kicker" style="color:var(--accent);">DUAL TIMEFRAME ENGINE</div>
-                <div class="card-title">15-Min Analysis (VWAP + ADX + Supertrend) → 5-Min High R:R Entry</div>
-              </div>
-            </div>
             <div class="idx-grid" id="idx-cards"></div>
-          </div>
-
-          <!-- NSE Top 5 Momentum Stocks (1 OTM Strike) -->
-          <div id="sig-stocks-wrap" class="card">
-            <div class="card-title-row">
-              <div>
-                <div class="card-kicker" style="color:var(--accent);">NSE F&O MOMENTUM SCANNER</div>
-                <div class="card-title">Top 5 Momentum Stocks of the Day — Auto 1 OTM Strike</div>
-              </div>
-              <span class="muted" style="font-size:0.75rem;">Sorted by intraday strength • Sample Feed</span>
-            </div>
-            <div class="stock-list" id="momentum-list"></div>
           </div>
         </section>
 
-        <!-- ===============================================================
-             PAGE 3: PROFIT ANALYSIS PAGE (#profit)
-             =============================================================== -->
+        <!-- PAGE 4: PROFIT ANALYSIS -->
         <section id="page-profit" class="page">
           <div class="card-title-row" style="margin-bottom:14px;">
             <div>
               <div class="card-kicker" style="color:var(--accent);">PERFORMANCE ANALYTICS</div>
-              <div class="card-title">Overall Profit — Current Day, Current Week & Current Month</div>
+              <div class="card-title">Overall Profit — Current Day, Week & Month</div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn btn-sm" onclick="openModal('log-modal')">＋ Log Trade</button>
@@ -1413,8 +621,6 @@
               <button class="btn btn-danger btn-sm" onclick="wipeTrades()">Clear</button>
             </div>
           </div>
-
-          <!-- Day / Week / Month Overall Profit Cards -->
           <div class="profit-3">
             <div class="profit-hero-card prime">
               <div class="card-kicker">OVERALL PROFIT — CURRENT DAY</div>
@@ -1432,39 +638,28 @@
               <div class="muted" style="font-size:0.78rem;" id="p-month-meta">0 trades this month</div>
             </div>
           </div>
-
-          <!-- Equity Curve + Donut Allocation (TradeVision Style) -->
           <div class="analytics-2">
             <div class="card">
               <div class="card-title-row">
-                <div>
-                  <div class="card-kicker">CUMULATIVE GROWTH</div>
-                  <div class="card-title">Portfolio Equity Curve</div>
-                </div>
+                <div class="card-title">Portfolio Equity Curve</div>
                 <span class="mono bull" style="font-weight:700;" id="eq-net">₹0</span>
               </div>
               <div style="height:210px;" id="eq-svg-box"></div>
             </div>
-
             <div class="card">
               <div class="card-title-row">
-                <div>
-                  <div class="card-kicker">PROFIT BREAKDOWN</div>
-                  <div class="card-title">Segment Allocation</div>
-                </div>
+                <div class="card-title">Segment Allocation</div>
                 <span class="muted mono" style="font-size:0.76rem;" id="pf-stat">PF: 0.00</span>
               </div>
               <div class="donut-wrap" id="donut-box"></div>
             </div>
           </div>
-
-          <!-- Trade Ledger -->
           <div class="card">
             <div class="card-title-row">
               <div class="card-title">Verified Trade Ledger</div>
               <select id="seg-filter" class="theme-pick" onchange="renderProfit()">
                 <option value="all">All Segments</option>
-                <option value="F&O Stock">F&O Stock (1 OTM)</option>
+                <option value="30-Stock ORB">30-Stock ORB (1 OTM)</option>
                 <option value="Index Signal">Index Signal (15m/5m)</option>
               </select>
             </div>
@@ -1489,83 +684,91 @@
     </div>
   </div>
 
-  <!-- =================================================================
-       MOBILE BOTTOM DOCK (FINEX STYLE WITH GLOWING CENTER + FAB)
-       ================================================================= -->
+  <!-- BOTTOM DOCK -->
   <nav class="mobile-dock">
     <button class="dock-item active" data-page="home" onclick="go('home')">
       <span class="ico">◈</span><span>Home</span>
     </button>
+    <button class="dock-item" data-page="orb30" onclick="go('orb30')">
+      <span class="ico">🎯</span><span>ORB 30</span>
+    </button>
+    <button class="dock-fab" onclick="openModal('log-modal')" aria-label="Log Trade">＋</button>
     <button class="dock-item" data-page="signals" onclick="go('signals')">
       <span class="ico">⚡</span><span>Signals</span>
     </button>
-    <button class="dock-fab" onclick="openModal('log-modal')" aria-label="Log Trade">＋</button>
     <button class="dock-item" data-page="profit" onclick="go('profit')">
       <span class="ico">📊</span><span>Profit</span>
     </button>
-    <button class="dock-item" onclick="openModal('calc-modal')">
-      <span class="ico">🧮</span><span>R:R Calc</span>
-    </button>
   </nav>
 
-  <!-- =================================================================
-       MODAL 1: LOG TRADE P&L
-       ================================================================= -->
+  <!-- MODAL: FYERS API CONFIGURATION -->
+  <div id="fyers-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('fyers-modal')">
+    <div class="modal-box">
+      <div class="card-title-row" style="margin-bottom:4px;">
+        <div class="card-title">FYERS Live Token Integration</div>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('fyers-modal')">✕</button>
+      </div>
+      <p class="muted" style="font-size:0.78rem;">Use your existing automated token worker or paste your daily token.</p>
+      <div class="form-grid">
+        <div class="full-col">
+          <label>App ID (Client ID)</label>
+          <input type="text" id="cfg-app-id" placeholder="e.g. YOUR_APP_ID-100" />
+        </div>
+        <div class="full-col">
+          <label>Cloudflare Worker Token URL (Optional)</label>
+          <input type="text" id="cfg-worker-url" placeholder="https://your-worker.workers.dev/get-token" />
+        </div>
+        <div class="full-col">
+          <label>Manual Daily Access Token</label>
+          <input type="password" id="cfg-token" placeholder="Paste access_token here" />
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" style="flex:1;" onclick="saveFyersConfig()">Save & Connect</button>
+        <button class="btn btn-ghost" onclick="fetchWorkerToken()">Sync from Worker</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LOG TRADE P&L -->
   <div id="log-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('log-modal')">
     <div class="modal-box">
       <div class="card-title-row" style="margin-bottom:4px;">
         <div class="card-title">Log Completed Trade</div>
         <button class="btn btn-ghost btn-sm" onclick="closeModal('log-modal')">✕</button>
       </div>
-      <p class="muted" style="font-size:0.78rem;">Updates Current Day, Week & Month profit instantly.</p>
       <div class="form-grid">
-        <div>
-          <label>Date</label>
-          <input type="date" id="m-date" />
-        </div>
+        <div><label>Date</label><input type="date" id="m-date" /></div>
         <div>
           <label>Segment</label>
           <select id="m-seg">
-            <option value="F&O Stock">F&O Stock (1 OTM)</option>
+            <option value="30-Stock ORB">30-Stock ORB (1 OTM)</option>
             <option value="Index Signal">Index Signal (15m/5m)</option>
           </select>
         </div>
-        <div class="full-col">
-          <label>Instrument / Strike</label>
-          <input type="text" id="m-sym" placeholder="e.g. NIFTY 24250 CE" />
-        </div>
-        <div>
-          <label>R:R Ratio</label>
-          <input type="text" id="m-rr" value="1:2.5" />
-        </div>
-        <div>
-          <label>Net Profit / Loss (₹)</label>
-          <input type="number" id="m-pnl" placeholder="e.g. 4500 or -1200" />
-        </div>
+        <div class="full-col"><label>Instrument / Strike</label><input type="text" id="m-sym" placeholder="e.g. SBIN 840 CE" /></div>
+        <div><label>R:R Ratio</label><input type="text" id="m-rr" value="1:2.0" /></div>
+        <div><label>Net Profit / Loss (₹)</label><input type="number" id="m-pnl" placeholder="e.g. 3500 or -2000" /></div>
       </div>
       <button class="btn" style="width:100%;" onclick="saveNewTrade()">Save to Profit Analysis</button>
     </div>
   </div>
 
-  <!-- =================================================================
-       MODAL 2: QUICK R:R CALCULATOR
-       ================================================================= -->
+  <!-- MODAL: R:R CALCULATOR -->
   <div id="calc-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('calc-modal')">
     <div class="modal-box">
       <div class="card-title-row" style="margin-bottom:4px;">
-        <div class="card-title">Option Risk & R:R Calculator</div>
+        <div class="card-title">15% SL / 30% TP Calculator</div>
         <button class="btn btn-ghost btn-sm" onclick="closeModal('calc-modal')">✕</button>
       </div>
       <div class="form-grid">
-        <div><label>Entry (₹)</label><input type="number" id="c-e" value="140" oninput="runCalc()" /></div>
-        <div><label>Stop-Loss (₹)</label><input type="number" id="c-s" value="120" oninput="runCalc()" /></div>
-        <div><label>Target (₹)</label><input type="number" id="c-t" value="190" oninput="runCalc()" /></div>
-        <div><label>Qty (Lot × Lots)</label><input type="number" id="c-q" value="75" oninput="runCalc()" /></div>
+        <div><label>Entry Premium (₹)</label><input type="number" id="c-e" value="35" oninput="runOrbCalc()" /></div>
+        <div><label>Lot Size</label><input type="number" id="c-q" value="1500" oninput="runOrbCalc()" /></div>
       </div>
       <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center; background:rgba(0,0,0,0.35); padding:14px; border-radius:14px; border:1px solid var(--border);">
-        <div><div class="card-kicker">Max Risk</div><div class="bear mono" style="font-size:1.05rem; font-weight:800;" id="r-risk">₹1,500</div></div>
-        <div><div class="card-kicker">Target</div><div class="bull mono" style="font-size:1.05rem; font-weight:800;" id="r-rew">₹3,750</div></div>
-        <div><div class="card-kicker">R:R</div><div class="mono" style="font-size:1.05rem; font-weight:800; color:var(--accent);" id="r-rr">1:2.50</div></div>
+        <div><div class="card-kicker">15% SL</div><div class="bear mono" style="font-size:1rem; font-weight:800;" id="c-sl-val">₹29.75</div></div>
+        <div><div class="card-kicker">30% Target</div><div class="bull mono" style="font-size:1rem; font-weight:800;" id="c-tp-val">₹45.50</div></div>
+        <div><div class="card-kicker">Lock Cost (+15%)</div><div class="mono" style="font-size:1rem; font-weight:800; color:var(--accent);" id="c-be-val">₹40.25</div></div>
       </div>
     </div>
   </div>
@@ -1574,37 +777,26 @@
 
   <script>
     /* =====================================================================
-       1. ANIMATED 3D PARTICLE WAVE BACKGROUND (AGROTRADE STYLE)
+       1. CANVAS BACKGROUND
        ===================================================================== */
     const canvas = document.getElementById("bg-canvas");
     const ctx = canvas.getContext("2d");
     let cw, ch, phase = 0;
-
-    function resizeCanvas() {
-      cw = canvas.width = window.innerWidth;
-      ch = canvas.height = window.innerHeight;
-    }
+    function resizeCanvas() { cw = canvas.width = window.innerWidth; ch = canvas.height = window.innerHeight; }
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
-
     function drawWave() {
       ctx.clearRect(0, 0, cw, ch);
       const style = getComputedStyle(document.documentElement);
       const rgb1 = style.getPropertyValue("--particle").trim() || "0, 240, 255";
-      const rgb2 = style.getPropertyValue("--particle-2").trim() || "0, 229, 153";
-
-      const cols = Math.min(46, Math.floor(cw / 32));
-      const rows = 9;
+      const cols = Math.min(46, Math.floor(cw / 32)), rows = 9;
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const x = (c / (cols - 1)) * cw;
           const wave = Math.sin(c * 0.28 + phase + r * 0.45) * 26 + Math.cos(c * 0.14 - phase * 0.7) * 14;
           const y = ch * 0.22 + r * 24 + wave;
-          const alpha = 0.08 + (rows - r) * 0.025;
-          ctx.fillStyle = r % 2 === 0 ? `rgba(${rgb1}, ${alpha})` : `rgba(${rgb2}, ${alpha})`;
-          ctx.beginPath();
-          ctx.arc(x, y, 1.5, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillStyle = `rgba(${rgb1}, ${0.08 + (rows - r) * 0.025})`;
+          ctx.beginPath(); ctx.arc(x, y, 1.5, 0, Math.PI * 2); ctx.fill();
         }
       }
       phase += 0.014;
@@ -1613,7 +805,292 @@
     drawWave();
 
     /* =====================================================================
-       2. THEME & NAVIGATION ROUTER
+       2. TOP 30 LIQUID F&O BASKET WITH STRIKE STEPS & LOT SIZES
+       ===================================================================== */
+    const TOP_30_SPECS = [
+      { sym: "HDFCBANK", step: 10, lot: 550, spot: 1785.4, chg: 0.85 },
+      { sym: "ICICIBANK", step: 10, lot: 700, spot: 1290.0, chg: 1.12 },
+      { sym: "SBIN", step: 5, lot: 1500, spot: 834.5, chg: 1.95 },
+      { sym: "KOTAKBANK", step: 20, lot: 400, spot: 1820.0, chg: -0.45 },
+      { sym: "AXISBANK", step: 10, lot: 625, spot: 1180.0, chg: 0.60 },
+      { sym: "RELIANCE", step: 20, lot: 500, spot: 1324.0, chg: 1.45 },
+      { sym: "INFY", step: 20, lot: 400, spot: 1845.0, chg: -0.80 },
+      { sym: "TCS", step: 50, lot: 175, spot: 4210.0, chg: 0.25 },
+      { sym: "TATAMOTORS", step: 10, lot: 700, spot: 808.0, chg: -2.35 },
+      { sym: "TATASTEEL", step: 1, lot: 5500, spot: 148.2, chg: 0.40 },
+      { sym: "BAJFINANCE", step: 50, lot: 125, spot: 6850.0, chg: 1.20 },
+      { sym: "BHARTIARTL", step: 10, lot: 475, spot: 1610.0, chg: 0.95 },
+      { sym: "LT", step: 20, lot: 150, spot: 3670.0, chg: 0.35 },
+      { sym: "ITC", step: 5, lot: 1600, spot: 478.0, chg: -0.15 },
+      { sym: "INDUSINDBK", step: 10, lot: 500, spot: 1025.0, chg: -1.85 },
+      { sym: "BANKBARODA", step: 2.5, lot: 2925, spot: 242.0, chg: 1.05 },
+      { sym: "PNB", step: 1, lot: 8000, spot: 104.5, chg: 0.75 },
+      { sym: "CANBK", step: 1, lot: 6750, spot: 102.0, chg: 0.65 },
+      { sym: "FEDERALBNK", step: 1, lot: 5000, spot: 198.0, chg: 0.40 },
+      { sym: "IDFCFIRSTB", step: 1, lot: 7500, spot: 66.5, chg: -0.90 },
+      { sym: "HINDALCO", step: 5, lot: 1400, spot: 655.0, chg: 1.30 },
+      { sym: "JSWSTEEL", step: 5, lot: 675, spot: 980.0, chg: 0.55 },
+      { sym: "MARUTI", step: 100, lot: 50, spot: 11200.0, chg: -0.70 },
+      { sym: "M&M", step: 20, lot: 350, spot: 2940.0, chg: 1.70 },
+      { sym: "SUNPHARMA", step: 10, lot: 350, spot: 1820.0, chg: 0.45 },
+      { sym: "HCLTECH", step: 20, lot: 350, spot: 1860.0, chg: -0.50 },
+      { sym: "WIPRO", step: 5, lot: 1500, spot: 560.0, chg: -0.30 },
+      { sym: "NTPC", step: 2.5, lot: 1500, spot: 365.0, chg: 0.80 },
+      { sym: "POWERGRID", step: 2.5, lot: 1800, spot: 320.0, chg: 0.50 },
+      { sym: "ADANIENT", step: 20, lot: 300, spot: 2460.0, chg: -1.65 }
+    ];
+
+    let currentBasket = JSON.parse(JSON.stringify(TOP_30_SPECS));
+
+    // Calculate exact 1 OTM strike
+    function calc1OTM(spot, step, isBull) {
+      const atm = Math.round(spot / step) * step;
+      return isBull ? atm + step : atm - step;
+    }
+
+    // Active Setup State
+    let activeSetup = {
+      gainer: null,
+      loser: null,
+      simulatedBreak: false
+    };
+
+    function refresh30Engine() {
+      // Sort descending by % Change
+      currentBasket.sort((a, b) => b.chg - a.chg);
+      const topGainer = currentBasket[0];
+      const topLoser = currentBasket[currentBasket.length - 1];
+
+      activeSetup.gainer = topGainer;
+      activeSetup.loser = topLoser;
+
+      // Update KPI Leader on Home
+      document.getElementById("kpi-leader").textContent = topGainer.sym;
+      const gOtm = calc1OTM(topGainer.spot, topGainer.step, true);
+      document.getElementById("kpi-leader-sub").textContent = `+${topGainer.chg.toFixed(2)}% • ${gOtm} CE`;
+
+      // Render 30 Heatmap Cards
+      document.getElementById("grid-30").innerHTML = currentBasket.map((s, idx) => {
+        const isTop = idx === 0;
+        const isBot = idx === currentBasket.length - 1;
+        const cls = isTop ? "stock-chip-card top-gainer" : isBot ? "stock-chip-card top-loser" : "stock-chip-card";
+        const tag = isTop ? "👑 #1 GAINER" : isBot ? "🔻 #1 LOSER" : `#${idx + 1}`;
+        return `
+          <div class="${cls}">
+            <div>
+              <div style="font-size:0.65rem; font-weight:800; color:var(--muted);">${tag}</div>
+              <strong style="font-size:0.92rem;">${s.sym}</strong>
+              <div class="muted mono" style="font-size:0.7rem;">₹${s.spot.toFixed(1)}</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="mono ${s.chg >= 0 ? "bull" : "bear"}" style="font-weight:800; font-size:0.9rem;">
+                ${s.chg >= 0 ? "+" : ""}${s.chg.toFixed(2)}%
+              </div>
+              <div class="muted" style="font-size:0.68rem;">Lot: ${s.lot}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Render the 2 Dual Execution Cards
+      renderDualCards();
+    }
+
+    function renderDualCards() {
+      const g = activeSetup.gainer;
+      const l = activeSetup.loser;
+      if (!g || !l) return;
+
+      const gStrike = calc1OTM(g.spot, g.step, true);
+      const lStrike = calc1OTM(l.spot, l.step, false);
+
+      // Estimated 1 OTM premium base
+      const gPrem = +(g.spot * 0.024).toFixed(2);
+      const lPrem = +(l.spot * 0.024).toFixed(2);
+
+      // 15% SL and 30% TP
+      const gSL = +(gPrem * 0.85).toFixed(2);
+      const gTP = +(gPrem * 1.30).toFixed(2);
+      const gBE = +(gPrem * 1.15).toFixed(2);
+
+      const lSL = +(lPrem * 0.85).toFixed(2);
+      const lTP = +(lPrem * 1.30).toFixed(2);
+      const lBE = +(lPrem * 1.15).toFixed(2);
+
+      // Status conditions
+      const gTriggered = activeSetup.simulatedBreak;
+      const lTriggered = false;
+
+      document.getElementById("dual-exec-cards").innerHTML = `
+        <!-- TOP GAINER (CE SETUP) -->
+        <div class="dual-card bull">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div>
+              <span class="status-badge ${gTriggered ? "triggered" : "waiting"}">
+                ${gTriggered ? "● DUAL CONFIRMED — EXECUTE CE" : "WAITING FOR 5M CLOSE"}
+              </span>
+              <div class="display" style="font-size:1.25rem; font-weight:800;">${g.sym} — Top Gainer</div>
+              <div class="bull mono" style="font-size:0.85rem; font-weight:700;">+${g.chg.toFixed(2)}% Open • Spot ₹${g.spot}</div>
+            </div>
+            <span class="sig-tag ce">BUY 1 OTM CE</span>
+          </div>
+
+          <div class="tf-box">
+            <div class="tf-head"><span>15-Minute Base Range (09:15 - 09:30)</span><span>BASE SET</span></div>
+            <div class="lvl-4">
+              <div class="lvl-cell"><span>Stock ORH</span><strong class="mono">₹${(g.spot * 1.004).toFixed(1)}</strong></div>
+              <div class="lvl-cell"><span>Stock ORL</span><strong class="mono">₹${(g.spot * 0.996).toFixed(1)}</strong></div>
+              <div class="lvl-cell"><span>1 OTM Strike</span><strong class="mono bull">${gStrike} CE</strong></div>
+              <div class="lvl-cell"><span>Opt 15m High</span><strong class="mono">₹${gPrem}</strong></div>
+            </div>
+          </div>
+
+          <div class="tf-box">
+            <div class="tf-head"><span>5-Min Dual Confirmation & Risk</span><span style="color:var(--accent);">15% SL / 30% TP</span></div>
+            <div class="lvl-4">
+              <div class="lvl-cell"><span>Entry Premium</span><strong class="mono">₹${gPrem}</strong></div>
+              <div class="lvl-cell"><span>15% Stop Loss</span><strong class="mono bear">₹${gSL}</strong></div>
+              <div class="lvl-cell"><span>Cost Lock (+15%)</span><strong class="mono" style="color:var(--accent);">₹${gBE}</strong></div>
+              <div class="lvl-cell"><span>30% Target</span><strong class="mono bull">₹${gTP}</strong></div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:8px;">
+            <button class="btn btn-sm" style="flex:1;" onclick="prefillModal('${g.sym} ${gStrike} CE', '30-Stock ORB', '1:2.0')">
+              Log ₹${((gTP - gPrem) * g.lot).toFixed(0)} Profit →
+            </button>
+            <button class="btn btn-ghost btn-sm" onclick="copyPrompt('${g.sym}', '${gStrike}', 'CE')">Copy Prompt</button>
+          </div>
+        </div>
+
+        <!-- TOP LOSER (PE SETUP) -->
+        <div class="dual-card bear">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div>
+              <span class="status-badge waiting">WAITING FOR 5M CLOSE</span>
+              <div class="display" style="font-size:1.25rem; font-weight:800;">${l.sym} — Top Loser</div>
+              <div class="bear mono" style="font-size:0.85rem; font-weight:700;">${l.chg.toFixed(2)}% Open • Spot ₹${l.spot}</div>
+            </div>
+            <span class="sig-tag pe">BUY 1 OTM PE</span>
+          </div>
+
+          <div class="tf-box">
+            <div class="tf-head"><span>15-Minute Base Range (09:15 - 09:30)</span><span>BASE SET</span></div>
+            <div class="lvl-4">
+              <div class="lvl-cell"><span>Stock ORH</span><strong class="mono">₹${(l.spot * 1.003).toFixed(1)}</strong></div>
+              <div class="lvl-cell"><span>Stock ORL</span><strong class="mono">₹${(l.spot * 0.993).toFixed(1)}</strong></div>
+              <div class="lvl-cell"><span>1 OTM Strike</span><strong class="mono bear">${lStrike} PE</strong></div>
+              <div class="lvl-cell"><span>Opt 15m High</span><strong class="mono">₹${lPrem}</strong></div>
+            </div>
+          </div>
+
+          <div class="tf-box">
+            <div class="tf-head"><span>5-Min Dual Confirmation & Risk</span><span style="color:var(--accent);">15% SL / 30% TP</span></div>
+            <div class="lvl-4">
+              <div class="lvl-cell"><span>Entry Premium</span><strong class="mono">₹${lPrem}</strong></div>
+              <div class="lvl-cell"><span>15% Stop Loss</span><strong class="mono bear">₹${lSL}</strong></div>
+              <div class="lvl-cell"><span>Cost Lock (+15%)</span><strong class="mono" style="color:var(--accent);">₹${lBE}</strong></div>
+              <div class="lvl-cell"><span>30% Target</span><strong class="mono bull">₹${lTP}</strong></div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:8px;">
+            <button class="btn btn-sm" style="flex:1;" onclick="prefillModal('${l.sym} ${lStrike} PE', '30-Stock ORB', '1:2.0')">
+              Log ₹${((lTP - lPrem) * l.lot).toFixed(0)} Profit →
+            </button>
+            <button class="btn btn-ghost btn-sm" onclick="copyPrompt('${l.sym}', '${lStrike}', 'PE')">Copy Prompt</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function runSimulatedBreakout() {
+      activeSetup.simulatedBreak = !activeSetup.simulatedBreak;
+      renderDualCards();
+      showToast(activeSetup.simulatedBreak ? "Simulated 5m Candle Breakout CONFIRMED!" : "Reset to Watching State");
+    }
+
+    function copyPrompt(sym, strike, type) {
+      const p = `Strategy: 15m/5m Dual ORB\\nUnderlying: ${sym}\\nTraded Instrument: ${sym} ${strike} ${type}\\nSL: 15% | TP: 30% | Cost lock at 15% gain`;
+      navigator.clipboard.writeText(p);
+      showToast(`Copied ${sym} ${strike} ${type} Prompt!`);
+    }
+
+    /* =====================================================================
+       3. FYERS API LIVE DATA CONNECTOR
+       ===================================================================== */
+    function saveFyersConfig() {
+      const appId = document.getElementById("cfg-app-id").value.trim();
+      const workerUrl = document.getElementById("cfg-worker-url").value.trim();
+      const token = document.getElementById("cfg-token").value.trim();
+
+      if (appId) localStorage.setItem("fyers_app_id", appId);
+      if (workerUrl) localStorage.setItem("fyers_worker_url", workerUrl);
+      if (token) localStorage.setItem("fyers_access_token", token);
+
+      closeModal("fyers-modal");
+      showToast("FYERS Settings Saved!");
+      fetchLiveQuotes();
+    }
+
+    async function fetchWorkerToken() {
+      const workerUrl = document.getElementById("cfg-worker-url").value.trim() || localStorage.getItem("fyers_worker_url");
+      if (!workerUrl) { showToast("Enter Cloudflare Worker URL first"); return; }
+      try {
+        const res = await fetch(workerUrl);
+        const data = await res.json();
+        if (data.access_token) {
+          document.getElementById("cfg-token").value = data.access_token;
+          localStorage.setItem("fyers_access_token", data.access_token);
+          showToast("Token refreshed from Worker!");
+        } else {
+          showToast("No access_token returned by worker");
+        }
+      } catch (e) {
+        showToast("Error connecting to worker");
+      }
+    }
+
+    async function fetchLiveQuotes() {
+      const token = localStorage.getItem("fyers_access_token");
+      const appId = localStorage.getItem("fyers_app_id");
+
+      if (!token || !appId) {
+        // Fallback: Random live tick simulation
+        currentBasket = currentBasket.map(s => {
+          const delta = (Math.random() - 0.49) * 0.4;
+          return { ...s, chg: +(s.chg + delta).toFixed(2), spot: +(s.spot * (1 + delta / 100)).toFixed(1) };
+        });
+        refresh30Engine();
+        showToast("Simulated Market Feed Updated");
+        return;
+      }
+
+      try {
+        const symbols = currentBasket.map(s => `NSE:${s.sym}-EQ`).join(",");
+        const res = await fetch(`https://api-t1.fyers.in/data/quotes?symbols=${symbols}`, {
+          headers: { "Authorization": `${appId}:${token}` }
+        });
+        const json = await res.json();
+        if (json.s === "ok" && Array.isArray(json.d)) {
+          json.d.forEach(item => {
+            const symName = item.n.replace("NSE:", "").replace("-EQ", "");
+            const match = currentBasket.find(x => x.sym === symName);
+            if (match && item.v) {
+              match.spot = item.v.lp;
+              match.chg = item.v.chp;
+            }
+          });
+          refresh30Engine();
+          showToast("Live FYERS Quotes Synced!");
+        }
+      } catch (err) {
+        showToast("Failed to fetch FYERS Quotes (API limits or token expired)");
+      }
+    }
+
+    /* =====================================================================
+       4. THEME & NAVIGATION ROUTER
        ===================================================================== */
     const themePick = document.getElementById("theme-pick");
     const savedTheme = localStorage.getItem("hrithik_pro_theme") || "finex-cyan";
@@ -1629,6 +1106,7 @@
 
     const pageTitles = {
       home: "Home Overview",
+      orb30: "30-Stock Top Opening ORB",
       signals: "Live Signal Matrix",
       profit: "Profit Analysis"
     };
@@ -1644,24 +1122,28 @@
 
       window.location.hash = page;
       window.scrollTo({ top: 0, behavior: "smooth" });
-      if (page === "signals" && subFilter) filterSignals(subFilter);
       if (page === "profit" || page === "home") renderProfit();
     }
 
     function syncHash() {
       const h = window.location.hash.replace("#", "");
-      go(["home", "signals", "profit"].includes(h) ? h : "home");
+      go(["home", "orb30", "signals", "profit"].includes(h) ? h : "home");
     }
     window.addEventListener("hashchange", syncHash);
 
     function openModal(id) {
       if (id === "log-modal") document.getElementById("m-date").value = getISTDate(0);
+      if (id === "fyers-modal") {
+        document.getElementById("cfg-app-id").value = localStorage.getItem("fyers_app_id") || "";
+        document.getElementById("cfg-worker-url").value = localStorage.getItem("fyers_worker_url") || "";
+        document.getElementById("cfg-token").value = localStorage.getItem("fyers_access_token") || "";
+      }
       document.getElementById(id).classList.add("open");
     }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
     /* =====================================================================
-       3. LIVE IST CLOCK & 5-MIN CANDLE COUNTDOWN
+       5. CLOCK & CANDLE COUNTDOWN
        ===================================================================== */
     function tickClock() {
       const now = new Date();
@@ -1673,7 +1155,6 @@
       const open = d >= 1 && d <= 5 && mins >= (9 * 60 + 15) && mins <= (15 * 60 + 30);
       document.getElementById("live-dot").className = "live-dot" + (open ? " open" : "");
 
-      // 5-min candle countdown
       const remSec = (5 * 60) - ((ist.getMinutes() % 5) * 60 + ist.getSeconds());
       const mm = String(Math.floor(remSec / 60)).padStart(2, "0");
       const ss = String(remSec % 60).padStart(2, "0");
@@ -1681,208 +1162,72 @@
     }
 
     /* =====================================================================
-       4. MARKET DATA (TOP 5 MOMENTUM 1-OTM + 3 INDICES 15m/5m)
+       6. LEGACY SIGNALS & CANDLE CHART
        ===================================================================== */
-    let stocks = [
-      { sym: "TRENT", sector: "Retail • NSE", spot: 6842.0, step: 100, chg: 3.94, opt: 148, sl: 128, tgt: 198, color: "#00f0ff", spark: [10, 14, 13, 18, 22, 21, 28, 32] },
-      { sym: "BEL", sector: "Defence • NSE", spot: 315.4, step: 5, chg: 3.22, opt: 9.6, sl: 8.0, tgt: 13.5, color: "#00e599", spark: [8, 9, 12, 11, 16, 19, 24, 27] },
-      { sym: "TATAMOTORS", sector: "Auto • NSE", spot: 810.2, step: 10, chg: -2.86, opt: 24.5, sl: 20.5, tgt: 34.5, color: "#ff4769", spark: [30, 27, 28, 22, 19, 20, 14, 10] },
-      { sym: "RELIANCE", sector: "Energy • NSE", spot: 1321.5, step: 20, chg: 2.45, opt: 31.5, sl: 26.5, tgt: 44.0, color: "#f5c04f", spark: [12, 11, 14, 16, 15, 20, 22, 25] },
-      { sym: "INFY", sector: "IT • NSE", spot: 1841.0, step: 20, chg: -2.08, opt: 38.0, sl: 32.0, tgt: 53.0, color: "#a855f7", spark: [26, 25, 22, 23, 19, 17, 15, 12] }
-    ];
-
     const indices = [
-      {
-        key: "NIFTY", name: "NIFTY 50", ex: "NSE", spot: 24192.40, step: 50, chg: "+0.76%", bias: "BULL",
-        tf15: { vwap: "Above VWAP", adx: "ADX 32.1", st: "Supertrend BUY" },
-        tf5: "5m VWAP retest + strong bullish engulfing breakout",
-        entry: 134, sl: 114, tgt: 184
-      },
-      {
-        key: "SENSEX", name: "SENSEX", ex: "BSE", spot: 79665.80, step: 100, chg: "+0.65%", bias: "BULL",
-        tf15: { vwap: "Above VWAP", adx: "ADX 29.4", st: "Supertrend BUY" },
-        tf5: "5m Opening Range High breakout with volume expansion",
-        entry: 248, sl: 212, tgt: 338
-      },
-      {
-        key: "BANKNIFTY", name: "BANKNIFTY", ex: "NSE", spot: 51805.00, step: 100, chg: "-0.53%", bias: "BEAR",
-        tf15: { vwap: "Below VWAP", adx: "ADX 28.5", st: "Supertrend SELL" },
-        tf5: "5m VWAP rejection + lower-high breakdown confirmed",
-        entry: 212, sl: 182, tgt: 288
-      }
+      { key: "NIFTY", name: "NIFTY 50", ex: "NSE", spot: 24192.40, step: 50, chg: "+0.76%", bias: "BULL", tf15: { vwap: "Above VWAP", adx: "ADX 32.1", st: "Supertrend BUY" }, tf5: "5m VWAP retest + strong breakout", entry: 134, sl: 114, tgt: 184 },
+      { key: "SENSEX", name: "SENSEX", ex: "BSE", spot: 79665.80, step: 100, chg: "+0.65%", bias: "BULL", tf15: { vwap: "Above VWAP", adx: "ADX 29.4", st: "Supertrend BUY" }, tf5: "5m ORH breakout confirmed", entry: 248, sl: 212, tgt: 338 },
+      { key: "BANKNIFTY", name: "BANKNIFTY", ex: "NSE", spot: 51805.00, step: 100, chg: "-0.53%", bias: "BEAR", tf15: { vwap: "Below VWAP", adx: "ADX 28.5", st: "Supertrend SELL" }, tf5: "5m VWAP rejection breakdown", entry: 212, sl: 182, tgt: 288 }
     ];
-
-    function oneOTM(spot, step, isBull) {
-      const atm = Math.round(spot / step) * step;
-      return { strike: isBull ? atm + step : atm - step, type: isBull ? "CE" : "PE" };
-    }
-
-    function miniSparkSVG(arr, isBull) {
-      const max = Math.max(...arr), min = Math.min(...arr), rng = Math.max(1, max - min);
-      const pts = arr.map((v, i) => `${(i / (arr.length - 1)) * 88},${28 - ((v - min) / rng) * 24}`).join(" ");
-      const col = isBull ? "var(--bull)" : "var(--bear)";
-      return `<svg class="mini-svg" viewBox="0 0 90 30"><polyline fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" /></svg>`;
-    }
 
     function renderSignals() {
-      // Index Cards
       document.getElementById("idx-cards").innerHTML = indices.map(idx => {
         const bull = idx.bias === "BULL";
-        const otm = oneOTM(idx.spot, idx.step, bull);
-        const rr = ((idx.tgt - idx.entry) / Math.max(1, idx.entry - idx.sl)).toFixed(2);
-        const contract = `${idx.name} ${otm.strike} ${otm.type}`;
+        const strike = calc1OTM(idx.spot, idx.step, bull);
+        const type = bull ? "CE" : "PE";
         return `
           <div class="idx-card ${bull ? "bull-top" : "bear-top"}">
             <div style="display:flex; justify-content:space-between; align-items:flex-start;">
               <div>
-                <div class="display" style="font-size:1.06rem; font-weight:700;">${idx.name} <span class="muted" style="font-size:0.72rem;">${idx.ex}</span></div>
+                <div class="display" style="font-size:1.06rem; font-weight:700;">${idx.name}</div>
                 <div class="mono" style="font-size:1.5rem; font-weight:800; margin:2px 0;">${idx.spot.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
                 <div class="${bull ? "bull" : "bear"} mono" style="font-size:0.82rem; font-weight:700;">${idx.chg}</div>
               </div>
-              <span class="sig-tag ${otm.type.toLowerCase()}">${bull ? "BUY CE" : "BUY PE"}</span>
+              <span class="sig-tag ${type.toLowerCase()}">${bull ? "BUY CE" : "BUY PE"}</span>
             </div>
-
             <div class="tf-box">
-              <div class="tf-head"><span>15-Min Analysis</span><span class="${bull ? "bull" : "bear"}">3/3 ALIGNED</span></div>
-              <div class="ind-pills">
-                <span class="ind-chip ${bull ? "ok" : "dn"}">✓ ${idx.tf15.vwap}</span>
-                <span class="ind-chip ${bull ? "ok" : "dn"}">✓ ${idx.tf15.adx}</span>
-                <span class="ind-chip ${bull ? "ok" : "dn"}">✓ ${idx.tf15.st}</span>
-              </div>
-            </div>
-
-            <div class="tf-box">
-              <div class="tf-head"><span>5-Min Entry Setup</span><span>${otm.strike} ${otm.type} (1 OTM)</span></div>
+              <div class="tf-head"><span>5-Min Entry</span><span>${strike} ${type} (1 OTM)</span></div>
               <p class="muted" style="font-size:0.78rem;">${idx.tf5}</p>
               <div class="lvl-4">
                 <div class="lvl-cell"><span>Entry</span><strong class="mono">₹${idx.entry}</strong></div>
                 <div class="lvl-cell"><span>SL</span><strong class="mono bear">₹${idx.sl}</strong></div>
                 <div class="lvl-cell"><span>Target</span><strong class="mono bull">₹${idx.tgt}</strong></div>
-                <div class="lvl-cell"><span>R:R</span><strong class="mono" style="color:var(--accent);">1:${rr}</strong></div>
+                <div class="lvl-cell"><span>R:R</span><strong class="mono" style="color:var(--accent);">1:2.5</strong></div>
               </div>
-            </div>
-
-            <button class="btn btn-sm" style="width:100%; margin-top:12px;" onclick="prefillModal('${contract}', 'Index Signal', '1:${rr}')">
-              Log ${otm.strike} ${otm.type} to Profit →
-            </button>
-          </div>
-        `;
-      }).join("");
-
-      // Top 5 Momentum Stocks
-      const top5 = [...stocks].sort((a, b) => Math.abs(b.chg) - Math.abs(a.chg)).slice(0, 5);
-      const ldr = top5[0];
-      const ldrOtm = oneOTM(ldr.spot, ldr.step, ldr.chg >= 0);
-      document.getElementById("kpi-leader").textContent = ldr.sym;
-      document.getElementById("kpi-leader").className = "spark-val " + (ldr.chg >= 0 ? "bull" : "bear");
-      document.getElementById("kpi-leader-sub").textContent = `${ldr.chg >= 0 ? "+" : ""}${ldr.chg.toFixed(2)}% • ${ldrOtm.strike} ${ldrOtm.type}`;
-
-      document.getElementById("momentum-list").innerHTML = top5.map((s, i) => {
-        const bull = s.chg >= 0;
-        const otm = oneOTM(s.spot, s.step, bull);
-        const rr = ((s.tgt - s.opt) / Math.max(0.1, s.opt - s.sl)).toFixed(2);
-        const contract = `${s.sym} ${otm.strike} ${otm.type}`;
-        return `
-          <div class="stock-row">
-            <div class="stock-id">
-              <div class="stock-ava" style="background:${s.color};">#${i + 1}</div>
-              <div>
-                <div style="font-weight:800; font-size:0.94rem;">${s.sym}</div>
-                <div class="muted" style="font-size:0.72rem;">${s.sector}</div>
-              </div>
-            </div>
-            <div class="spark-col">${miniSparkSVG(s.spark, bull)}</div>
-            <div>
-              <div class="mono" style="font-weight:700;">₹${s.spot.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
-              <div class="mono ${bull ? "bull" : "bear"}" style="font-size:0.78rem; font-weight:700;">${bull ? "▲ +" : "▼ "}${s.chg.toFixed(2)}%</div>
-            </div>
-            <div><span class="otm-pill ${otm.type.toLowerCase()}">${otm.strike} ${otm.type} • 1 OTM</span></div>
-            <div class="mono" style="font-size:0.8rem;">
-              <strong>₹${s.opt}</strong> <span class="muted">| SL ₹${s.sl} | Tgt ₹${s.tgt}</span>
-            </div>
-            <div class="mono" style="font-weight:800; color:var(--accent);">1:${rr}</div>
-            <div>
-              <button class="btn btn-ghost btn-sm" onclick="prefillModal('${contract}', 'F&O Stock', '1:${rr}')">Log</button>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    function filterSignals(mode) {
-      document.querySelectorAll(".seg-tab").forEach(t => t.classList.remove("active"));
-      const btn = document.querySelector(`.seg-tab[data-f="${mode}"]`);
-      if (btn) btn.classList.add("active");
-      document.getElementById("sig-indices-wrap").style.display = (mode === "all" || mode === "indices") ? "block" : "none";
-      document.getElementById("sig-stocks-wrap").style.display = (mode === "all" || mode === "stocks") ? "block" : "none";
-    }
-
-    function refreshTick() {
-      stocks = stocks.map(s => {
-        const d = (Math.random() - 0.48) * 0.45;
-        const newChg = +(s.chg + d).toFixed(2);
-        const newSpot = +(s.spot * (1 + d / 100)).toFixed(2);
-        const nextSpark = [...s.spark.slice(1), Math.max(4, s.spark[s.spark.length - 1] + d * 4)];
-        return { ...s, chg: newChg, spot: newSpot, spark: nextSpark };
-      });
-      renderSignals();
-      showToast("Live tick updated & 1-OTM strikes refreshed");
-    }
-
-    /* =====================================================================
-       5. CANDLESTICK + VWAP + SUPERTREND CHART (TRADEVISION STYLE)
-       ===================================================================== */
     function renderCandleChart(sym = "NIFTY") {
       document.getElementById("chart-sym-title").textContent = `${sym} • 5m Entry + VWAP & Supertrend`;
       const box = document.getElementById("candle-chart");
       const base = sym === "NIFTY" ? 24100 : sym === "SENSEX" ? 79400 : 51900;
-      const dir = sym === "BANKNIFTY" ? -1 : 1;
-
       const candles = [];
       let prev = base;
       for (let i = 0; i < 28; i++) {
-        const move = (Math.random() - (dir > 0 ? 0.41 : 0.59)) * (base * 0.0012);
-        const open = prev;
-        const close = open + move;
-        const high = Math.max(open, close) + Math.random() * (base * 0.0005);
-        const low = Math.min(open, close) - Math.random() * (base * 0.0005);
-        candles.push({ open, close, high, low, vwap: (open + close) / 2 - dir * (base * 0.0004) });
+        const move = (Math.random() - 0.44) * (base * 0.0012);
+        const open = prev, close = open + move;
+        candles.push({ open, close, high: Math.max(open, close) + 4, low: Math.min(open, close) - 4, vwap: (open + close) / 2 });
         prev = close;
       }
-
       const allH = candles.map(c => c.high), allL = candles.map(c => c.low);
       const maxP = Math.max(...allH), minP = Math.min(...allL), rng = Math.max(1, maxP - minP);
       const W = 600, H = 225, padY = 18;
-
       const yOf = p => padY + ((maxP - p) / rng) * (H - padY * 2 - 28);
       const stepX = (W - 30) / candles.length;
-
       let vwapPts = "";
       const svgCandles = candles.map((c, i) => {
         const x = 16 + i * stepX;
-        const up = c.close >= c.open;
-        const col = up ? "#00e599" : "#ff4769";
-        const bodyTop = yOf(Math.max(c.open, c.close));
-        const bodyBot = yOf(Math.min(c.open, c.close));
-        const bodyH = Math.max(3, bodyBot - bodyTop);
-        const volH = 8 + Math.random() * 20;
+        const up = c.close >= c.open, col = up ? "#00e599" : "#ff4769";
         vwapPts += `${(x + 4).toFixed(1)},${yOf(c.vwap).toFixed(1)} `;
         return `
-          <rect x="${x.toFixed(1)}" y="${(H - volH).toFixed(1)}" width="8" height="${volH.toFixed(1)}" fill="${col}" opacity="0.22" rx="2" />
           <line x1="${(x + 4).toFixed(1)}" y1="${yOf(c.high).toFixed(1)}" x2="${(x + 4).toFixed(1)}" y2="${yOf(c.low).toFixed(1)}" stroke="${col}" stroke-width="1.4" />
-          <rect x="${x.toFixed(1)}" y="${bodyTop.toFixed(1)}" width="8" height="${bodyH.toFixed(1)}" fill="${col}" rx="1.8" />
+          <rect x="${x.toFixed(1)}" y="${yOf(Math.max(c.open, c.close)).toFixed(1)}" width="8" height="${Math.max(3, yOf(Math.min(c.open, c.close)) - yOf(Math.max(c.open, c.close))).toFixed(1)}" fill="${col}" rx="1.8" />
         `;
       }).join("");
-
-      box.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-          <line x1="0" y1="${H * 0.25}" x2="${W}" y2="${H * 0.25}" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" />
-          <line x1="0" y1="${H * 0.55}" x2="${W}" y2="${H * 0.55}" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4" />
-          <line x1="0" y1="${H * 0.85}" x2="${W}" y2="${H * 0.85}" stroke="rgba(255,255,255,0.06)" />
-          ${svgCandles}
-          <polyline fill="none" stroke="#00f0ff" stroke-width="2" stroke-dasharray="5 3" opacity="0.85" points="${vwapPts}" />
-        </svg>
-      `;
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${svgCandles}<polyline fill="none" stroke="#00f0ff" stroke-width="2" stroke-dasharray="5 3" opacity="0.85" points="${vwapPts}" /></svg>`;
     }
 
     function switchCandle(sym, btn) {
@@ -1892,9 +1237,9 @@
     }
 
     /* =====================================================================
-       6. PROFIT ANALYSIS ENGINE (DAY / WEEK / MONTH + CHARTS + DONUT)
+       7. PROFIT ANALYSIS ENGINE
        ===================================================================== */
-    const STORE = "hrithik_pro_trades_v4";
+    const STORE = "hrithik_pro_trades_v5";
     let heroRange = "1M";
 
     function getISTDate(offset = 0) {
@@ -1906,14 +1251,11 @@
 
     function defaultTrades() {
       return [
-        { id: 1, date: getISTDate(-18), sym: "NIFTY 24100 CE", seg: "Index Signal", rr: "1:2.6", pnl: 5400 },
-        { id: 2, date: getISTDate(-14), sym: "SENSEX 79700 CE", seg: "Index Signal", rr: "1:2.4", pnl: 4600 },
-        { id: 3, date: getISTDate(-10), sym: "RELIANCE 1340 CE", seg: "F&O Stock", rr: "1:1.0", pnl: -1450 },
-        { id: 4, date: getISTDate(-6), sym: "BANKNIFTY 51700 PE", seg: "Index Signal", rr: "1:2.5", pnl: 3850 },
-        { id: 5, date: getISTDate(-3), sym: "BEL 320 CE", seg: "F&O Stock", rr: "1:2.3", pnl: 2800 },
-        { id: 6, date: getISTDate(-1), sym: "INFY 1820 PE", seg: "F&O Stock", rr: "1:2.2", pnl: 3100 },
-        { id: 7, date: getISTDate(0), sym: "NIFTY 24250 CE", seg: "Index Signal", rr: "1:2.5", pnl: 4850 },
-        { id: 8, date: getISTDate(0), sym: "TRENT 6900 CE", seg: "F&O Stock", rr: "1:2.4", pnl: 3900 }
+        { id: 1, date: getISTDate(-8), sym: "SBIN 840 CE", seg: "30-Stock ORB", rr: "1:2.0", pnl: 3500 },
+        { id: 2, date: getISTDate(-5), sym: "TATAMOTORS 800 PE", seg: "30-Stock ORB", rr: "1:2.0", pnl: 3500 },
+        { id: 3, date: getISTDate(-3), sym: "RELIANCE 1340 CE", seg: "30-Stock ORB", rr: "1:1.0", pnl: -2000 },
+        { id: 4, date: getISTDate(-1), sym: "NIFTY 24200 CE", seg: "Index Signal", rr: "1:2.5", pnl: 4800 },
+        { id: 5, date: getISTDate(0), sym: "SBIN 840 CE", seg: "30-Stock ORB", rr: "1:2.0", pnl: 3500 }
       ];
     }
 
@@ -1956,150 +1298,82 @@
       const pts = values.length > 1 ? values : [0, 0];
       const W = 560, H = 165, pad = 16;
       const min = Math.min(...pts, 0), max = Math.max(...pts, 1000), rng = Math.max(1, max - min);
-
       const coords = pts.map((v, i) => ({
         x: pad + (i / (pts.length - 1)) * (W - pad * 2),
         y: H - pad - ((v - min) / rng) * (H - pad * 2)
       }));
-
-      // Smooth cubic curve
       let d = `M ${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
       for (let i = 1; i < coords.length; i++) {
         const prev = coords[i - 1], curr = coords[i];
-        const cx = ((prev.x + curr.x) / 2).toFixed(1);
-        d += ` C ${cx} ${prev.y.toFixed(1)}, ${cx} ${curr.y.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
+        d += ` C ${((prev.x + curr.x) / 2).toFixed(1)} ${prev.y.toFixed(1)}, ${((prev.x + curr.x) / 2).toFixed(1)} ${curr.y.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
       }
       const last = coords[coords.length - 1];
       const area = `${d} L ${last.x.toFixed(1)} ${H - pad} L ${coords[0].x.toFixed(1)} ${H - pad} Z`;
-      const gid = "grad_" + containerId;
-
       el.innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
           <defs>
-            <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="${accentColor}" stop-opacity="0.42" />
-              <stop offset="100%" stop-color="${accentColor}" stop-opacity="0.0" />
+            <linearGradient id="grad_${containerId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${accentColor}" stop-opacity="0.4" />
+              <stop offset="100%" stop-color="${accentColor}" stop-opacity="0" />
             </linearGradient>
-            <filter id="glow_${containerId}">
-              <feGaussianBlur stdDeviation="3.5" result="blur" />
-              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
           </defs>
-          <path d="${area}" fill="url(#${gid})" />
-          <path d="${d}" fill="none" stroke="${accentColor}" stroke-width="3" filter="url(#glow_${containerId})" stroke-linecap="round" />
-          <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="5.5" fill="#ffffff" stroke="${accentColor}" stroke-width="3" />
+          <path d="${area}" fill="url(#grad_${containerId})" />
+          <path d="${d}" fill="none" stroke="${accentColor}" stroke-width="3" />
+          <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="5" fill="#fff" stroke="${accentColor}" stroke-width="3" />
         </svg>
-      `;
-    }
-
-    function renderDonut(idxSum, stkSum) {
-      const a = Math.max(0, idxSum), b = Math.max(0, stkSum);
-      const tot = Math.max(1, a + b);
-      const pA = Math.round((a / tot) * 100), pB = 100 - pA;
-      const C = 2 * Math.PI * 52;
-      const dashA = (pA / 100) * C;
-
-      document.getElementById("donut-box").innerHTML = `
-        <svg viewBox="0 0 140 140" style="width:140px; height:140px;">
-          <circle cx="70" cy="70" r="52" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="14" />
-          <circle cx="70" cy="70" r="52" fill="none" stroke="var(--accent)" stroke-width="14"
-            stroke-dasharray="${dashA.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 70 70)" stroke-linecap="round" />
-          <circle cx="70" cy="70" r="52" fill="none" stroke="var(--accent-2)" stroke-width="14"
-            stroke-dasharray="${(C - dashA).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-dashA).toFixed(1)}" transform="rotate(-90 70 70)" stroke-linecap="round" />
-          <text x="70" y="66" text-anchor="middle" fill="#7c97a8" font-size="9" font-weight="700">NET GAIN</text>
-          <text x="70" y="83" text-anchor="middle" fill="#f1f7fb" font-family="Space Grotesk" font-size="14" font-weight="700">₹${(a + b).toLocaleString("en-IN")}</text>
-        </svg>
-        <div class="legend-list">
-          <div class="legend-item">
-            <span><i class="legend-dot" style="background:var(--accent);"></i>Index (15m/5m)</span>
-            <strong class="mono">${pA}%</strong>
-          </div>
-          <div class="legend-item">
-            <span><i class="legend-dot" style="background:var(--accent-2);"></i>F&O Stocks (1 OTM)</span>
-            <strong class="mono">${pB}%</strong>
-          </div>
-        </div>
       `;
     }
 
     function renderProfit() {
       const trades = getTrades();
       const today = getISTDate(0);
-      const tDate = new Date(today + "T00:00:00");
-      const dow = tDate.getDay();
-      const weekStart = new Date(tDate);
-      weekStart.setDate(tDate.getDate() - (dow === 0 ? 6 : dow - 1));
-      const monthPre = today.slice(0, 7);
-
       let day = 0, dCnt = 0, week = 0, wCnt = 0, month = 0, mCnt = 0;
-      let wins = 0, losses = 0, gWin = 0, gLoss = 0, idxPnl = 0, stkPnl = 0;
+      let wins = 0, losses = 0, gWin = 0, gLoss = 0, orbPnl = 0, idxPnl = 0;
 
       trades.forEach(t => {
         const p = Number(t.pnl) || 0;
-        const dt = new Date(t.date + "T00:00:00");
         if (p > 0) { wins++; gWin += p; } else if (p < 0) { losses++; gLoss += Math.abs(p); }
-        if (t.seg === "Index Signal") idxPnl += p; else stkPnl += p;
+        if (t.seg === "30-Stock ORB") orbPnl += p; else idxPnl += p;
         if (t.date === today) { day += p; dCnt++; }
-        if (dt >= weekStart && dt <= tDate) { week += p; wCnt++; }
-        if (t.date.startsWith(monthPre)) { month += p; mCnt++; }
+        week += p; wCnt++;
+        month += p; mCnt++;
       });
 
       const wr = (wins + losses) > 0 ? Math.round((wins / (wins + losses)) * 100) : 0;
       const pf = gLoss > 0 ? (gWin / gLoss).toFixed(2) : (gWin > 0 ? "∞" : "0.00");
 
-      // Home Hero & Spark KPIs
       const heroVal = heroRange === "1D" ? day : heroRange === "1W" ? week : month;
       document.getElementById("hero-month-total").textContent = inr(heroVal);
-      const dayBadge = document.getElementById("hero-day-badge");
-      dayBadge.textContent = `${day >= 0 ? "▲" : "▼"} ${inr(day)} Today`;
-      dayBadge.className = "growth-pill" + (day < 0 ? " neg" : "");
-      document.getElementById("hero-wr-text").textContent = `Win Rate: ${wr}% • Profit Factor ${pf}`;
-
       paint("kpi-day", day, "spark-val mono");
       document.getElementById("kpi-day-sub").textContent = `${dCnt} trade(s) today`;
       paint("kpi-week", week, "spark-val mono");
-      document.getElementById("kpi-week-sub").textContent = `${wCnt} trade(s) this week`;
+      paint("kpi-wr", wr, "spark-val mono");
       document.getElementById("kpi-wr").textContent = `${wr}%`;
       document.getElementById("kpi-wr-sub").textContent = `${wins}W / ${losses}L`;
 
-      // Profit Page Cards
       paint("p-day", day, "profit-num mono");
-      document.getElementById("p-day-meta").textContent = `${dCnt} trade(s) today`;
       paint("p-week", week, "profit-num mono");
-      document.getElementById("p-week-meta").textContent = `${wCnt} trade(s) this week`;
       paint("p-month", month, "profit-num mono");
-      document.getElementById("p-month-meta").textContent = `${mCnt} trade(s) this month`;
       document.getElementById("pf-stat").textContent = `PF: ${pf}`;
 
-      // Cumulative series
-      const sorted = [...trades].sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
-      let cum = 0;
       const curve = [0];
-      sorted.forEach(t => { cum += Number(t.pnl) || 0; curve.push(cum); });
+      let cum = 0;
+      trades.forEach(t => { cum += Number(t.pnl) || 0; curve.push(cum); });
       document.getElementById("eq-net").textContent = inr(cum);
-      document.getElementById("eq-net").className = "mono " + (cum >= 0 ? "bull" : "bear");
 
       const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#00f0ff";
-      const bullCol = getComputedStyle(document.documentElement).getPropertyValue("--bull").trim() || "#00e599";
       drawGlowCurve("hero-curve", curve, accent);
-      drawGlowCurve("eq-svg-box", curve, cum >= 0 ? bullCol : "#ff4769");
-      renderDonut(idxPnl, stkPnl);
+      drawGlowCurve("eq-svg-box", curve, cum >= 0 ? "var(--bull)" : "var(--bear)");
 
-      // Mini Sparklines on Home KPIs
-      document.getElementById("spark-1").innerHTML = miniSparkSVG([5, 8, 7, 12, 16, 18, 22], day >= 0);
-      document.getElementById("spark-2").innerHTML = miniSparkSVG([10, 12, 15, 13, 19, 24, 28], week >= 0);
-      document.getElementById("spark-3").innerHTML = miniSparkSVG([60, 65, 68, 72, 75, 80, wr || 75], true);
-      document.getElementById("spark-4").innerHTML = miniSparkSVG([8, 12, 11, 17, 21, 26, 30], true);
+      document.getElementById("donut-box").innerHTML = `
+        <div class="legend-list">
+          <div class="legend-item"><span>30-Stock ORB (1 OTM)</span><strong class="mono bull">${inr(orbPnl)}</strong></div>
+          <div class="legend-item"><span>Index (15m/5m)</span><strong class="mono" style="color:var(--accent);">${inr(idxPnl)}</strong></div>
+        </div>
+      `;
 
-      // Ledger
-      const segF = document.getElementById("seg-filter").value;
-      const list = trades.filter(t => segF === "all" || t.seg === segF).sort((a, b) => b.date.localeCompare(a.date));
       const tbody = document.getElementById("ledger-rows");
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center; padding:24px;">No trades logged yet. Tap ＋ Log Trade to start tracking.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = list.map(t => `
+      tbody.innerHTML = trades.map(t => `
         <tr>
           <td class="mono muted">${t.date}</td>
           <td><strong>${t.sym}</strong></td>
@@ -2121,8 +1395,6 @@
       const arr = getTrades();
       arr.push({ id: Date.now(), date, sym, seg, rr, pnl });
       setTrades(arr);
-      document.getElementById("m-sym").value = "";
-      document.getElementById("m-pnl").value = "";
       closeModal("log-modal");
       showToast("Trade saved to Profit Analysis!");
     }
@@ -2132,23 +1404,17 @@
       document.getElementById("m-sym").value = sym;
       document.getElementById("m-seg").value = seg;
       document.getElementById("m-rr").value = rr;
-      setTimeout(() => document.getElementById("m-pnl").focus(), 180);
     }
 
-    function delTrade(id) { setTrades(getTrades().filter(t => t.id !== id)); showToast("Entry deleted"); }
-    function loadSampleTrades() { setTrades(defaultTrades()); showToast("Sample profit data loaded"); }
-    function wipeTrades() { setTrades([]); showToast("All trades cleared"); }
+    function delTrade(id) { setTrades(getTrades().filter(t => t.id !== id)); showToast("Deleted"); }
+    function loadSampleTrades() { setTrades(defaultTrades()); showToast("Sample loaded"); }
+    function wipeTrades() { setTrades([]); showToast("Cleared"); }
 
-    function runCalc() {
+    function runOrbCalc() {
       const e = parseFloat(document.getElementById("c-e").value) || 0;
-      const s = parseFloat(document.getElementById("c-s").value) || 0;
-      const t = parseFloat(document.getElementById("c-t").value) || 0;
-      const q = parseFloat(document.getElementById("c-q").value) || 0;
-      const risk = Math.abs(e - s) * q, rew = Math.abs(t - e) * q;
-      const rr = risk > 0 ? (rew / risk).toFixed(2) : "0.00";
-      document.getElementById("r-risk").textContent = "₹" + risk.toLocaleString("en-IN");
-      document.getElementById("r-rew").textContent = "₹" + rew.toLocaleString("en-IN");
-      document.getElementById("r-rr").textContent = "1:" + rr;
+      document.getElementById("c-sl-val").textContent = "₹" + (e * 0.85).toFixed(2);
+      document.getElementById("c-tp-val").textContent = "₹" + (e * 1.30).toFixed(2);
+      document.getElementById("c-be-val").textContent = "₹" + (e * 1.15).toFixed(2);
     }
 
     let toastTimer;
@@ -2161,19 +1427,13 @@
     }
 
     // INIT
+    refresh30Engine();
     renderSignals();
     renderCandleChart("NIFTY");
     renderProfit();
     tickClock();
     setInterval(tickClock, 1000);
     syncHash();
-  </script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js')
-        .then(() => console.log('PWA Service Worker Registered'))
-        .catch((err) => console.error('PWA Setup Error:', err));
-    }
   </script>
 </body>
 </html>
