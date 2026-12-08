@@ -1,7 +1,8 @@
-const CACHE_NAME = 'hrithik-terminal-v5';
+const CACHE_NAME = 'hrithik-terminal-v6';
 const ASSETS = [
   './',
   './index.html',
+  './indices.html',
   './movers.html',
   './signals.html',
   './performance.html',
