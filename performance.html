@@ -96,8 +96,10 @@
   </div>
 </main>
 
+<!-- BOTTOM NAVIGATION BAR (NOW INCLUDES INDICES!) -->
 <nav class="bottom-nav">
   <a href="index.html"><span class="ico">📊</span><span>Dashboard</span></a>
+  <a href="indices.html"><span class="ico">🏛️</span><span>Indices</span></a>
   <a href="movers.html"><span class="ico">🔥</span><span>Top 3</span></a>
   <a href="signals.html"><span class="ico">🎯</span><span>Signals</span></a>
   <a href="performance.html" class="on"><span class="ico">📈</span><span>Weekly P&amp;L</span></a>
@@ -147,7 +149,7 @@ function renderWeeklyPerf() {
       <tr>
         <td class="mono"><b>${row.day}</b> <span class="mu" style="font-size:10px;">(${row.date})</span></td>
         <td class="mono">${row.trades} / ${MAX_DAY_TRADES}</td>
-        <td class="mono">${row.wins}W - ${row.losses}L</td>
+        <td class="mono">${row.wins} - ${row.losses}L</td>
         <td class="mono ${row.pnl >= 0 ? 'u' : 'd'}"><b>${row.pnl >= 0 ? '+' : '-'}₹${Math.abs(row.pnl).toLocaleString('en-IN')}</b></td>
         <td class="mono">₹${row.eodCap.toLocaleString('en-IN')}</td>
         <td class="mono ${row.pnl >= 0 ? 'u' : 'd'}">${roc >= 0 ? '+' : ''}${roc}%</td>
