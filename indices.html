@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>HRITHIK PRO | Major Indices Terminal</title>
+<title>HRITHIK PRO | Single Signal Index Terminal</title>
 <meta name="theme-color" content="#050914">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="styles.css">
 
 <style>
-/* Indices Page Specific Styles */
+/* Index Tab Bar */
 .index-tab-bar {
   display: flex;
   gap: 8px;
@@ -41,21 +41,29 @@
   box-shadow: 0 0 12px var(--ac-glow);
 }
 
-/* Strategy Rules Card */
-.rule-card {
+/* Strategic Parameter Grid */
+.param-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+@media(max-width: 768px) { .param-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.param-card {
   background: rgba(5,9,20,0.7);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 10px 12px;
 }
-.rule-card small {
+.param-card small {
   display: block;
   font-size: 9.5px;
   color: var(--mu);
   text-transform: uppercase;
   font-weight: 700;
 }
-.rule-card b {
+.param-card b {
   display: block;
   font-size: 12.5px;
   font-family: "JetBrains Mono", monospace;
@@ -76,6 +84,46 @@
   color: var(--ac);
   background: rgba(0,229,255,0.15);
   font-weight: 800;
+}
+
+/* Single Prime Signal Card */
+.prime-signal-card {
+  background: var(--bg-solid);
+  border: 1px solid var(--bd-hi);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+.prime-signal-card.ce { border-left: 5px solid var(--up); }
+.prime-signal-card.pe { border-left: 5px solid var(--dn); }
+
+/* Range Indicator Bar */
+.track-bar-wrap { position: relative; height: 10px; background: #0b1528; border-radius: 6px; margin: 26px 0 18px; border: 1px solid var(--line); }
+.track-bar-fill { position: absolute; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--dn), var(--ac), var(--up)); }
+.track-pin {
+  position: absolute; top: 50%; transform: translate(-50%, -50%);
+  width: 12px; height: 12px; border-radius: 50%; z-index: 3;
+}
+.track-pin.sl-pin { left: 0%; background: var(--dn); border: 2px solid #fff; }
+.track-pin.entry-pin { left: 37.5%; background: var(--ac); border: 2px solid #fff; width: 15px; height: 15px; }
+.track-pin.be-pin { left: 75%; background: var(--warn); border: 2px solid #fff; }
+.track-pin.tp-pin { left: 100%; background: var(--up); border: 2px solid #fff; }
+
+.price-needle {
+  position: absolute; top: -22px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; z-index: 6;
+}
+.needle-tag {
+  background: var(--ac); color: #03131A; font-weight: 800; font-size: 10px;
+  padding: 2px 7px; border-radius: 4px; white-space: nowrap; font-family: "JetBrains Mono", monospace;
+  box-shadow: 0 0 10px var(--ac);
+}
+.needle-dot {
+  width: 8px; height: 8px; background: #fff; border-radius: 50%; margin-top: 1px;
+  border: 2px solid var(--ac); box-shadow: 0 0 8px #fff;
 }
 </style>
 </head>
@@ -111,15 +159,15 @@
 </header>
 
 <main>
-  <!-- Index Selection Tabs -->
+  <!-- Indices Selector Tabs -->
   <div class="index-tab-bar">
-    <button class="index-tab-btn active" onclick="selectIndex('NIFTY')">NIFTY 50</button>
-    <button class="index-tab-btn" onclick="selectIndex('BANKNIFTY')">BANKNIFTY</button>
-    <button class="index-tab-btn" onclick="selectIndex('SENSEX')">SENSEX</button>
-    <button class="index-tab-btn" onclick="selectIndex('FINNIFTY')">FINNIFTY</button>
+    <button class="index-tab-btn active" onclick="switchIndex('NIFTY')">NIFTY 50</button>
+    <button class="index-tab-btn" onclick="switchIndex('BANKNIFTY')">BANKNIFTY</button>
+    <button class="index-tab-btn" onclick="switchIndex('SENSEX')">SENSEX</button>
+    <button class="index-tab-btn" onclick="switchIndex('FINNIFTY')">FINNIFTY</button>
   </div>
 
-  <!-- Active Index KPI Header -->
+  <!-- KPI Grid -->
   <div class="kpi-grid">
     <div class="tile">
       <small id="idxNameLabel">Index Spot Price</small>
@@ -132,119 +180,51 @@
       <div class="sub-txt" id="idxWindowCountdown">Entry Cut-Off: 10:45 AM</div>
     </div>
     <div class="tile">
-      <small>Progressive Multiplier</small>
-      <b id="idxCurrentMultiplier" class="mono" style="color:var(--ac);">1x Base</b>
-      <div class="sub-txt">Max Position Cap: 3x</div>
+      <small>Progressive Sizing</small>
+      <b id="idxMultiplierDisplay" class="mono" style="color:var(--ac);">1x Position</b>
+      <div class="sub-txt">Max Position Multiplier: 3x</div>
     </div>
     <div class="tile">
-      <small>Daily Target Status</small>
-      <b id="idxDailyTargetCount" class="mono">0 / 2</b>
-      <div class="sub-txt">Cap: 2 Successful Hits</div>
+      <small>Daily Target Limit</small>
+      <b id="idxDailyHitsDisplay" class="mono">0 / 2</b>
+      <div class="sub-txt">Cap: 2 Hits Max / Day</div>
     </div>
   </div>
 
-  <!-- Strategy Rules Summary Banner -->
+  <!-- Strategy Parameters Summary -->
+  <div class="param-grid">
+    <div class="param-card">
+      <small>Profit Target</small>
+      <b class="u">+25 Premium Pts</b>
+    </div>
+    <div class="param-card">
+      <small>Trailing Breakeven</small>
+      <b style="color:var(--ac);">@ +15 Pts (Cost SL)</b>
+    </div>
+    <div class="param-card">
+      <small>Position Scaling</small>
+      <div style="display:flex; gap:4px; margin-top:3px;">
+        <span class="step-pill active" id="pill1x">1x</span>
+        <span class="step-pill" id="pill2x">2x</span>
+        <span class="step-pill" id="pill3x">3x Max</span>
+      </div>
+    </div>
+    <div class="param-card">
+      <small>Square-Off / Limit</small>
+      <b class="d">3:15 PM (0 Overnight)</b>
+    </div>
+  </div>
+
+  <!-- SINGLE DIRECTIONAL QUALIFIED SIGNAL -->
+  <div id="singleSignalContainer"></div>
+
+  <!-- Active Executions Table -->
   <div class="box">
     <div class="dh">
-      <b>📋 Premium Filter 25 Parameters</b>
-      <span class="badge ce">3-Min Timeframe &middot; Weekly OTM</span>
+      <b>⚡ Active Index Executions</b>
+      <span class="badge done">Progressive Sizing Enabled</span>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px;">
-      <div class="rule-card">
-        <small>Target Objective</small>
-        <b class="u">+25 Premium Pts</b>
-      </div>
-      <div class="rule-card">
-        <small>Trailing Breakeven</small>
-        <b style="color:var(--ac);">@ +15 Pts (Cost SL)</b>
-      </div>
-      <div class="rule-card">
-        <small>Position Scaling</small>
-        <div style="display:flex; gap:4px; margin-top:3px;">
-          <span class="step-pill active" id="pill1x">1x</span>
-          <span class="step-pill" id="pill2x">2x</span>
-          <span class="step-pill" id="pill3x">3x Max</span>
-        </div>
-      </div>
-      <div class="rule-card">
-        <small>Square-Off / Limit</small>
-        <b class="d">3:15 PM (0 Overnight)</b>
-      </div>
-    </div>
-  </div>
-
-  <!-- Independent CE & PE Execution Panels -->
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-    <!-- CE Options Panel -->
-    <div class="mover-panel" style="border-top:3px solid var(--up);">
-      <h3 class="u">
-        <span>▲ Call Option (CE) Radar</span>
-        <span class="badge ce" id="ceStrikeName">1-OTM 24550 CE</span>
-      </h3>
-      <div class="compact-checks" style="grid-template-columns:1fr; margin-bottom:10px;">
-        <div class="mini-check ticked" id="ceCheck1">
-          <span class="mini-box-indicator">✓</span>
-          <span>Time is between 9:21 AM and 10:45 AM</span>
-        </div>
-        <div class="mini-check pending" id="ceCheck2">
-          <span class="mini-box-indicator">○</span>
-          <span>3-Min Premium Momentum &gt; Reference</span>
-        </div>
-      </div>
-      <div class="lvl" style="text-align:left; padding:10px; margin-bottom:10px;">
-        <div style="display:flex; justify-content:space-between;">
-          <small>CE Current Premium</small>
-          <small class="mono">Lot Size: <span id="ceLotSize">25</span></small>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:2px;">
-          <b class="mono" style="font-size:20px;" id="ceOptionLtp">₹112.50</b>
-          <span class="u mono" style="font-size:12px;">Target: ₹137.50 (+25)</span>
-        </div>
-      </div>
-      <button class="btn success" style="width:100%; justify-content:center;" onclick="executeIndexTrade('CE')">
-        🎯 Buy CE (<span id="ceMultiplierText">1x</span> Size)
-      </button>
-    </div>
-
-    <!-- PE Options Panel -->
-    <div class="mover-panel" style="border-top:3px solid var(--dn);">
-      <h3 class="d">
-        <span>▼ Put Option (PE) Radar</span>
-        <span class="badge pe" id="peStrikeName">1-OTM 24500 PE</span>
-      </h3>
-      <div class="compact-checks" style="grid-template-columns:1fr; margin-bottom:10px;">
-        <div class="mini-check ticked" id="peCheck1">
-          <span class="mini-box-indicator">✓</span>
-          <span>Time is between 9:21 AM and 10:45 AM</span>
-        </div>
-        <div class="mini-check pending" id="peCheck2">
-          <span class="mini-box-indicator">○</span>
-          <span>3-Min Premium Breakdown &gt; Reference</span>
-        </div>
-      </div>
-      <div class="lvl" style="text-align:left; padding:10px; margin-bottom:10px;">
-        <div style="display:flex; justify-content:space-between;">
-          <small>PE Current Premium</small>
-          <small class="mono">Lot Size: <span id="peLotSize">25</span></small>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:2px;">
-          <b class="mono" style="font-size:20px;" id="peOptionLtp">₹98.20</b>
-          <span class="d mono" style="font-size:12px;">Target: ₹123.20 (+25)</span>
-        </div>
-      </div>
-      <button class="btn danger" style="width:100%; justify-content:center;" onclick="executeIndexTrade('PE')">
-        🎯 Buy PE (<span id="peMultiplierText">1x</span> Size)
-      </button>
-    </div>
-  </div>
-
-  <!-- Active Trades for this Strategy -->
-  <div class="box" style="margin-top:14px;">
-    <div class="dh">
-      <b>⚡ Active Index Executions (Trail BE @ +15 Pts)</b>
-      <span class="badge done">Independent CE / PE</span>
-    </div>
-    <div id="indexActiveTradesContainer"></div>
+    <div id="activeTradesContainer"></div>
   </div>
 </main>
 
@@ -260,57 +240,92 @@
 
 <script src="common.js"></script>
 <script>
-// Strategy Specifications & State
+// Strategy Config & Data State
 const STRATEGY_CONFIG = {
   PT_TARGET: 25,
-  BE_TRAIL: 15,
+  BE_TRIGGER: 15,
+  SL_POINTS: 15,
   MAX_DAILY_HITS: 2,
-  CUTOFF_MINS: 10 * 60 + 45, // 10:45 AM
-  START_MINS: 9 * 60 + 21,   // 9:21 AM
+  START_MINS: 9 * 60 + 21,    // 9:21 AM
+  CUTOFF_MINS: 10 * 60 + 45,  // 10:45 AM
   SQUAREOFF_MINS: 15 * 60 + 15 // 3:15 PM
 };
 
-const INDICES_DATA = {
-  NIFTY: { spot: 24520.40, chg: '+142.10 (+0.58%)', lot: 25, ceStrike: '24550 CE', ceLtp: 112.50, peStrike: '24500 PE', peLtp: 98.20 },
-  BANKNIFTY: { spot: 52340.80, chg: '+310.40 (+0.60%)', lot: 15, ceStrike: '52400 CE', ceLtp: 240.00, peStrike: '52300 PE', peLtp: 215.50 },
-  SENSEX: { spot: 80420.15, chg: '+480.20 (+0.60%)', lot: 10, ceStrike: '80500 CE', ceLtp: 290.00, peStrike: '80300 PE', peLtp: 275.00 },
-  FINNIFTY: { spot: 23680.90, chg: '+115.30 (+0.49%)', lot: 25, ceStrike: '23700 CE', ceLtp: 92.40, peStrike: '23650 PE', peLtp: 88.00 }
+// 4 Benchmarks with dynamic directional filter
+const INDICES_DATABASE = {
+  NIFTY: {
+    spot: 24520.40,
+    chg: '+142.10 (+0.58%)',
+    direction: 'BULLISH',
+    strike: '24550 CE',
+    optType: 'CE',
+    ltp: 112.50,
+    lotSize: 25,
+    check1: true,
+    check2: true
+  },
+  BANKNIFTY: {
+    spot: 52340.80,
+    chg: '+310.40 (+0.60%)',
+    direction: 'BULLISH',
+    strike: '52400 CE',
+    optType: 'CE',
+    ltp: 240.00,
+    lotSize: 15,
+    check1: true,
+    check2: false
+  },
+  SENSEX: {
+    spot: 80420.15,
+    chg: '-280.20 (-0.35%)',
+    direction: 'BEARISH',
+    strike: '80300 PE',
+    optType: 'PE',
+    ltp: 275.00,
+    lotSize: 10,
+    check1: true,
+    check2: true
+  },
+  FINNIFTY: {
+    spot: 23680.90,
+    chg: '+115.30 (+0.49%)',
+    direction: 'BULLISH',
+    strike: '23700 CE',
+    optType: 'CE',
+    ltp: 92.40,
+    lotSize: 25,
+    check1: false,
+    check2: false
+  }
 };
 
-let currentIndex = 'NIFTY';
-let currentMultiplier = 1; // 1x, 2x, 3x
+let activeIndex = 'NIFTY';
+let currentMultiplier = 1;
 let dailyTargetHits = 0;
 let indexTrades = [];
 
-function selectIndex(key) {
-  currentIndex = key;
-  document.querySelectorAll('.index-tab-btn').forEach(b => {
-    b.classList.toggle('active', b.textContent.includes(key));
+function switchIndex(indexKey) {
+  activeIndex = indexKey;
+  document.querySelectorAll('.index-tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.includes(indexKey));
   });
-  renderIndexView();
+  renderIndexDashboard();
 }
 
-function renderIndexView() {
-  const data = INDICES_DATA[currentIndex];
-  document.getElementById('idxNameLabel').textContent = `${currentIndex} Spot`;
-  document.getElementById('idxSpotPrice').textContent = data.spot.toLocaleString('en-IN', { minimumFractionDigits: 2 });
-  document.getElementById('idxChange').textContent = data.chg;
+function renderIndexDashboard() {
+  const item = INDICES_DATABASE[activeIndex];
+  document.getElementById('idxNameLabel').textContent = `${activeIndex} Spot Price`;
+  document.getElementById('idxSpotPrice').textContent = item.spot.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+  document.getElementById('idxChange').textContent = item.chg;
+  document.getElementById('idxChange').className = `sub-txt mono ${item.direction === 'BULLISH' ? 'u' : 'd'}`;
 
-  document.getElementById('ceStrikeName').textContent = `1-OTM ${data.ceStrike}`;
-  document.getElementById('peStrikeName').textContent = `1-OTM ${data.peStrike}`;
-
-  document.getElementById('ceLotSize').textContent = data.lot;
-  document.getElementById('peLotSize').textContent = data.lot;
-
-  document.getElementById('ceOptionLtp').textContent = `₹${data.ceLtp.toFixed(2)}`;
-  document.getElementById('peOptionLtp').textContent = `₹${data.peLtp.toFixed(2)}`;
-
-  updateWindowStatus();
-  updateMultiplierDisplay();
-  renderIndexTrades();
+  updateWindowTiming();
+  updateProgressivePills();
+  renderSingleSignal(item);
+  renderActiveTrades();
 }
 
-function updateWindowStatus() {
+function updateWindowTiming() {
   const now = new Date();
   const ist = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
   const curMins = ist.getHours() * 60 + ist.getMinutes();
@@ -320,51 +335,213 @@ function updateWindowStatus() {
 
   if (curMins >= STRATEGY_CONFIG.START_MINS && curMins <= STRATEGY_CONFIG.CUTOFF_MINS) {
     statusEl.textContent = 'ACTIVE';
-    statusEl.className = 'u mono';
-    countEl.textContent = 'Cut-off: 10:45 AM';
+    statusEl.className = 'mono u';
+    countEl.textContent = 'Entry Cut-off: 10:45 AM';
   } else if (curMins > STRATEGY_CONFIG.CUTOFF_MINS && curMins < STRATEGY_CONFIG.SQUAREOFF_MINS) {
     statusEl.textContent = 'LOCKED';
-    statusEl.className = 'warn mono';
+    statusEl.className = 'mono warn';
     countEl.textContent = 'Past 10:45 AM Entry Cut-off';
   } else {
     statusEl.textContent = 'CLOSED';
-    statusEl.className = 'd mono';
+    statusEl.className = 'mono d';
     countEl.textContent = 'Square-Off 3:15 PM Passed';
   }
 }
 
-function updateMultiplierDisplay() {
-  document.getElementById('idxCurrentMultiplier').textContent = `${currentMultiplier}x Position`;
-  document.getElementById('ceMultiplierText').textContent = `${currentMultiplier}x`;
-  document.getElementById('peMultiplierText').textContent = `${currentMultiplier}x`;
-
+function updateProgressivePills() {
+  document.getElementById('idxMultiplierDisplay').textContent = `${currentMultiplier}x Position`;
+  document.getElementById('idxDailyHitsDisplay').textContent = `${dailyTargetHits} / ${STRATEGY_CONFIG.MAX_DAILY_HITS}`;
   document.getElementById('pill1x').className = `step-pill ${currentMultiplier === 1 ? 'active' : ''}`;
   document.getElementById('pill2x').className = `step-pill ${currentMultiplier === 2 ? 'active' : ''}`;
   document.getElementById('pill3x').className = `step-pill ${currentMultiplier === 3 ? 'active' : ''}`;
-  document.getElementById('idxDailyTargetCount').textContent = `${dailyTargetHits} / ${STRATEGY_CONFIG.MAX_DAILY_HITS}`;
 }
 
-function executeIndexTrade(type) {
+// Render Only One Filtered Signal Per Index
+function renderSingleSignal(item) {
+  const container = document.getElementById('singleSignalContainer');
+  const isCe = item.optType === 'CE';
+  const entryPx = item.ltp;
+  const slPx = +(entryPx - STRATEGY_CONFIG.SL_POINTS).toFixed(2);
+  const bePx = +(entryPx + STRATEGY_CONFIG.BE_TRIGGER).toFixed(2);
+  const tpPx = +(entryPx + STRATEGY_CONFIG.PT_TARGET).toFixed(2);
+  const isReady = item.check1 && item.check2;
+
+  container.innerHTML = `
+    <div class="prime-signal-card ${isCe ? 'ce' : 'pe'}">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="sc-sym">${activeIndex} 1-OTM ${item.strike}</span>
+          <span class="badge ${isCe ? 'ce' : 'pe'}">${item.direction}</span>
+          <span class="mono mu" style="font-size:11px;">Lot Size: ${item.lotSize} &middot; Size: ${currentMultiplier}x</span>
+        </div>
+        <div>
+          ${isReady
+            ? `<button class="btn sm ${isCe ? 'success' : 'danger'}" onclick="takeIndexSignal()">🎯 Enter ${item.optType} (${currentMultiplier}x Size)</button>`
+            : `<span class="badge done">Awaiting 3-Min Confirmation</span>`
+          }
+        </div>
+      </div>
+
+      <!-- Verification Checkboxes -->
+      <div class="compact-checks" style="margin-bottom:12px;">
+        <div class="mini-check ${item.check1 ? 'ticked' : 'pending'}">
+          <span class="mini-box-indicator">${item.check1 ? '✓' : '○'}</span>
+          <span><b>Rule 1:</b> 9:21 AM &le; Time &le; 10:45 AM Entry Window</span>
+        </div>
+        <div class="mini-check ${item.check2 ? 'ticked' : 'pending'}">
+          <span class="mini-box-indicator">${item.check2 ? '✓' : '○'}</span>
+          <span><b>Rule 2:</b> 3-Min Premium Momentum &gt; Reference Level</span>
+        </div>
+      </div>
+
+      <!-- Price Tracking Range Bar -->
+      <div class="price-track-container" style="margin-top:0;">
+        <div class="pt-header">
+          <span class="mu">Structure: SL -15 pts | Breakeven @ +15 pts | TP +25 pts</span>
+          <span class="mono">Current Option LTP: <b class="u">₹${item.ltp.toFixed(2)}</b></span>
+        </div>
+
+        <div class="track-bar-wrap">
+          <div class="track-bar-fill" style="width:100%;"></div>
+          <!-- Stop Loss Pin -->
+          <div class="track-pin sl-pin" title="SL (-15 pts)"></div>
+          <!-- Entry Pin (37.5% mark) -->
+          <div class="track-pin entry-pin" title="Entry Price"></div>
+          <!-- Breakeven Pin (75% mark) -->
+          <div class="track-pin be-pin" title="Breakeven Trigger (+15 pts)"></div>
+          <!-- Target Pin (100% mark) -->
+          <div class="track-pin tp-pin" title="Target (+25 pts)"></div>
+
+          <div class="price-needle" style="left:37.5%;">
+            <span class="needle-tag">ENTRY ₹${entryPx.toFixed(2)}</span>
+            <span class="needle-dot"></span>
+          </div>
+        </div>
+
+        <div class="pt-labels">
+          <div>
+            <small class="d">Initial SL (-15)</small>
+            <b class="d">₹${slPx.toFixed(2)}</b>
+          </div>
+          <div style="text-align:center;">
+            <small style="color:var(--ac);">Entry</small>
+            <b style="color:var(--ac);">₹${entryPx.toFixed(2)}</b>
+          </div>
+          <div style="text-align:center;">
+            <small class="warn">Trail BE (+15)</small>
+            <b class="warn">₹${bePx.toFixed(2)}</b>
+          </div>
+          <div style="text-align:right;">
+            <small class="u">Target (+25)</small>
+            <b class="u">₹${tpPx.toFixed(2)}</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Execution Controls
+function takeIndexSignal() {
   if (dailyTargetHits >= STRATEGY_CONFIG.MAX_DAILY_HITS) {
-    alert('Daily Limit Reached: 2 Successful Targets completed! Trading locked.');
+    alert('Daily Limit Reached (2 Successful Targets Completed). Protect Capital!');
     return;
   }
 
-  const data = INDICES_DATA[currentIndex];
-  const entryPx = type === 'CE' ? data.ceLtp : data.peLtp;
-  const targetPx = +(entryPx + STRATEGY_CONFIG.PT_TARGET).toFixed(2);
-  const slPx = +(entryPx - 15).toFixed(2); // Initial SL
+  const item = INDICES_DATABASE[activeIndex];
+  const entryPx = item.ltp;
+  const slPx = +(entryPx - STRATEGY_CONFIG.SL_POINTS).toFixed(2);
+  const tpPx = +(entryPx + STRATEGY_CONFIG.PT_TARGET).toFixed(2);
 
-  const trade = {
+  const newTrade = {
     id: Date.now(),
-    index: currentIndex,
-    sym: `${currentIndex} ${type === 'CE' ? data.ceStrike : data.peStrike}`,
-    type: type,
+    index: activeIndex,
+    sym: `${activeIndex} ${item.strike}`,
+    type: item.optType,
     multiplier: currentMultiplier,
+    lotSize: item.lotSize,
     entryPx: entryPx,
-    exitPx: targetPx,
-    targetPx: targetPx,
     slPx: slPx,
-    trailTriggered: false,
+    targetPx: tpPx,
+    exitPx: tpPx,
+    beTriggered: false,
     isOpen: true,
-    entryTime: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2
+    entryTime: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+  };
+
+  indexTrades.unshift(newTrade);
+  renderActiveTrades();
+  alert(`Trade Executed for ${newTrade.sym} at ₹${entryPx} with ${currentMultiplier}x sizing!`);
+}
+
+function trailToCost(id) {
+  const t = indexTrades.find(x => x.id === id);
+  if (!t || !t.isOpen) return;
+  t.slPx = t.entryPx; // Lock Breakeven
+  t.beTriggered = true;
+  renderActiveTrades();
+  alert(`Protected! SL for ${t.sym} moved to Cost (₹${t.entryPx}) after +15 pt run.`);
+}
+
+function settleIndexTrade(id, isWin) {
+  const t = indexTrades.find(x => x.id === id);
+  if (!t || !t.isOpen) return;
+
+  t.isOpen = false;
+  t.exitPx = isWin ? t.targetPx : t.slPx;
+  t.status = isWin ? 'TARGET HIT (+25 PTS)' : (t.beTriggered ? 'COST HIT (₹0 BE)' : 'SL HIT (-15 PTS)');
+
+  if (isWin) {
+    dailyTargetHits++;
+    if (currentMultiplier < 3) currentMultiplier++; // Scale 1x -> 2x -> 3x
+  } else {
+    currentMultiplier = 1; // Reset to 1x on loss
+  }
+
+  updateProgressivePills();
+  renderActiveTrades();
+}
+
+function renderActiveTrades() {
+  const container = document.getElementById('activeTradesContainer');
+  if (!indexTrades.length) {
+    container.innerHTML = '<p class="mu" style="font-size:12px; text-align:center; padding:12px;">No active index executions.</p>';
+    return;
+  }
+
+  container.innerHTML = indexTrades.map(t => `
+    <div class="trade-card ${t.type.toLowerCase()}">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+        <div>
+          <b>${t.sym}</b>
+          <span class="badge ${t.type.toLowerCase()}" style="margin-left:4px;">${t.multiplier}x Multiplier</span>
+          <span class="mu" style="font-size:11px; margin-left:4px;">@ ${t.entryTime}</span>
+        </div>
+        <span class="badge done">${t.isOpen ? (t.beTriggered ? '🛡️ BE ACTIVE' : 'OPEN') : t.status}</span>
+      </div>
+
+      <div class="grid4">
+        <div class="lvl"><small>Entry</small><b>₹${t.entryPx.toFixed(2)}</b></div>
+        <div class="lvl"><small>SL</small><b class="d">₹${t.slPx.toFixed(2)}</b></div>
+        <div class="lvl"><small>Target (+25)</small><b class="u">₹${t.targetPx.toFixed(2)}</b></div>
+        <div class="lvl"><small>Status</small><b>${t.isOpen ? 'LIVE' : `₹${t.exitPx}`}</b></div>
+      </div>
+
+      ${t.isOpen ? `
+        <div style="display:flex; gap:6px; margin-top:8px; justify-content:flex-end;">
+          ${!t.beTriggered ? `<button class="btn sm" onclick="trailToCost(${t.id})">🛡️ +15 Pts (Move SL to Cost)</button>` : ''}
+          <button class="btn sm success" onclick="settleIndexTrade(${t.id}, true)">Hit +25 Target</button>
+          <button class="btn sm danger" onclick="settleIndexTrade(${t.id}, false)">Hit SL</button>
+        </div>
+      ` : ''}
+    </div>
+  `).join('');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderIndexDashboard();
+  setInterval(updateWindowTiming, 15000);
+});
+</script>
+</body>
+</html>
