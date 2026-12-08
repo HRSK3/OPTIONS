@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-theme="cyber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>HRITHIK PRO | Weekly P&amp;L</title>
+<meta name="theme-color" content="#050914">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="tb">
+  <a class="brand" href="index.html">
+    <div class="logo-box">H</div>
+    <div>
+      <h1 id="brandTitle">HRITHIK TERMINAL</h1>
+      <span class="sub">CAPITAL PROJECTION &middot; MON TO FRI</span>
+    </div>
+  </a>
+  <div style="display:flex; align-items:center; gap:6px;">
+    <div style="position:relative;">
+      <button class="theme-picker-btn" onclick="toggleThemeMenu(event)">🎨 <span id="currentThemeName">Cyber</span></button>
+      <div class="theme-dropdown" id="themeDropdown">
+        <button class="theme-opt active" onclick="setTheme('cyber', 'Cyber Cyan')"><span class="theme-dot" style="background:#00E5FF;"></span> Cyber Cyan</button>
+        <button class="theme-opt" onclick="setTheme('matrix', 'Matrix Green')"><span class="theme-dot" style="background:#00FF66;"></span> Matrix Green</button>
+        <button class="theme-opt" onclick="setTheme('synthwave', 'Synthwave Pink')"><span class="theme-dot" style="background:#FF007F;"></span> Synthwave Pink</button>
+        <button class="theme-opt" onclick="setTheme('tokyo-blood', 'Tokyo Blood')"><span class="theme-dot" style="background:#FF1744;"></span> Tokyo Blood</button>
+        <button class="theme-opt" onclick="setTheme('solar-gold', 'Solar Gold')"><span class="theme-dot" style="background:#FFB300;"></span> Solar Gold</button>
+        <button class="theme-opt" onclick="setTheme('wall-street', 'Wall Street')"><span class="theme-dot" style="background:#38BDF8;"></span> Wall Street Navy</button>
+        <button class="theme-opt" onclick="setTheme('emerald-bull', 'Emerald Bull')"><span class="theme-dot" style="background:#10B981;"></span> Emerald Bull</button>
+        <button class="theme-opt" onclick="setTheme('electric-violet', 'Electric Violet')"><span class="theme-dot" style="background:#8B5CF6;"></span> Electric Violet</button>
+        <button class="theme-opt" onclick="setTheme('arctic-frost', 'Arctic Frost')"><span class="theme-dot" style="background:#67E8F9;"></span> Arctic Frost</button>
+        <button class="theme-opt" onclick="setTheme('sunset-mojave', 'Sunset Mojave')"><span class="theme-dot" style="background:#FF6B00;"></span> Sunset Mojave</button>
+        <button class="theme-opt" onclick="setTheme('stealth-dark', 'Stealth Dark')"><span class="theme-dot" style="background:#A3E635;"></span> Stealth Dark</button>
+      </div>
+    </div>
+    <span class="pill mono" id="clock">--:--:--</span>
+  </div>
+</header>
+
+<main>
+  <div class="box">
+    <div class="dh">
+      <b>💰 End of Day Capital Projection</b>
+      <span class="badge done">Initial Capital: ₹30,000</span>
+    </div>
+    <div class="kpi-grid" style="margin-bottom:0;">
+      <div class="tile">
+        <small>Starting Capital</small>
+        <b>₹30,000</b>
+        <div class="sub-txt">Base allocation</div>
+      </div>
+      <div class="tile">
+        <small>EOD Capital (Live)</small>
+        <b id="perfEodCapital" class="u">₹30,000</b>
+        <div class="sub-txt" id="perfEodPnl">+₹0 Net Today</div>
+      </div>
+      <div class="tile">
+        <small>Max Risk / Trade</small>
+        <b>₹1,000</b>
+        <div class="sub-txt">1R Risk (3.33%)</div>
+      </div>
+      <div class="tile">
+        <small>Target Reward</small>
+        <b class="u">₹2,000</b>
+        <div class="sub-txt">2R Reward (1:2 R:R)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="dh">
+      <b>📅 This Week's Performance (Monday &rarr; Friday)</b>
+      <button class="btn sm" onclick="resetWeekData()">Reset Week</button>
+    </div>
+    <div class="week-grid" id="weekDaysGrid"></div>
+    <div style="overflow-x:auto; margin-top:10px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Day &amp; Date</th>
+            <th>Trades</th>
+            <th>W / L</th>
+            <th>Day P&amp;L (₹)</th>
+            <th>EOD Capital (₹)</th>
+            <th>Return %</th>
+          </tr>
+        </thead>
+        <tbody id="weekTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="ico">📊</span><span>Dashboard</span></a>
+  <a href="movers.html"><span class="ico">🔥</span><span>Top 3</span></a>
+  <a href="signals.html"><span class="ico">🎯</span><span>Signals</span></a>
+  <a href="performance.html" class="on"><span class="ico">📈</span><span>Weekly P&amp;L</span></a>
+  <a href="login.html"><span class="ico">🔐</span><span>Login</span></a>
+</nav>
+
+<script src="common.js"></script>
+<script>
+let weeklyHistory = [
+  { day: 'Monday', date: '2026-12-07', trades: 2, wins: 2, losses: 0, pnl: 4000, eodCap: 34000 },
+  { day: 'Tuesday', date: '2026-12-08', trades: 2, wins: 1, losses: 1, pnl: 1000, eodCap: 35000 },
+  { day: 'Wednesday', date: '2026-12-09', trades: 1, wins: 1, losses: 0, pnl: 2000, eodCap: 37000 },
+  { day: 'Thursday', date: '2026-12-10', trades: 2, wins: 1, losses: 1, pnl: 1000, eodCap: 38000 },
+  { day: 'Friday', date: '2026-12-11', trades: 0, wins: 0, losses: 0, pnl: 0, eodCap: 38000 }
+];
+
+function renderWeeklyPerf() {
+  const trades = getStoredTrades();
+  let todayPnl = 0, wins = 0, losses = 0;
+  trades.forEach(t => {
+    todayPnl += t.pnl;
+    if (t.pnl > 0) wins++; else if (t.pnl < 0) losses++;
+  });
+
+  const eodCapital = INITIAL_CAPITAL + todayPnl;
+  document.getElementById('perfEodCapital').textContent = '₹' + eodCapital.toLocaleString('en-IN');
+  document.getElementById('perfEodPnl').textContent = `${todayPnl >= 0 ? '+' : '-'}₹${Math.abs(todayPnl).toLocaleString('en-IN')} Net Today`;
+
+  weeklyHistory[0].trades = trades.length;
+  weeklyHistory[0].wins = wins;
+  weeklyHistory[0].losses = losses;
+  weeklyHistory[0].pnl = todayPnl;
+  weeklyHistory[0].eodCap = eodCapital;
+
+  document.getElementById('weekDaysGrid').innerHTML = weeklyHistory.map((d, idx) => `
+    <div class="day-card ${idx === 0 ? 'active' : ''}">
+      <small>${d.day}</small>
+      <b class="${d.pnl >= 0 ? 'u' : 'd'}">${d.pnl >= 0 ? '+' : '-'}₹${Math.abs(d.pnl).toLocaleString('en-IN')}</b>
+      <div class="mu" style="font-size:10px;">${d.trades} trades</div>
+      <div class="mono" style="font-size:10.5px; margin-top:2px;">Cap: ₹${d.eodCap.toLocaleString('en-IN')}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('weekTableBody').innerHTML = weeklyHistory.map(row => {
+    const roc = ((row.pnl / INITIAL_CAPITAL) * 100).toFixed(2);
+    return `
+      <tr>
+        <td class="mono"><b>${row.day}</b> <span class="mu" style="font-size:10px;">(${row.date})</span></td>
+        <td class="mono">${row.trades} / ${MAX_DAY_TRADES}</td>
+        <td class="mono">${row.wins}W - ${row.losses}L</td>
+        <td class="mono ${row.pnl >= 0 ? 'u' : 'd'}"><b>${row.pnl >= 0 ? '+' : '-'}₹${Math.abs(row.pnl).toLocaleString('en-IN')}</b></td>
+        <td class="mono">₹${row.eodCap.toLocaleString('en-IN')}</td>
+        <td class="mono ${row.pnl >= 0 ? 'u' : 'd'}">${roc >= 0 ? '+' : ''}${roc}%</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function resetWeekData() {
+  if (confirm('Reset week logs to default?')) {
+    saveStoredTrades([]);
+    renderWeeklyPerf();
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderWeeklyPerf();
+});
+</script>
+</body>
+</html>
