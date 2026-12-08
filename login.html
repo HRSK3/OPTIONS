@@ -18,7 +18,7 @@
     <div class="logo-box">H</div>
     <div>
       <h1 id="brandTitle">HRITHIK TERMINAL</h1>
-      <span class="sub">OWNER AUTHENTICATION &middot; FYERS API</span>
+      <span class="sub">OWNER AUTHENTICATION &middot; CLOUDFLARE SYNC</span>
     </div>
   </a>
   <div style="display:flex; align-items:center; gap:6px;">
@@ -39,7 +39,7 @@
     </div>
 
     <div class="dh">
-      <b>FYERS Cloudflare &amp; Live Data Config</b>
+      <b>Cloudflare Worker Live Data Config</b>
       <span class="mu" style="font-size:11px;">Saved in browser storage</span>
     </div>
 
@@ -49,33 +49,23 @@
     </div>
 
     <div class="form-group">
-      <label>🔒 Owner Password / Passkey <span class="warn" style="font-size:10px;">(Required)</span></label>
+      <label>🔒 Owner Terminal Password <span class="warn" style="font-size:10px;">(Required)</span></label>
       <div style="position:relative;">
         <input type="password" id="ownerPasswordInput" class="form-input" placeholder="Enter owner password (default: admin123)..." style="padding-right:40px;">
         <button type="button" onclick="togglePassVisibility()" style="position:absolute; right:10px; top:8px; background:none; border:none; cursor:pointer; font-size:14px; color:var(--mu);">👁️</button>
       </div>
     </div>
 
-    <!-- Live Data Credentials -->
+    <!-- Live Data Cloudflare Setup -->
     <div id="ownerFieldsSection" style="opacity:0.5; pointer-events:none; transition:opacity .2s;">
       <div class="form-group">
-        <label>Cloudflare Worker URL</label>
+        <label>Cloudflare Worker Address</label>
         <input type="text" id="fyersProxy" class="form-input" placeholder="https://stranger-fyers.hrithikrainask0048.workers.dev">
       </div>
 
       <div class="form-group">
-        <label>🔑 Cloudflare Worker Secret / API Password <span class="u" style="font-size:10px;">(Passkey)</span></label>
-        <input type="password" id="workerAuthKey" class="form-input" placeholder="Enter Cloudflare Worker auth secret key...">
-      </div>
-
-      <div class="form-group">
-        <label>FYERS App ID</label>
-        <input type="text" id="fyersAppId" class="form-input" placeholder="XC12345-100">
-      </div>
-
-      <div class="form-group">
-        <label>FYERS Token / Auto-Token Sync</label>
-        <textarea id="fyersToken" class="form-input" style="height:70px; resize:vertical;" placeholder="Paste access token if not using 165-day auto worker token..."></textarea>
+        <label>🔑 Cloudflare Worker Secret / Password</label>
+        <input type="password" id="workerAuthKey" class="form-input" placeholder="Enter Cloudflare Worker auth key...">
       </div>
     </div>
 
@@ -117,13 +107,11 @@ function verifyAndSaveLogin() {
       name: document.getElementById('traderName').value.trim() || 'Hrithik Rosshan',
       proxy: document.getElementById('fyersProxy').value.trim(),
       workerKey: document.getElementById('workerAuthKey').value.trim(),
-      appId: document.getElementById('fyersAppId').value.trim(),
-      token: document.getElementById('fyersToken').value.trim(),
       unlocked: true
     };
     localStorage.setItem(STORAGE_AUTH, JSON.stringify(creds));
     applyAuthUI(true);
-    alert('Credentials saved! Live data unlocked.');
+    alert('Credentials saved! Cloudflare live stream activated.');
     window.location.href = 'indices.html';
   } else {
     alert('Incorrect owner password!');
@@ -150,7 +138,7 @@ function applyAuthUI(unlocked) {
 
   if (unlocked) {
     noticeBox.className = 'auth-notice-card unlocked';
-    noticeTitle.textContent = 'Owner Mode (FYERS Live Active)';
+    noticeTitle.textContent = 'Owner Mode (Cloudflare Live Active)';
     noticeBadge.textContent = 'Live ● Connected';
     noticeBadge.className = 'pill live';
     noticeText.textContent = 'Authenticated. Cloudflare Worker sync is active.';
@@ -161,7 +149,7 @@ function applyAuthUI(unlocked) {
     noticeTitle.textContent = 'Guest Mode';
     noticeBadge.textContent = 'Locked ○';
     noticeBadge.className = 'pill lock';
-    noticeText.textContent = 'Live data locked. Enter your owner password to activate FYERS API streaming.';
+    noticeText.textContent = 'Live data locked. Enter your owner password to activate API streaming.';
     ownerFields.style.opacity = '0.5';
     ownerFields.style.pointerEvents = 'none';
   }
@@ -174,8 +162,6 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById('traderName').value = creds.name || '';
     document.getElementById('fyersProxy').value = creds.proxy || '';
     document.getElementById('workerAuthKey').value = creds.workerKey || '';
-    document.getElementById('fyersAppId').value = creds.appId || '';
-    document.getElementById('fyersToken').value = creds.token || '';
     if (creds.unlocked) {
       document.getElementById('ownerPasswordInput').value = localStorage.getItem(STORAGE_OWNER_PASS) || DEFAULT_PASS;
       applyAuthUI(true);
