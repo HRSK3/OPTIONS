@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-theme="cyber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>HRITHIK PRO | Signals</title>
+<meta name="theme-color" content="#050914">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="tb">
+  <a class="brand" href="index.html">
+    <div class="logo-box">H</div>
+    <div>
+      <h1 id="brandTitle">HRITHIK TERMINAL</h1>
+      <span class="sub">15M ORB &middot; 2 CHECKBOXES &middot; 1:2 R:R</span>
+    </div>
+  </a>
+  <div style="display:flex; align-items:center; gap:6px;">
+    <div style="position:relative;">
+      <button class="theme-picker-btn" onclick="toggleThemeMenu(event)">🎨 <span id="currentThemeName">Cyber</span></button>
+      <div class="theme-dropdown" id="themeDropdown">
+        <button class="theme-opt active" onclick="setTheme('cyber', 'Cyber Cyan')"><span class="theme-dot" style="background:#00E5FF;"></span> Cyber Cyan</button>
+        <button class="theme-opt" onclick="setTheme('matrix', 'Matrix Green')"><span class="theme-dot" style="background:#00FF66;"></span> Matrix Green</button>
+        <button class="theme-opt" onclick="setTheme('synthwave', 'Synthwave Pink')"><span class="theme-dot" style="background:#FF007F;"></span> Synthwave Pink</button>
+        <button class="theme-opt" onclick="setTheme('tokyo-blood', 'Tokyo Blood')"><span class="theme-dot" style="background:#FF1744;"></span> Tokyo Blood</button>
+        <button class="theme-opt" onclick="setTheme('solar-gold', 'Solar Gold')"><span class="theme-dot" style="background:#FFB300;"></span> Solar Gold</button>
+        <button class="theme-opt" onclick="setTheme('wall-street', 'Wall Street')"><span class="theme-dot" style="background:#38BDF8;"></span> Wall Street Navy</button>
+        <button class="theme-opt" onclick="setTheme('emerald-bull', 'Emerald Bull')"><span class="theme-dot" style="background:#10B981;"></span> Emerald Bull</button>
+        <button class="theme-opt" onclick="setTheme('electric-violet', 'Electric Violet')"><span class="theme-dot" style="background:#8B5CF6;"></span> Electric Violet</button>
+        <button class="theme-opt" onclick="setTheme('arctic-frost', 'Arctic Frost')"><span class="theme-dot" style="background:#67E8F9;"></span> Arctic Frost</button>
+        <button class="theme-opt" onclick="setTheme('sunset-mojave', 'Sunset Mojave')"><span class="theme-dot" style="background:#FF6B00;"></span> Sunset Mojave</button>
+        <button class="theme-opt" onclick="setTheme('stealth-dark', 'Stealth Dark')"><span class="theme-dot" style="background:#A3E635;"></span> Stealth Dark</button>
+      </div>
+    </div>
+    <span class="pill mono" id="clock">--:--:--</span>
+  </div>
+</header>
+
+<main>
+  <div class="box">
+    <div class="dh">
+      <b>🎯 15M ORB Candidates (Filtered from 5-Min &plusmn;2% Movers)</b>
+      <button class="btn sm" onclick="simulatePassSignal()">⚡ Test Passed Signal</button>
+    </div>
+    <p class="mu" style="font-size:12px; margin-top:-4px; margin-bottom:14px;">
+      Condition: When <b>both boxes tick green</b> (5m candle closes outside 15m range AND 1 OTM option confirms), entry is unlocked with 1:2 R:R.
+    </p>
+    <div id="signalsContainer"></div>
+  </div>
+</main>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="ico">📊</span><span>Dashboard</span></a>
+  <a href="movers.html"><span class="ico">🔥</span><span>Top 3</span></a>
+  <a href="signals.html" class="on"><span class="ico">🎯</span><span>Signals</span></a>
+  <a href="performance.html"><span class="ico">📈</span><span>Weekly P&amp;L</span></a>
+  <a href="login.html"><span class="ico">🔐</span><span>Login</span></a>
+</nav>
+
+<script src="common.js"></script>
+<script>
+function renderSignals() {
+  const container = document.getElementById('signalsContainer');
+  const buyers = stockUniverse.filter(s => s.chg5m >= 2.0).sort((a,b) => b.chg5m - a.chg5m).slice(0, 3);
+  const sellers = stockUniverse.filter(s => s.chg5m <= -2.0).sort((a,b) => a.chg5m - b.chg5m).slice(0, 3);
+  const orbList = [...buyers, ...sellers];
+
+  if (!orbList.length) {
+    container.innerHTML = '<p class="mu" style="text-align:center; padding:20px;">No stocks passed the 2% 5-minute qualification threshold.</p>';
+    return;
+  }
+
+  container.innerHTML = orbList.map(s => {
+    const bothTicked = s.box1 && s.box2;
+    const sl = s.optSl, tp = s.optTp, ltp = s.optLtp, entry = s.optEntry;
+    let pct = Math.max(0, Math.min(100, ((ltp - sl) / (tp - sl)) * 100));
+    let entryPct = Math.max(10, Math.min(90, ((entry - sl) / (tp - sl)) * 100));
+
+    return `
+      <div class="signal-card ${bothTicked ? 'ready' : ''}">
+        <div class="sc-header">
+          <div class="sc-sym-wrap">
+            <span class="sc-sym">${s.sym}</span>
+            <span class="badge ${s.optType.toLowerCase()}">1 OTM ${s.strike} ${s.optType}</span>
+            <span class="badge-2pct ${s.chg5m >= 0 ? 'u' : 'd'}">${s.chg5m >= 0 ? '+' : ''}${s.chg5m}% 5m</span>
+            <span class="mu mono" style="font-size:11px;">Stock LTP: ₹${s.stockLtp}</span>
+          </div>
+          <div>
+            ${bothTicked 
+              ? `<button class="btn sm success" onclick="triggerEntry('${s.sym}')">🎯 Take Entry (2-Boxes Verified)</button>`
+              : `<span class="badge done">Awaiting Confirmation</span>`}
+          </div>
+        </div>
+        <div class="compact-checks">
+          <div class="mini-check ${s.box1 ? 'ticked' : 'pending'}">
+            <span class="mini-box-indicator">${s.box1 ? '✓' : '○'}</span>
+            <span><b>Box 1:</b> 5m Close ${s.optType==='CE' ? `> 15m High (₹${s.high15m})` : `< 15m Low (₹${s.low15m})`}</span>
+          </div>
+          <div class="mini-check ${s.box2 ? 'ticked' : 'pending'}">
+            <span class="mini-box-indicator">${s.box2 ? '✓' : '○'}</span>
+            <span><b>Box 2:</b> 1 OTM Option 5m > 15m High (₹${s.optHigh15m.toFixed(2)})</span>
+          </div>
+        </div>
+        <div class="price-track-container">
+          <div class="pt-header">
+            <span class="mu">Target 1:2 R:R (SL -₹1,000 | TP +₹2,000)</span>
+            <span class="mono">Option LTP: <b class="u">₹${s.optLtp.toFixed(2)}</b></span>
+          </div>
+          <div class="track-bar-wrap">
+            <div class="track-bar-fill" style="width:100%;"></div>
+            <div class="track-pin sl-pin"></div>
+            <div class="track-pin entry-pin" style="left:${entryPct}%;"></div>
+            <div class="track-pin tp-pin"></div>
+            <div class="price-needle" style="left:${pct}%;">
+              <span class="needle-tag">LTP ₹${s.optLtp.toFixed(2)}</span>
+              <span class="needle-dot"></span>
+            </div>
+          </div>
+          <div class="pt-labels">
+            <div><small class="d">Stop Loss (-1R)</small><b class="d">₹${s.optSl.toFixed(2)}</b></div>
+            <div style="text-align:center;"><small class="mu">Entry Point</small><b style="color:var(--ac);">₹${s.optEntry.toFixed(2)}</b></div>
+            <div style="text-align:right;"><small class="u">Target TP (+2R)</small><b class="u">₹${s.optTp.toFixed(2)}</b></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function triggerEntry(sym) {
+  const trades = getStoredTrades();
+  if (trades.length >= MAX_DAY_TRADES) {
+    alert(`Maximum daily limit reached (${MAX_DAY_TRADES} trades completed). Protect capital!`);
+    return;
+  }
+  const s = stockUniverse.find(x => x.sym === sym);
+  if (!s) return;
+
+  trades.push({
+    id: Date.now(),
+    sym: `${s.sym} ${s.strike} ${s.optType}`,
+    type: s.optType,
+    entryPx: s.optLtp,
+    exitPx: s.optTp,
+    entryTime: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+    exitTime: 'Open',
+    slPx: s.optSl,
+    tpPx: s.optTp,
+    status: 'ACTIVE (1:2 R:R)',
+    pnl: 0,
+    isOpen: true
+  });
+  saveStoredTrades(trades);
+  alert(`Trade Executed for ${s.sym}!\nView on Dashboard.`);
+  window.location.href = 'index.html';
+}
+
+function simulatePassSignal() {
+  const buyers = stockUniverse.filter(s => s.chg5m >= 2.0);
+  if (buyers.length) {
+    buyers[0].box1 = true;
+    buyers[0].box2 = true;
+    buyers[0].optLtp = +(buyers[0].optEntry + 1.20).toFixed(2);
+    renderSignals();
+    alert(`Simulated: ${buyers[0].sym} 1 OTM option passed both boxes!`);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderSignals();
+});
+</script>
+</body>
+</html>
