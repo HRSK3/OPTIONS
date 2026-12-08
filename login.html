@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>HRITHIK PRO | Login &amp; Settings</title>
+<title>HRITHIK PRO | Login &amp; Live Data Settings</title>
 <meta name="theme-color" content="#050914">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,22 +22,6 @@
     </div>
   </a>
   <div style="display:flex; align-items:center; gap:6px;">
-    <div style="position:relative;">
-      <button class="theme-picker-btn" onclick="toggleThemeMenu(event)">🎨 <span id="currentThemeName">Cyber</span></button>
-      <div class="theme-dropdown" id="themeDropdown">
-        <button class="theme-opt active" onclick="setTheme('cyber', 'Cyber Cyan')"><span class="theme-dot" style="background:#00E5FF;"></span> Cyber Cyan</button>
-        <button class="theme-opt" onclick="setTheme('matrix', 'Matrix Green')"><span class="theme-dot" style="background:#00FF66;"></span> Matrix Green</button>
-        <button class="theme-opt" onclick="setTheme('synthwave', 'Synthwave Pink')"><span class="theme-dot" style="background:#FF007F;"></span> Synthwave Pink</button>
-        <button class="theme-opt" onclick="setTheme('tokyo-blood', 'Tokyo Blood')"><span class="theme-dot" style="background:#FF1744;"></span> Tokyo Blood</button>
-        <button class="theme-opt" onclick="setTheme('solar-gold', 'Solar Gold')"><span class="theme-dot" style="background:#FFB300;"></span> Solar Gold</button>
-        <button class="theme-opt" onclick="setTheme('wall-street', 'Wall Street')"><span class="theme-dot" style="background:#38BDF8;"></span> Wall Street Navy</button>
-        <button class="theme-opt" onclick="setTheme('emerald-bull', 'Emerald Bull')"><span class="theme-dot" style="background:#10B981;"></span> Emerald Bull</button>
-        <button class="theme-opt" onclick="setTheme('electric-violet', 'Electric Violet')"><span class="theme-dot" style="background:#8B5CF6;"></span> Electric Violet</button>
-        <button class="theme-opt" onclick="setTheme('arctic-frost', 'Arctic Frost')"><span class="theme-dot" style="background:#67E8F9;"></span> Arctic Frost</button>
-        <button class="theme-opt" onclick="setTheme('sunset-mojave', 'Sunset Mojave')"><span class="theme-dot" style="background:#FF6B00;"></span> Sunset Mojave</button>
-        <button class="theme-opt" onclick="setTheme('stealth-dark', 'Stealth Dark')"><span class="theme-dot" style="background:#A3E635;"></span> Stealth Dark</button>
-      </div>
-    </div>
     <span class="pill mono" id="clock">--:--:--</span>
   </div>
 </header>
@@ -50,13 +34,13 @@
         <span class="pill" id="authNoticeBadge">Locked</span>
       </div>
       <p class="mu" id="authNoticeText" style="font-size:12px; margin:6px 0 0; line-height:1.4;">
-        Login is locked. Put your password below to unlock and access live FYERS stock &amp; option data.
+        Live data is currently locked. Enter your owner password below to unlock and stream live index and option quotes.
       </p>
     </div>
 
     <div class="dh">
-      <b>Fyers live data (owner only)</b>
-      <span class="mu" style="font-size:11px;">Saved on this browser only</span>
+      <b>FYERS Cloudflare &amp; Live Data Config</b>
+      <span class="mu" style="font-size:11px;">Saved in browser storage</span>
     </div>
 
     <div class="form-group">
@@ -65,33 +49,38 @@
     </div>
 
     <div class="form-group">
-      <label>🔒 Owner Password / Passkey <span class="warn" style="font-size:10px;">(Required for Live Data)</span></label>
+      <label>🔒 Owner Password / Passkey <span class="warn" style="font-size:10px;">(Required)</span></label>
       <div style="position:relative;">
-        <input type="password" id="ownerPasswordInput" class="form-input" placeholder="Enter owner password..." style="padding-right:40px;">
+        <input type="password" id="ownerPasswordInput" class="form-input" placeholder="Enter owner password (default: admin123)..." style="padding-right:40px;">
         <button type="button" onclick="togglePassVisibility()" style="position:absolute; right:10px; top:8px; background:none; border:none; cursor:pointer; font-size:14px; color:var(--mu);">👁️</button>
       </div>
-      <small class="mu" style="font-size:10px; display:block; margin-top:3px;">
-        Default password is <b>admin123</b>.
-      </small>
     </div>
 
+    <!-- Live Data Credentials -->
     <div id="ownerFieldsSection" style="opacity:0.5; pointer-events:none; transition:opacity .2s;">
       <div class="form-group">
-        <label>Fyers App ID</label>
+        <label>Cloudflare Worker URL</label>
+        <input type="text" id="fyersProxy" class="form-input" placeholder="https://stranger-fyers.hrithikrainask0048.workers.dev">
+      </div>
+
+      <div class="form-group">
+        <label>🔑 Cloudflare Worker Secret / API Password <span class="u" style="font-size:10px;">(Passkey)</span></label>
+        <input type="password" id="workerAuthKey" class="form-input" placeholder="Enter Cloudflare Worker auth secret key...">
+      </div>
+
+      <div class="form-group">
+        <label>FYERS App ID</label>
         <input type="text" id="fyersAppId" class="form-input" placeholder="XC12345-100">
       </div>
+
       <div class="form-group">
-        <label>Fyers Access Token</label>
-        <textarea id="fyersToken" class="form-input" style="height:75px; resize:vertical;" placeholder="Paste today's FYERS Access Token..."></textarea>
-      </div>
-      <div class="form-group">
-        <label>Worker address (CORS Proxy)</label>
-        <input type="text" id="fyersProxy" class="form-input" placeholder="https://stranger-fyers.hrithikrai...workers.dev">
+        <label>FYERS Token / Auto-Token Sync</label>
+        <textarea id="fyersToken" class="form-input" style="height:70px; resize:vertical;" placeholder="Paste access token if not using 165-day auto worker token..."></textarea>
       </div>
     </div>
 
     <div style="display:flex; gap:10px; margin-top:16px;">
-      <button class="btn" onclick="verifyAndSaveLogin()">Save &amp; Unlock</button>
+      <button class="btn success" onclick="verifyAndSaveLogin()">Save &amp; Connect Live Data</button>
       <button class="btn danger" onclick="turnOffLiveData()">Turn off</button>
     </div>
   </div>
@@ -99,6 +88,7 @@
 
 <nav class="bottom-nav">
   <a href="index.html"><span class="ico">📊</span><span>Dashboard</span></a>
+  <a href="indices.html"><span class="ico">🏛️</span><span>Indices</span></a>
   <a href="movers.html"><span class="ico">🔥</span><span>Top 3</span></a>
   <a href="signals.html"><span class="ico">🎯</span><span>Signals</span></a>
   <a href="performance.html"><span class="ico">📈</span><span>Weekly P&amp;L</span></a>
@@ -125,33 +115,33 @@ function verifyAndSaveLogin() {
     localStorage.setItem(STORAGE_OWNER_PASS, enteredPass);
     const creds = {
       name: document.getElementById('traderName').value.trim() || 'Hrithik Rosshan',
+      proxy: document.getElementById('fyersProxy').value.trim(),
+      workerKey: document.getElementById('workerAuthKey').value.trim(),
       appId: document.getElementById('fyersAppId').value.trim(),
       token: document.getElementById('fyersToken').value.trim(),
-      proxy: document.getElementById('fyersProxy').value.trim(),
       unlocked: true
     };
     localStorage.setItem(STORAGE_AUTH, JSON.stringify(creds));
-    applyAuthUI(true, creds);
-    alert('Password verified! Owner mode unlocked.');
-    window.location.href = 'index.html';
+    applyAuthUI(true);
+    alert('Credentials saved! Live data unlocked.');
+    window.location.href = 'indices.html';
   } else {
-    alert('Incorrect password!');
+    alert('Incorrect owner password!');
   }
 }
 
 function turnOffLiveData() {
-  document.getElementById('ownerPasswordInput').value = '';
   const raw = localStorage.getItem(STORAGE_AUTH);
   if (raw) {
     const creds = JSON.parse(raw);
     creds.unlocked = false;
     localStorage.setItem(STORAGE_AUTH, JSON.stringify(creds));
   }
-  applyAuthUI(false, null);
-  alert('Logged out. Returned to Guest Mode.');
+  applyAuthUI(false);
+  alert('Live data disconnected. Returned to Guest Mode.');
 }
 
-function applyAuthUI(unlocked, creds) {
+function applyAuthUI(unlocked) {
   const noticeBox = document.getElementById('authNoticeBox');
   const noticeTitle = document.getElementById('authNoticeTitle');
   const noticeBadge = document.getElementById('authNoticeBadge');
@@ -160,18 +150,18 @@ function applyAuthUI(unlocked, creds) {
 
   if (unlocked) {
     noticeBox.className = 'auth-notice-card unlocked';
-    noticeTitle.textContent = 'Owner mode (Fyers Live Enabled)';
-    noticeBadge.textContent = 'Unlocked ● Live';
+    noticeTitle.textContent = 'Owner Mode (FYERS Live Active)';
+    noticeBadge.textContent = 'Live ● Connected';
     noticeBadge.className = 'pill live';
-    noticeText.textContent = 'Authenticated. Live quotes verified.';
+    noticeText.textContent = 'Authenticated. Cloudflare Worker sync is active.';
     ownerFields.style.opacity = '1';
     ownerFields.style.pointerEvents = 'auto';
   } else {
     noticeBox.className = 'auth-notice-card locked';
-    noticeTitle.textContent = 'Guest mode';
+    noticeTitle.textContent = 'Guest Mode';
     noticeBadge.textContent = 'Locked ○';
     noticeBadge.className = 'pill lock';
-    noticeText.textContent = 'Login is locked. Put your password to unlock.';
+    noticeText.textContent = 'Live data locked. Enter your owner password to activate FYERS API streaming.';
     ownerFields.style.opacity = '0.5';
     ownerFields.style.pointerEvents = 'none';
   }
@@ -182,16 +172,17 @@ window.addEventListener('DOMContentLoaded', () => {
   if (raw) {
     const creds = JSON.parse(raw);
     document.getElementById('traderName').value = creds.name || '';
+    document.getElementById('fyersProxy').value = creds.proxy || '';
+    document.getElementById('workerAuthKey').value = creds.workerKey || '';
     document.getElementById('fyersAppId').value = creds.appId || '';
     document.getElementById('fyersToken').value = creds.token || '';
-    document.getElementById('fyersProxy').value = creds.proxy || '';
     if (creds.unlocked) {
       document.getElementById('ownerPasswordInput').value = localStorage.getItem(STORAGE_OWNER_PASS) || DEFAULT_PASS;
-      applyAuthUI(true, creds);
+      applyAuthUI(true);
       return;
     }
   }
-  applyAuthUI(false, null);
+  applyAuthUI(false);
 });
 </script>
 </body>
