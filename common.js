@@ -10,6 +10,8 @@ const STORAGE_OWNER_PASS = 'hrithik_owner_passkey_v4';
 const DEFAULT_PASS = 'admin123';
 
 let isOwnerUnlocked = false;
+let isFetchingLiveData = false;
+let consecutiveAuthErrors = 0;
 
 // 1. Stock Watchlist for Top 3 Movers & Signals
 let stockUniverse = [
@@ -34,30 +36,34 @@ const INDICES_DATABASE = {
 
 // ==================== LIVE FETCH ENGINE MATCHING YOUR WORKER ====================
 async function fetchGlobalLiveData() {
+  if (isFetchingLiveData) return;
+
   const raw = localStorage.getItem(STORAGE_AUTH);
   if (!raw) return updateGlobalSyncPill('lock', 'Guest Mode');
 
   const creds = JSON.parse(raw);
   if (!creds.unlocked || !creds.proxy) return updateGlobalSyncPill('lock', 'Locked (Login)');
 
-  // Build the list of simple symbol keys: SBIN,RELIANCE,INFY,NIFTY,SENSEX
+  isFetchingLiveData = true;
+
+  // Build symbol keys: SBIN,RELIANCE,INFY,NIFTY,SENSEX
   const stockKeys = stockUniverse.map(s => s.sym);
   const indexKeys = ['NIFTY', 'SENSEX'];
   const allSymbols = [...stockKeys, ...indexKeys].join(',');
 
-  // Matches url.pathname === '/q' and s= parameter
   const endpoint = `${creds.proxy.replace(/\/$/, '')}/q?s=${encodeURIComponent(allSymbols)}`;
-  
-  // Matches req.headers.get('x-owner-key') === env.OWNER_KEY
   const headers = {
     'x-owner-key': creds.workerKey || ''
   };
 
   try {
     const res = await fetch(endpoint, { method: 'GET', headers });
+    
     if (res.ok) {
       const json = await res.json();
-      if (json.ok && json.q) {
+
+      if (json.ok && json.q && Object.keys(json.q).length > 0) {
+        consecutiveAuthErrors = 0;
         const quotes = json.q;
 
         // 1. Update Benchmark Indices (NIFTY & SENSEX)
@@ -93,21 +99,24 @@ async function fetchGlobalLiveData() {
 
         updateGlobalSyncPill('live', '● Live FYERS');
 
-        // Broadcast to whichever page is currently open
         if (typeof renderIndexDashboard === 'function') renderIndexDashboard();
         if (typeof renderTopMovers === 'function') renderTopMovers();
         if (typeof renderSignals === 'function') renderSignals();
         if (typeof renderDashboard === 'function') renderDashboard();
       } else if (json.error === 'fyers_auth') {
-        updateGlobalSyncPill('lock', 'Token Expired (Visit /login)');
-      } else {
-        updateGlobalSyncPill('lock', 'Auth Failed');
+        consecutiveAuthErrors++;
+        // Require 3 consecutive failures before showing expired to prevent rate-limit flickering
+        if (consecutiveAuthErrors >= 3) {
+          updateGlobalSyncPill('lock', 'Token Expired (Visit /login)');
+        }
       }
-    } else {
+    } else if (res.status === 401) {
       updateGlobalSyncPill('lock', 'Invalid Owner Key');
     }
   } catch (err) {
-    updateGlobalSyncPill('lock', 'Bridge Offline');
+    // Retain current state during temporary network or throttling blips
+  } finally {
+    isFetchingLiveData = false;
   }
 }
 
@@ -196,7 +205,7 @@ window.addEventListener('DOMContentLoaded', () => {
   tickClock();
   setInterval(tickClock, 1000);
 
-  // Poll live quotes every 4 seconds
+  // Poll live quotes every 6 seconds to prevent hitting FYERS rate limits
   fetchGlobalLiveData();
-  setInterval(fetchGlobalLiveData, 4000);
+  setInterval(fetchGlobalLiveData, 6000);
 });
