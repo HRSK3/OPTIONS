@@ -10,6 +10,122 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+
+<style>
+/* Dashboard-specific upgrade styling */
+.phase-banner {
+  background: rgba(10, 17, 36, 0.85);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.phase-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.phase-tag.active { background: rgba(0,229,255,0.18); color: var(--ac); border: 1px solid var(--ac); }
+.phase-tag.prime { background: rgba(0,255,163,0.18); color: var(--up); border: 1px solid var(--up); }
+.phase-tag.closed { background: rgba(255,51,102,0.18); color: var(--dn); border: 1px solid var(--dn); }
+
+/* Capital Shield & Risk Exposure Gauge */
+.capital-gauge-box {
+  background: var(--glass);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.gauge-track {
+  position: relative;
+  height: 10px;
+  background: #091326;
+  border-radius: 6px;
+  margin: 18px 0 12px;
+  border: 1px solid var(--line);
+}
+.gauge-center-pin {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  background: var(--mu);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.gauge-bar-fill {
+  position: absolute;
+  height: 100%;
+  border-radius: 6px;
+  top: 0;
+  transition: width 0.3s ease, left 0.3s ease;
+}
+.gauge-needle {
+  position: absolute;
+  top: -20px;
+  transform: translateX(-50%);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-family: "JetBrains Mono", monospace;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  transition: left 0.3s ease;
+}
+
+/* Slot Discipline Display */
+.slot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+@media(max-width: 600px) { .slot-grid { grid-template-columns: 1fr; } }
+.slot-badge {
+  background: rgba(5,9,20,0.6);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.slot-badge.filled {
+  border-style: solid;
+  border-color: var(--bd-hi);
+  background: rgba(10,17,36,0.9);
+}
+.slot-badge.locked {
+  border-color: var(--warn);
+  background: rgba(255,184,0,0.06);
+}
+
+/* Guard Banner */
+.guard-alert {
+  display: none;
+  background: rgba(255,51,102,0.12);
+  border: 1px solid var(--dn);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.guard-alert.on { display: block; }
+</style>
 </head>
 <body>
 
@@ -43,6 +159,23 @@
 </header>
 
 <main>
+  <!-- Market Phase Timing Banner -->
+  <div class="phase-banner">
+    <div>
+      <span class="phase-tag active" id="phaseTag">⚡ Market Scanner Active</span>
+      <span class="mu" style="font-size:11.5px; margin-left:8px;" id="phaseDesc">Monitoring price action...</span>
+    </div>
+    <span class="pill mono" id="marketCountDown">Market Status</span>
+  </div>
+
+  <!-- Max Loss Capital Shield Trigger Alert -->
+  <div class="guard-alert" id="guardAlertBox">
+    <b class="d" style="font-size:14px;">🚨 CAPITAL SHIELD TRIGGERED: ₹2,000 MAX LOSS HIT</b>
+    <p class="mu" style="font-size:12px; margin:4px 0 0;">
+      Trading disabled for the day. Protect your capital and preserve mental edge. Step away from terminal.
+    </p>
+  </div>
+
   <!-- KPI Grid -->
   <div class="kpi-grid">
     <div class="tile">
@@ -67,12 +200,55 @@
     </div>
   </div>
 
-  <!-- Executions Box -->
+  <!-- Capital Risk Exposure & Preservation Gauge -->
+  <div class="capital-gauge-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <b style="font-size:13px;">🛡️ Capital Shield &amp; Risk Gauge</b>
+      <span class="mono" style="font-size:11.5px;" id="gaugePnlStatus">₹0 / ₹30,000</span>
+    </div>
+
+    <div class="gauge-track">
+      <div class="gauge-center-pin" title="Starting Capital ₹30,000"></div>
+      <div class="gauge-bar-fill" id="gaugeFillBar"></div>
+      <div class="gauge-needle" id="gaugeNeedle">₹30,000</div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; font-size:10px;" class="mono">
+      <span class="d">Max Risk Cap (-₹2,000)</span>
+      <span class="mu">₹30,000 Base</span>
+      <span class="u">Day Target (+₹4,000)</span>
+    </div>
+  </div>
+
+  <!-- Today's Executions & Discipline Guard -->
   <div class="box">
     <div class="dh">
-      <b>🎯 Today's Executions (Max 2 Allowed &middot; 1:2 R:R)</b>
-      <a class="btn sm" href="signals.html">+ Find Breakout Signals</a>
+      <b>🎯 Today's 2-Trade Discipline Slots</b>
+      <div style="display:flex; gap:6px;">
+        <button class="btn sm" onclick="exportCsvJournal()">📥 Export CSV</button>
+        <a class="btn sm" id="btnFindSignals" href="signals.html">+ Find Breakout Signals</a>
+      </div>
     </div>
+
+    <!-- Visual 2 Slots Display -->
+    <div class="slot-grid">
+      <div class="slot-badge" id="slotCard1">
+        <div>
+          <small class="mu" style="text-transform:uppercase; font-size:9.5px; font-weight:700;">Slot #1 (Trade 1)</small>
+          <div class="mono" style="font-size:12.5px; margin-top:2px;" id="slot1Status">EMPTY &middot; Awaiting 15M ORB</div>
+        </div>
+        <span class="badge done" id="slot1Badge">Ready</span>
+      </div>
+
+      <div class="slot-badge" id="slotCard2">
+        <div>
+          <small class="mu" style="text-transform:uppercase; font-size:9.5px; font-weight:700;">Slot #2 (Trade 2)</small>
+          <div class="mono" style="font-size:12.5px; margin-top:2px;" id="slot2Status">EMPTY &middot; Standby</div>
+        </div>
+        <span class="badge done" id="slot2Badge">Ready</span>
+      </div>
+    </div>
+
     <div id="executedTradesList"></div>
   </div>
 
@@ -99,11 +275,83 @@
 
 <script src="common.js"></script>
 <script>
+// Web Audio API Sound Chime
+function playSound(type) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    if (type === 'win') {
+      osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.25); // A5
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.35);
+    } else {
+      osc.frequency.setValueAtTime(320, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(180, ctx.currentTime + 0.3);
+      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.35);
+    }
+  } catch(e) {}
+}
+
+// Market Phase Banner (IST Timing)
+function updateMarketPhase() {
+  const now = new Date();
+  const ist = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+  const hrs = ist.getHours();
+  const mins = ist.getMinutes();
+  const timeInMins = hrs * 60 + mins;
+
+  const tag = document.getElementById('phaseTag');
+  const desc = document.getElementById('phaseDesc');
+  const count = document.getElementById('marketCountDown');
+
+  if (timeInMins < 555) { // Before 9:15 AM
+    tag.className = 'phase-tag';
+    tag.textContent = '🌙 Pre-Market';
+    desc.textContent = 'Analyzing global cues & preparing 5-min radar.';
+    count.textContent = 'Opens at 9:15 AM';
+  } else if (timeInMins >= 555 && timeInMins < 560) { // 9:15 to 9:20 AM
+    tag.className = 'phase-tag active';
+    tag.textContent = '⚡ Phase 1: 5-Min Radar';
+    desc.textContent = 'Tracking stocks moving >= 2% to qualify Top 3.';
+    count.textContent = '9:15 - 9:20 AM';
+  } else if (timeInMins >= 560 && timeInMins < 570) { // 9:20 to 9:30 AM
+    tag.className = 'phase-tag active';
+    tag.textContent = '📊 Phase 2: 15M ORB High/Low';
+    desc.textContent = 'Establishing 15-minute range boundaries on qualified movers.';
+    count.textContent = 'Range Building';
+  } else if (timeInMins >= 570 && timeInMins < 690) { // 9:30 to 11:30 AM
+    tag.className = 'phase-tag prime';
+    tag.textContent = '🎯 Phase 3: Prime Breakout Window';
+    desc.textContent = 'Dual-confirmation entry window open. Awaiting 2 ticked boxes.';
+    count.textContent = 'Prime Trading Hours';
+  } else if (timeInMins >= 690 && timeInMins < 915) { // 11:30 to 3:15 PM
+    tag.className = 'phase-tag';
+    tag.textContent = '⏳ Mid-Day / Management';
+    desc.textContent = 'Avoid late entries. Manage open positions strictly with 1:2 R:R.';
+    count.textContent = 'Trade Management';
+  } else { // After 3:15 PM
+    tag.className = 'phase-tag closed';
+    tag.textContent = '🔒 Market Closed';
+    desc.textContent = 'Session squared off. Daily discipline logged.';
+    count.textContent = 'Closed';
+  }
+}
+
+// Render Dashboard Data & Gauge
 function renderDashboard() {
   const trades = getStoredTrades();
   const slotsUsed = trades.length;
   document.getElementById('dashSlotCount').textContent = `${slotsUsed} / ${MAX_DAY_TRADES}`;
-  document.getElementById('dashSlotStatus').textContent = slotsUsed >= MAX_DAY_TRADES ? 'Daily limit locked' : `${MAX_DAY_TRADES - slotsUsed} slots remaining`;
 
   let todayPnl = 0, wins = 0, losses = 0;
   trades.forEach(t => {
@@ -124,6 +372,83 @@ function renderDashboard() {
   document.getElementById('dashCapitalDiff').textContent = `${todayPnl >= 0 ? '+' : ''}₹${todayPnl.toLocaleString('en-IN')} (${diffPct}%)`;
   document.getElementById('dashTradeRatio').textContent = `${wins}W - ${losses}L (${(todayPnl / RISK_PER_TRADE).toFixed(1)}R)`;
 
+  // Update Slot Badges
+  const slotCard1 = document.getElementById('slotCard1');
+  const slot1Status = document.getElementById('slot1Status');
+  const slot1Badge = document.getElementById('slot1Badge');
+  if (trades[0]) {
+    slotCard1.className = 'slot-badge filled';
+    slot1Status.textContent = `${trades[0].sym}: ${trades[0].status}`;
+    slot1Badge.textContent = trades[0].pnl >= 0 ? `+₹${trades[0].pnl}` : `-₹${Math.abs(trades[0].pnl)}`;
+    slot1Badge.className = `badge ${trades[0].pnl >= 0 ? 'ce' : 'pe'}`;
+  } else {
+    slotCard1.className = 'slot-badge';
+    slot1Status.textContent = 'EMPTY · Awaiting 15M ORB';
+    slot1Badge.textContent = 'Open';
+    slot1Badge.className = 'badge done';
+  }
+
+  const slotCard2 = document.getElementById('slotCard2');
+  const slot2Status = document.getElementById('slot2Status');
+  const slot2Badge = document.getElementById('slot2Badge');
+  if (trades[1]) {
+    slotCard2.className = 'slot-badge filled';
+    slot2Status.textContent = `${trades[1].sym}: ${trades[1].status}`;
+    slot2Badge.textContent = trades[1].pnl >= 0 ? `+₹${trades[1].pnl}` : `-₹${Math.abs(trades[1].pnl)}`;
+    slot2Badge.className = `badge ${trades[1].pnl >= 0 ? 'ce' : 'pe'}`;
+  } else {
+    slotCard2.className = 'slot-badge';
+    slot2Status.textContent = slotsUsed === 1 ? 'Slot 2 Active' : 'EMPTY · Standby';
+    slot2Badge.textContent = 'Open';
+    slot2Badge.className = 'badge done';
+  }
+
+  // Lock Button if 2 slots used or Max Loss hit
+  const btnSignals = document.getElementById('btnFindSignals');
+  const guardBox = document.getElementById('guardAlertBox');
+  if (todayPnl <= -2000) {
+    guardBox.classList.add('on');
+    btnSignals.style.pointerEvents = 'none';
+    btnSignals.style.opacity = '0.5';
+    btnSignals.textContent = '🔒 Capital Shield Locked';
+  } else if (slotsUsed >= MAX_DAY_TRADES) {
+    guardBox.classList.remove('on');
+    btnSignals.style.pointerEvents = 'none';
+    btnSignals.style.opacity = '0.5';
+    btnSignals.textContent = '🔒 Daily 2-Trade Limit Done';
+  } else {
+    guardBox.classList.remove('on');
+    btnSignals.style.pointerEvents = 'auto';
+    btnSignals.style.opacity = '1';
+    btnSignals.textContent = '+ Find Breakout Signals';
+  }
+
+  // Capital Gauge Fill and Needle
+  // Range: -₹2,000 to +₹4,000 (total span ₹6,000, 0 is at 33.33%)
+  const minRange = -2000;
+  const maxRange = 4000;
+  let gaugePct = ((todayPnl - minRange) / (maxRange - minRange)) * 100;
+  gaugePct = Math.max(0, Math.min(100, gaugePct));
+
+  const needle = document.getElementById('gaugeNeedle');
+  needle.style.left = `${gaugePct}%`;
+  needle.textContent = (todayPnl >= 0 ? '+' : '-') + '₹' + Math.abs(todayPnl);
+  needle.style.background = todayPnl >= 0 ? 'var(--up)' : 'var(--dn)';
+  needle.style.color = todayPnl >= 0 ? '#02150d' : '#fff';
+
+  const fillBar = document.getElementById('gaugeFillBar');
+  if (todayPnl >= 0) {
+    fillBar.style.left = '33.33%';
+    fillBar.style.width = `${(gaugePct - 33.33)}%`;
+    fillBar.style.background = 'var(--up)';
+  } else {
+    fillBar.style.left = `${gaugePct}%`;
+    fillBar.style.width = `${(33.33 - gaugePct)}%`;
+    fillBar.style.background = 'var(--dn)';
+  }
+  document.getElementById('gaugePnlStatus').textContent = `EOD Capital: ₹${eodCapital.toLocaleString('en-IN')}`;
+
+  // Executed Trades List
   const container = document.getElementById('executedTradesList');
   if (!trades.length) {
     container.innerHTML = '<p class="mu" style="font-size:12px; text-align:center; padding:16px 0;">No trades taken today. Max 2 executions allowed.</p>';
@@ -150,13 +475,24 @@ function renderDashboard() {
         <div class="lvl"><small>Exit / Time</small><b>${t.isOpen ? 'OPEN' : `₹${t.exitPx} (${t.exitTime})`}</b></div>
       </div>
       ${t.isOpen ? `
-        <div style="display:flex; gap:8px; margin-top:8px; justify-content:flex-end;">
+        <div style="display:flex; gap:8px; margin-top:8px; justify-content:flex-end; flex-wrap:wrap;">
+          <button class="btn sm" onclick="trailToCost(${t.id})">🛡️ Move SL to Cost</button>
           <button class="btn sm success" onclick="settleTrade(${t.id}, true)">Hit Target (+₹2,000)</button>
           <button class="btn sm danger" onclick="settleTrade(${t.id}, false)">Hit SL (-₹1,000)</button>
         </div>
       ` : ''}
     </div>
   `).join('');
+}
+
+function trailToCost(tradeId) {
+  const trades = getStoredTrades();
+  const t = trades.find(x => x.id === tradeId);
+  if (!t || !t.isOpen) return;
+  t.slPx = t.entryPx;
+  saveStoredTrades(trades);
+  renderDashboard();
+  alert(`Stop Loss for ${t.sym} moved to Cost (₹${t.entryPx.toFixed(2)})! Trade is now Risk-Free.`);
 }
 
 function settleTrade(tradeId, isWin) {
@@ -169,11 +505,33 @@ function settleTrade(tradeId, isWin) {
   t.status = isWin ? 'TARGET HIT (+2.0R)' : 'SL HIT (-1.0R)';
   t.exitPx = isWin ? t.tpPx : t.slPx;
   saveStoredTrades(trades);
+  playSound(isWin ? 'win' : 'loss');
   renderDashboard();
+}
+
+function exportCsvJournal() {
+  const trades = getStoredTrades();
+  if (!trades.length) {
+    alert('No trades to export yet.');
+    return;
+  }
+  let csv = 'ID,Symbol,Type,Entry Time,Exit Time,Entry Price,Exit Price,SL Price,TP Price,Status,P&L\n';
+  trades.forEach(t => {
+    csv += `"${t.id}","${t.sym}","${t.type}","${t.entryTime}","${t.exitTime}",${t.entryPx},${t.exitPx},${t.slPx},${t.tpPx},"${t.status}",${t.pnl}\n`;
+  });
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.setAttribute('href', url);
+  a.setAttribute('download', `Trades_${new Date().toISOString().slice(0,10)}.csv`);
+  a.click();
 }
 
 window.addEventListener('DOMContentLoaded', () => {
   renderDashboard();
+  updateMarketPhase();
+  setInterval(updateMarketPhase, 15000);
+
   const rawAuth = localStorage.getItem(STORAGE_AUTH);
   if (rawAuth) {
     const creds = JSON.parse(rawAuth);
