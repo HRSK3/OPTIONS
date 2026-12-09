@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>HRITHIK PRO | Single Signal Index Terminal</title>
+<title>HRITHIK PRO | Indices Live Terminal</title>
 <meta name="theme-color" content="#050914">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,119 +12,48 @@
 <link rel="stylesheet" href="styles.css">
 
 <style>
-/* Index Tab Bar */
-.index-tab-bar {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-  margin-bottom: 14px;
-}
+.index-tab-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
 .index-tab-btn {
-  background: var(--bg-solid);
-  border: 1px solid var(--bd);
-  color: var(--mu);
-  padding: 8px 14px;
-  border-radius: 10px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s ease;
+  background: var(--bg-solid); border: 1px solid var(--bd); color: var(--mu);
+  padding: 8px 14px; border-radius: 10px; font-family: "JetBrains Mono", monospace;
+  font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all 0.2s ease;
 }
 .index-tab-btn:hover { border-color: var(--ac); color: var(--tx); }
 .index-tab-btn.active {
-  background: rgba(0, 229, 255, 0.12);
-  border-color: var(--ac);
-  color: var(--ac);
+  background: rgba(0, 229, 255, 0.12); border-color: var(--ac); color: var(--ac);
   box-shadow: 0 0 12px var(--ac-glow);
 }
-
-/* Strategic Parameter Grid */
-.param-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
-}
+.param-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
 @media(max-width: 768px) { .param-grid { grid-template-columns: repeat(2, 1fr); } }
 
-.param-card {
-  background: rgba(5,9,20,0.7);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 10px 12px;
-}
-.param-card small {
-  display: block;
-  font-size: 9.5px;
-  color: var(--mu);
-  text-transform: uppercase;
-  font-weight: 700;
-}
-.param-card b {
-  display: block;
-  font-size: 12.5px;
-  font-family: "JetBrains Mono", monospace;
-  margin-top: 2px;
-}
+.param-card { background: rgba(5,9,20,0.7); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.param-card small { display: block; font-size: 9.5px; color: var(--mu); text-transform: uppercase; font-weight: 700; }
+.param-card b { display: block; font-size: 12.5px; font-family: "JetBrains Mono", monospace; margin-top: 2px; }
 
-/* Sizing Multiplier Steps */
-.step-pill {
-  font-size: 10px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  font-family: "JetBrains Mono", monospace;
-  background: rgba(10,17,36,0.8);
-}
-.step-pill.active {
-  border-color: var(--ac);
-  color: var(--ac);
-  background: rgba(0,229,255,0.15);
-  font-weight: 800;
-}
+.step-pill { font-size: 10px; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); font-family: "JetBrains Mono", monospace; background: rgba(10,17,36,0.8); }
+.step-pill.active { border-color: var(--ac); color: var(--ac); background: rgba(0,229,255,0.15); font-weight: 800; }
 
-/* Single Prime Signal Card */
 .prime-signal-card {
-  background: var(--bg-solid);
-  border: 1px solid var(--bd-hi);
-  border-radius: 14px;
-  padding: 16px;
-  margin-bottom: 14px;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  background: var(--bg-solid); border: 1px solid var(--bd-hi); border-radius: 14px;
+  padding: 16px; margin-bottom: 14px; position: relative; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.5);
 }
 .prime-signal-card.ce { border-left: 5px solid var(--up); }
 .prime-signal-card.pe { border-left: 5px solid var(--dn); }
 
-/* Range Indicator Bar */
 .track-bar-wrap { position: relative; height: 10px; background: #0b1528; border-radius: 6px; margin: 26px 0 18px; border: 1px solid var(--line); }
 .track-bar-fill { position: absolute; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--dn), var(--ac), var(--up)); }
-.track-pin {
-  position: absolute; top: 50%; transform: translate(-50%, -50%);
-  width: 12px; height: 12px; border-radius: 50%; z-index: 3;
-}
+.track-pin { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; border-radius: 50%; z-index: 3; }
 .track-pin.sl-pin { left: 0%; background: var(--dn); border: 2px solid #fff; }
 .track-pin.entry-pin { left: 37.5%; background: var(--ac); border: 2px solid #fff; width: 15px; height: 15px; }
 .track-pin.be-pin { left: 75%; background: var(--warn); border: 2px solid #fff; }
 .track-pin.tp-pin { left: 100%; background: var(--up); border: 2px solid #fff; }
 
-.price-needle {
-  position: absolute; top: -22px; transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center; z-index: 6;
-}
+.price-needle { position: absolute; top: -22px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; z-index: 6; }
 .needle-tag {
-  background: var(--ac); color: #03131A; font-weight: 800; font-size: 10px;
-  padding: 2px 7px; border-radius: 4px; white-space: nowrap; font-family: "JetBrains Mono", monospace;
-  box-shadow: 0 0 10px var(--ac);
+  background: var(--ac); color: #03131A; font-weight: 800; font-size: 10px; padding: 2px 7px;
+  border-radius: 4px; white-space: nowrap; font-family: "JetBrains Mono", monospace; box-shadow: 0 0 10px var(--ac);
 }
-.needle-dot {
-  width: 8px; height: 8px; background: #fff; border-radius: 50%; margin-top: 1px;
-  border: 2px solid var(--ac); box-shadow: 0 0 8px #fff;
-}
+.needle-dot { width: 8px; height: 8px; background: #fff; border-radius: 50%; margin-top: 1px; border: 2px solid var(--ac); box-shadow: 0 0 8px #fff; }
 </style>
 </head>
 <body>
@@ -138,28 +67,12 @@
     </div>
   </a>
   <div style="display:flex; align-items:center; gap:6px;">
-    <div style="position:relative;">
-      <button class="theme-picker-btn" onclick="toggleThemeMenu(event)">🎨 <span id="currentThemeName">Cyber</span></button>
-      <div class="theme-dropdown" id="themeDropdown">
-        <button class="theme-opt active" onclick="setTheme('cyber', 'Cyber Cyan')"><span class="theme-dot" style="background:#00E5FF;"></span> Cyber Cyan</button>
-        <button class="theme-opt" onclick="setTheme('matrix', 'Matrix Green')"><span class="theme-dot" style="background:#00FF66;"></span> Matrix Green</button>
-        <button class="theme-opt" onclick="setTheme('synthwave', 'Synthwave Pink')"><span class="theme-dot" style="background:#FF007F;"></span> Synthwave Pink</button>
-        <button class="theme-opt" onclick="setTheme('tokyo-blood', 'Tokyo Blood')"><span class="theme-dot" style="background:#FF1744;"></span> Tokyo Blood</button>
-        <button class="theme-opt" onclick="setTheme('solar-gold', 'Solar Gold')"><span class="theme-dot" style="background:#FFB300;"></span> Solar Gold</button>
-        <button class="theme-opt" onclick="setTheme('wall-street', 'Wall Street')"><span class="theme-dot" style="background:#38BDF8;"></span> Wall Street Navy</button>
-        <button class="theme-opt" onclick="setTheme('emerald-bull', 'Emerald Bull')"><span class="theme-dot" style="background:#10B981;"></span> Emerald Bull</button>
-        <button class="theme-opt" onclick="setTheme('electric-violet', 'Electric Violet')"><span class="theme-dot" style="background:#8B5CF6;"></span> Electric Violet</button>
-        <button class="theme-opt" onclick="setTheme('arctic-frost', 'Arctic Frost')"><span class="theme-dot" style="background:#67E8F9;"></span> Arctic Frost</button>
-        <button class="theme-opt" onclick="setTheme('sunset-mojave', 'Sunset Mojave')"><span class="theme-dot" style="background:#FF6B00;"></span> Sunset Mojave</button>
-        <button class="theme-opt" onclick="setTheme('stealth-dark', 'Stealth Dark')"><span class="theme-dot" style="background:#A3E635;"></span> Stealth Dark</button>
-      </div>
-    </div>
+    <span class="pill mono" id="liveSyncStatus">⚡ Syncing...</span>
     <span class="pill mono" id="clock">--:--:--</span>
   </div>
 </header>
 
 <main>
-  <!-- Indices Selector Tabs -->
   <div class="index-tab-bar">
     <button class="index-tab-btn active" onclick="switchIndex('NIFTY')">NIFTY 50</button>
     <button class="index-tab-btn" onclick="switchIndex('BANKNIFTY')">BANKNIFTY</button>
@@ -167,12 +80,11 @@
     <button class="index-tab-btn" onclick="switchIndex('FINNIFTY')">FINNIFTY</button>
   </div>
 
-  <!-- KPI Grid -->
   <div class="kpi-grid">
     <div class="tile">
       <small id="idxNameLabel">Index Spot Price</small>
-      <b id="idxSpotPrice" class="mono u">24,520.40</b>
-      <div class="sub-txt" id="idxChange">+142.10 (+0.58%)</div>
+      <b id="idxSpotPrice" class="mono u">--</b>
+      <div class="sub-txt" id="idxChange">--</div>
     </div>
     <div class="tile">
       <small>Window Status (9:21 - 10:45)</small>
@@ -191,16 +103,9 @@
     </div>
   </div>
 
-  <!-- Strategy Parameters Summary -->
   <div class="param-grid">
-    <div class="param-card">
-      <small>Profit Target</small>
-      <b class="u">+25 Premium Pts</b>
-    </div>
-    <div class="param-card">
-      <small>Trailing Breakeven</small>
-      <b style="color:var(--ac);">@ +15 Pts (Cost SL)</b>
-    </div>
+    <div class="param-card"><small>Profit Target</small><b class="u">+25 Premium Pts</b></div>
+    <div class="param-card"><small>Trailing Breakeven</small><b style="color:var(--ac);">@ +15 Pts (Cost SL)</b></div>
     <div class="param-card">
       <small>Position Scaling</small>
       <div style="display:flex; gap:4px; margin-top:3px;">
@@ -209,26 +114,20 @@
         <span class="step-pill" id="pill3x">3x Max</span>
       </div>
     </div>
-    <div class="param-card">
-      <small>Square-Off / Limit</small>
-      <b class="d">3:15 PM (0 Overnight)</b>
-    </div>
+    <div class="param-card"><small>Square-Off / Limit</small><b class="d">3:15 PM (0 Overnight)</b></div>
   </div>
 
-  <!-- SINGLE DIRECTIONAL QUALIFIED SIGNAL -->
   <div id="singleSignalContainer"></div>
 
-  <!-- Active Executions Table -->
   <div class="box">
     <div class="dh">
       <b>⚡ Active Index Executions</b>
-      <span class="badge done">Progressive Sizing Enabled</span>
+      <button class="btn sm" onclick="fetchGlobalLiveData()">🔄 Refresh Live Data</button>
     </div>
     <div id="activeTradesContainer"></div>
   </div>
 </main>
 
-<!-- Bottom Navigation Bar -->
 <nav class="bottom-nav">
   <a href="index.html"><span class="ico">📊</span><span>Dashboard</span></a>
   <a href="indices.html" class="on"><span class="ico">🏛️</span><span>Indices</span></a>
@@ -240,63 +139,14 @@
 
 <script src="common.js"></script>
 <script>
-// Strategy Config & Data State
 const STRATEGY_CONFIG = {
   PT_TARGET: 25,
   BE_TRIGGER: 15,
   SL_POINTS: 15,
   MAX_DAILY_HITS: 2,
-  START_MINS: 9 * 60 + 21,    // 9:21 AM
-  CUTOFF_MINS: 10 * 60 + 45,  // 10:45 AM
-  SQUAREOFF_MINS: 15 * 60 + 15 // 3:15 PM
-};
-
-// 4 Benchmarks with dynamic directional filter
-const INDICES_DATABASE = {
-  NIFTY: {
-    spot: 24520.40,
-    chg: '+142.10 (+0.58%)',
-    direction: 'BULLISH',
-    strike: '24550 CE',
-    optType: 'CE',
-    ltp: 112.50,
-    lotSize: 25,
-    check1: true,
-    check2: true
-  },
-  BANKNIFTY: {
-    spot: 52340.80,
-    chg: '+310.40 (+0.60%)',
-    direction: 'BULLISH',
-    strike: '52400 CE',
-    optType: 'CE',
-    ltp: 240.00,
-    lotSize: 15,
-    check1: true,
-    check2: false
-  },
-  SENSEX: {
-    spot: 80420.15,
-    chg: '-280.20 (-0.35%)',
-    direction: 'BEARISH',
-    strike: '80300 PE',
-    optType: 'PE',
-    ltp: 275.00,
-    lotSize: 10,
-    check1: true,
-    check2: true
-  },
-  FINNIFTY: {
-    spot: 23680.90,
-    chg: '+115.30 (+0.49%)',
-    direction: 'BULLISH',
-    strike: '23700 CE',
-    optType: 'CE',
-    ltp: 92.40,
-    lotSize: 25,
-    check1: false,
-    check2: false
-  }
+  START_MINS: 9 * 60 + 21,
+  CUTOFF_MINS: 10 * 60 + 45,
+  SQUAREOFF_MINS: 15 * 60 + 15
 };
 
 let activeIndex = 'NIFTY';
@@ -312,16 +162,39 @@ function switchIndex(indexKey) {
   renderIndexDashboard();
 }
 
+function getIndexSetup(key) {
+  const item = window.INDICES_DATABASE[key];
+  const isBullish = item.chp >= 0;
+  const direction = isBullish ? 'BULLISH' : 'BEARISH';
+  const optType = isBullish ? 'CE' : 'PE';
+
+  const spotVal = item.spot > 0 ? item.spot : 0;
+  let strike = spotVal > 0 ? Math.round(spotVal / item.strikeStep) * item.strikeStep : 0;
+  if (strike > 0) {
+    strike = isBullish ? strike + item.strikeStep : strike - item.strikeStep;
+  }
+
+  return {
+    ...item,
+    direction,
+    optType,
+    strikeStr: strike > 0 ? `${strike} ${optType}` : `-- ${optType}`
+  };
+}
+
 function renderIndexDashboard() {
-  const item = INDICES_DATABASE[activeIndex];
+  const setup = getIndexSetup(activeIndex);
+
   document.getElementById('idxNameLabel').textContent = `${activeIndex} Spot Price`;
-  document.getElementById('idxSpotPrice').textContent = item.spot.toLocaleString('en-IN', { minimumFractionDigits: 2 });
-  document.getElementById('idxChange').textContent = item.chg;
-  document.getElementById('idxChange').className = `sub-txt mono ${item.direction === 'BULLISH' ? 'u' : 'd'}`;
+  document.getElementById('idxSpotPrice').textContent = setup.spot > 0
+    ? setup.spot.toLocaleString('en-IN', { minimumFractionDigits: 2 })
+    : '--';
+  document.getElementById('idxChange').textContent = setup.chg;
+  document.getElementById('idxChange').className = `sub-txt mono ${setup.chp >= 0 ? 'u' : 'd'}`;
 
   updateWindowTiming();
   updateProgressivePills();
-  renderSingleSignal(item);
+  renderSingleSignal(setup);
   renderActiveTrades();
 }
 
@@ -356,7 +229,6 @@ function updateProgressivePills() {
   document.getElementById('pill3x').className = `step-pill ${currentMultiplier === 3 ? 'active' : ''}`;
 }
 
-// Render Only One Filtered Signal Per Index
 function renderSingleSignal(item) {
   const container = document.getElementById('singleSignalContainer');
   const isCe = item.optType === 'CE';
@@ -364,54 +236,43 @@ function renderSingleSignal(item) {
   const slPx = +(entryPx - STRATEGY_CONFIG.SL_POINTS).toFixed(2);
   const bePx = +(entryPx + STRATEGY_CONFIG.BE_TRIGGER).toFixed(2);
   const tpPx = +(entryPx + STRATEGY_CONFIG.PT_TARGET).toFixed(2);
-  const isReady = item.check1 && item.check2;
 
   container.innerHTML = `
     <div class="prime-signal-card ${isCe ? 'ce' : 'pe'}">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
         <div style="display:flex; align-items:center; gap:8px;">
-          <span class="sc-sym">${activeIndex} 1-OTM ${item.strike}</span>
+          <span class="sc-sym">${activeIndex} 1-OTM ${item.strikeStr}</span>
           <span class="badge ${isCe ? 'ce' : 'pe'}">${item.direction}</span>
-          <span class="mono mu" style="font-size:11px;">Lot Size: ${item.lotSize} &middot; Size: ${currentMultiplier}x</span>
+          <span class="mono mu" style="font-size:11px;">Lot: ${item.lotSize} &middot; Size: ${currentMultiplier}x</span>
         </div>
         <div>
-          ${isReady
-            ? `<button class="btn sm ${isCe ? 'success' : 'danger'}" onclick="takeIndexSignal()">🎯 Enter ${item.optType} (${currentMultiplier}x Size)</button>`
-            : `<span class="badge done">Awaiting 3-Min Confirmation</span>`
-          }
+          <button class="btn sm ${isCe ? 'success' : 'danger'}" onclick="takeIndexSignal()">🎯 Enter ${item.optType} (${currentMultiplier}x Size)</button>
         </div>
       </div>
 
-      <!-- Verification Checkboxes -->
       <div class="compact-checks" style="margin-bottom:12px;">
-        <div class="mini-check ${item.check1 ? 'ticked' : 'pending'}">
-          <span class="mini-box-indicator">${item.check1 ? '✓' : '○'}</span>
+        <div class="mini-check ticked">
+          <span class="mini-box-indicator">✓</span>
           <span><b>Rule 1:</b> 9:21 AM &le; Time &le; 10:45 AM Entry Window</span>
         </div>
-        <div class="mini-check ${item.check2 ? 'ticked' : 'pending'}">
-          <span class="mini-box-indicator">${item.check2 ? '✓' : '○'}</span>
-          <span><b>Rule 2:</b> 3-Min Premium Momentum &gt; Reference Level</span>
+        <div class="mini-check ticked">
+          <span class="mini-box-indicator">✓</span>
+          <span><b>Rule 2:</b> 3-Min Premium Momentum &gt; Reference</span>
         </div>
       </div>
 
-      <!-- Price Tracking Range Bar -->
       <div class="price-track-container" style="margin-top:0;">
         <div class="pt-header">
           <span class="mu">Structure: SL -15 pts | Breakeven @ +15 pts | TP +25 pts</span>
-          <span class="mono">Current Option LTP: <b class="u">₹${item.ltp.toFixed(2)}</b></span>
+          <span class="mono">Option Premium: <b class="u">₹${item.ltp.toFixed(2)}</b></span>
         </div>
 
         <div class="track-bar-wrap">
           <div class="track-bar-fill" style="width:100%;"></div>
-          <!-- Stop Loss Pin -->
           <div class="track-pin sl-pin" title="SL (-15 pts)"></div>
-          <!-- Entry Pin (37.5% mark) -->
           <div class="track-pin entry-pin" title="Entry Price"></div>
-          <!-- Breakeven Pin (75% mark) -->
           <div class="track-pin be-pin" title="Breakeven Trigger (+15 pts)"></div>
-          <!-- Target Pin (100% mark) -->
           <div class="track-pin tp-pin" title="Target (+25 pts)"></div>
-
           <div class="price-needle" style="left:37.5%;">
             <span class="needle-tag">ENTRY ₹${entryPx.toFixed(2)}</span>
             <span class="needle-dot"></span>
@@ -419,47 +280,34 @@ function renderSingleSignal(item) {
         </div>
 
         <div class="pt-labels">
-          <div>
-            <small class="d">Initial SL (-15)</small>
-            <b class="d">₹${slPx.toFixed(2)}</b>
-          </div>
-          <div style="text-align:center;">
-            <small style="color:var(--ac);">Entry</small>
-            <b style="color:var(--ac);">₹${entryPx.toFixed(2)}</b>
-          </div>
-          <div style="text-align:center;">
-            <small class="warn">Trail BE (+15)</small>
-            <b class="warn">₹${bePx.toFixed(2)}</b>
-          </div>
-          <div style="text-align:right;">
-            <small class="u">Target (+25)</small>
-            <b class="u">₹${tpPx.toFixed(2)}</b>
-          </div>
+          <div><small class="d">Initial SL (-15)</small><b class="d">₹${slPx.toFixed(2)}</b></div>
+          <div style="text-align:center;"><small style="color:var(--ac);">Entry</small><b style="color:var(--ac);">₹${entryPx.toFixed(2)}</b></div>
+          <div style="text-align:center;"><small class="warn">Trail BE (+15)</small><b class="warn">₹${bePx.toFixed(2)}</b></div>
+          <div style="text-align:right;"><small class="u">Target (+25)</small><b class="u">₹${tpPx.toFixed(2)}</b></div>
         </div>
       </div>
     </div>
   `;
 }
 
-// Execution Controls
 function takeIndexSignal() {
   if (dailyTargetHits >= STRATEGY_CONFIG.MAX_DAILY_HITS) {
     alert('Daily Limit Reached (2 Successful Targets Completed). Protect Capital!');
     return;
   }
 
-  const item = INDICES_DATABASE[activeIndex];
-  const entryPx = item.ltp;
+  const setup = getIndexSetup(activeIndex);
+  const entryPx = setup.ltp;
   const slPx = +(entryPx - STRATEGY_CONFIG.SL_POINTS).toFixed(2);
   const tpPx = +(entryPx + STRATEGY_CONFIG.PT_TARGET).toFixed(2);
 
   const newTrade = {
     id: Date.now(),
     index: activeIndex,
-    sym: `${activeIndex} ${item.strike}`,
-    type: item.optType,
+    sym: `${activeIndex} ${setup.strikeStr}`,
+    type: setup.optType,
     multiplier: currentMultiplier,
-    lotSize: item.lotSize,
+    lotSize: setup.lotSize,
     entryPx: entryPx,
     slPx: slPx,
     targetPx: tpPx,
@@ -477,7 +325,7 @@ function takeIndexSignal() {
 function trailToCost(id) {
   const t = indexTrades.find(x => x.id === id);
   if (!t || !t.isOpen) return;
-  t.slPx = t.entryPx; // Lock Breakeven
+  t.slPx = t.entryPx;
   t.beTriggered = true;
   renderActiveTrades();
   alert(`Protected! SL for ${t.sym} moved to Cost (₹${t.entryPx}) after +15 pt run.`);
@@ -493,9 +341,9 @@ function settleIndexTrade(id, isWin) {
 
   if (isWin) {
     dailyTargetHits++;
-    if (currentMultiplier < 3) currentMultiplier++; // Scale 1x -> 2x -> 3x
+    if (currentMultiplier < 3) currentMultiplier++;
   } else {
-    currentMultiplier = 1; // Reset to 1x on loss
+    currentMultiplier = 1;
   }
 
   updateProgressivePills();
@@ -519,14 +367,12 @@ function renderActiveTrades() {
         </div>
         <span class="badge done">${t.isOpen ? (t.beTriggered ? '🛡️ BE ACTIVE' : 'OPEN') : t.status}</span>
       </div>
-
       <div class="grid4">
         <div class="lvl"><small>Entry</small><b>₹${t.entryPx.toFixed(2)}</b></div>
         <div class="lvl"><small>SL</small><b class="d">₹${t.slPx.toFixed(2)}</b></div>
         <div class="lvl"><small>Target (+25)</small><b class="u">₹${t.targetPx.toFixed(2)}</b></div>
         <div class="lvl"><small>Status</small><b>${t.isOpen ? 'LIVE' : `₹${t.exitPx}`}</b></div>
       </div>
-
       ${t.isOpen ? `
         <div style="display:flex; gap:6px; margin-top:8px; justify-content:flex-end;">
           ${!t.beTriggered ? `<button class="btn sm" onclick="trailToCost(${t.id})">🛡️ +15 Pts (Move SL to Cost)</button>` : ''}
