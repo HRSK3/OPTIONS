@@ -46,7 +46,6 @@ async function fetchGlobalLiveData() {
 
   isFetchingLiveData = true;
 
-  // Build symbol keys: SBIN,RELIANCE,INFY,NIFTY,SENSEX
   const stockKeys = stockUniverse.map(s => s.sym);
   const indexKeys = ['NIFTY', 'SENSEX'];
   const allSymbols = [...stockKeys, ...indexKeys].join(',');
@@ -56,8 +55,12 @@ async function fetchGlobalLiveData() {
     'x-owner-key': creds.workerKey || ''
   };
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 5000);
+
   try {
-    const res = await fetch(endpoint, { method: 'GET', headers });
+    const res = await fetch(endpoint, { method: 'GET', headers, signal: controller.signal });
+    clearTimeout(timeoutId);
     
     if (res.ok) {
       const json = await res.json();
@@ -105,16 +108,18 @@ async function fetchGlobalLiveData() {
         if (typeof renderDashboard === 'function') renderDashboard();
       } else if (json.error === 'fyers_auth') {
         consecutiveAuthErrors++;
-        // Require 3 consecutive failures before showing expired to prevent rate-limit flickering
         if (consecutiveAuthErrors >= 3) {
           updateGlobalSyncPill('lock', 'Token Expired (Visit /login)');
         }
       }
     } else if (res.status === 401) {
       updateGlobalSyncPill('lock', 'Invalid Owner Key');
+    } else {
+      updateGlobalSyncPill('lock', `Worker Error (${res.status})`);
     }
   } catch (err) {
-    // Retain current state during temporary network or throttling blips
+    clearTimeout(timeoutId);
+    updateGlobalSyncPill('lock', err.name === 'AbortError' ? 'Worker Timeout' : 'Bridge Offline');
   } finally {
     isFetchingLiveData = false;
   }
@@ -205,7 +210,7 @@ window.addEventListener('DOMContentLoaded', () => {
   tickClock();
   setInterval(tickClock, 1000);
 
-  // Poll live quotes every 6 seconds to prevent hitting FYERS rate limits
+  // Poll live quotes every 6 seconds
   fetchGlobalLiveData();
   setInterval(fetchGlobalLiveData, 6000);
 });
