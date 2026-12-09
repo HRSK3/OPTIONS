@@ -73,7 +73,6 @@
 </header>
 
 <main>
-  <!-- Indices Selector Tabs -->
   <div class="index-tab-bar">
     <button class="index-tab-btn active" onclick="switchIndex('NIFTY')">NIFTY 50</button>
     <button class="index-tab-btn" onclick="switchIndex('BANKNIFTY')">BANKNIFTY</button>
@@ -81,7 +80,6 @@
     <button class="index-tab-btn" onclick="switchIndex('FINNIFTY')">FINNIFTY</button>
   </div>
 
-  <!-- KPI Grid -->
   <div class="kpi-grid">
     <div class="tile">
       <small id="idxNameLabel">Index Spot Price</small>
@@ -105,7 +103,6 @@
     </div>
   </div>
 
-  <!-- Strategy Parameters Summary -->
   <div class="param-grid">
     <div class="param-card"><small>Profit Target</small><b class="u">+25 Premium Pts</b></div>
     <div class="param-card"><small>Trailing Breakeven</small><b style="color:var(--ac);">@ +15 Pts (Cost SL)</b></div>
@@ -120,14 +117,12 @@
     <div class="param-card"><small>Square-Off / Limit</small><b class="d">3:15 PM (0 Overnight)</b></div>
   </div>
 
-  <!-- SINGLE DIRECTIONAL QUALIFIED SIGNAL -->
   <div id="singleSignalContainer"></div>
 
-  <!-- Active Executions Table -->
   <div class="box">
     <div class="dh">
       <b>⚡ Active Index Executions</b>
-      <button class="btn sm" onclick="fetchLiveIndexQuotes()">🔄 Refresh Live Data</button>
+      <button class="btn sm" onclick="fetchGlobalLiveData()">🔄 Refresh Live Data</button>
     </div>
     <div id="activeTradesContainer"></div>
   </div>
@@ -154,46 +149,6 @@ const STRATEGY_CONFIG = {
   SQUAREOFF_MINS: 15 * 60 + 15
 };
 
-// Current index baseline definitions (FYERS symbols)
-const INDICES_DATABASE = {
-  NIFTY: {
-    symbol: 'NSE:NIFTY50-INDEX',
-    spot: 26000.00,
-    chg: '+0.45%',
-    chp: 0.45,
-    strikeStep: 50,
-    lotSize: 25,
-    ltp: 125.00
-  },
-  BANKNIFTY: {
-    symbol: 'NSE:NIFTYBANK-INDEX',
-    spot: 54500.00,
-    chg: '+0.50%',
-    chp: 0.50,
-    strikeStep: 100,
-    lotSize: 15,
-    ltp: 260.00
-  },
-  SENSEX: {
-    symbol: 'BSE:SENSEX-INDEX',
-    spot: 85200.00,
-    chg: '-0.20%',
-    chp: -0.20,
-    strikeStep: 100,
-    lotSize: 10,
-    ltp: 290.00
-  },
-  FINNIFTY: {
-    symbol: 'NSE:FINNIFTY-INDEX',
-    spot: 25100.00,
-    chg: '+0.30%',
-    chp: 0.30,
-    strikeStep: 50,
-    lotSize: 25,
-    ltp: 95.00
-  }
-};
-
 let activeIndex = 'NIFTY';
 let currentMultiplier = 1;
 let dailyTargetHits = 0;
@@ -207,91 +162,33 @@ function switchIndex(indexKey) {
   renderIndexDashboard();
 }
 
-// Compute dynamic 1-OTM strike based on real spot price
 function getIndexSetup(key) {
-  const item = INDICES_DATABASE[key];
+  const item = window.INDICES_DATABASE[key];
   const isBullish = item.chp >= 0;
   const direction = isBullish ? 'BULLISH' : 'BEARISH';
   const optType = isBullish ? 'CE' : 'PE';
 
-  let strike = Math.round(item.spot / item.strikeStep) * item.strikeStep;
-  strike = isBullish ? strike + item.strikeStep : strike - item.strikeStep;
+  const spotVal = item.spot > 0 ? item.spot : 0;
+  let strike = spotVal > 0 ? Math.round(spotVal / item.strikeStep) * item.strikeStep : 0;
+  if (strike > 0) {
+    strike = isBullish ? strike + item.strikeStep : strike - item.strikeStep;
+  }
 
   return {
     ...item,
     direction,
     optType,
-    strikeStr: `${strike} ${optType}`
+    strikeStr: strike > 0 ? `${strike} ${optType}` : `-- ${optType}`
   };
-}
-
-// Fetch live quotes from Cloudflare Worker or FYERS directly
-async function fetchLiveIndexQuotes() {
-  const syncEl = document.getElementById('liveSyncStatus');
-  const raw = localStorage.getItem(STORAGE_AUTH);
-  if (!raw) {
-    syncEl.textContent = '🛡️ Demo Mode';
-    syncEl.className = 'pill lock';
-    return;
-  }
-
-  const creds = JSON.parse(raw);
-  if (!creds.unlocked) {
-    syncEl.textContent = '🛡️ Locked (Login)';
-    syncEl.className = 'pill lock';
-    return;
-  }
-
-  try {
-    syncEl.textContent = '⚡ Syncing Live...';
-    const syms = Object.values(INDICES_DATABASE).map(i => i.symbol).join(',');
-    
-    let endpoint = '';
-    const headers = {};
-
-    if (creds.proxy) {
-      // Cloudflare Worker URL
-      endpoint = `${creds.proxy.replace(/\/$/, '')}/quotes?symbols=${syms}`;
-      if (creds.workerKey) headers['X-Worker-Key'] = creds.workerKey;
-    } else {
-      endpoint = `https://api-t1.fyers.in/data/quotes?symbols=${syms}`;
-    }
-
-    if (creds.token && creds.appId) {
-      headers['Authorization'] = `${creds.appId}:${creds.token}`;
-    }
-
-    const res = await fetch(endpoint, { method: 'GET', headers });
-    if (res.ok) {
-      const json = await res.json();
-      if (json.d && Array.isArray(json.d)) {
-        json.d.forEach(quote => {
-          const matchKey = Object.keys(INDICES_DATABASE).find(k => INDICES_DATABASE[k].symbol === quote.n);
-          if (matchKey && quote.v) {
-            INDICES_DATABASE[matchKey].spot = quote.v.lp;
-            INDICES_DATABASE[matchKey].chp = quote.v.chp;
-            INDICES_DATABASE[matchKey].chg = `${quote.v.chp >= 0 ? '+' : ''}${quote.v.ch.toFixed(2)} (${quote.v.chp.toFixed(2)}%)`;
-          }
-        });
-        syncEl.textContent = '● Live FYERS';
-        syncEl.className = 'pill live';
-        renderIndexDashboard();
-      }
-    } else {
-      syncEl.textContent = '⚠️ Token Invalid';
-      syncEl.className = 'pill lock';
-    }
-  } catch (e) {
-    syncEl.textContent = '⚠️ Proxy Error';
-    syncEl.className = 'pill lock';
-  }
 }
 
 function renderIndexDashboard() {
   const setup = getIndexSetup(activeIndex);
 
   document.getElementById('idxNameLabel').textContent = `${activeIndex} Spot Price`;
-  document.getElementById('idxSpotPrice').textContent = setup.spot.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+  document.getElementById('idxSpotPrice').textContent = setup.spot > 0
+    ? setup.spot.toLocaleString('en-IN', { minimumFractionDigits: 2 })
+    : '--';
   document.getElementById('idxChange').textContent = setup.chg;
   document.getElementById('idxChange').className = `sub-txt mono ${setup.chp >= 0 ? 'u' : 'd'}`;
 
@@ -489,8 +386,6 @@ function renderActiveTrades() {
 
 window.addEventListener('DOMContentLoaded', () => {
   renderIndexDashboard();
-  fetchLiveIndexQuotes();
-  setInterval(fetchLiveIndexQuotes, 5000);
   setInterval(updateWindowTiming, 15000);
 });
 </script>
