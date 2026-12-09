@@ -26,12 +26,12 @@ let stockUniverse = [
   { sym: 'TCS', chg5m: 0.0, stockLtp: 4200.00, high15m: 4230.00, low15m: 4180.00, strike: 4250, optType: 'CE', optLtp: 45.00, optHigh15m: 50.00, optSl: 38.00, optEntry: 45.00, optTp: 59.00, box1: false, box2: false }
 ];
 
-// 2. Indices Database
-const INDICES_DATABASE = {
-  NIFTY: { spot: 26000.00, chg: '+0.00%', chp: 0.0, strikeStep: 50, lotSize: 25, ltp: 125.00 },
-  SENSEX: { spot: 85200.00, chg: '+0.00%', chp: 0.0, strikeStep: 100, lotSize: 10, ltp: 290.00 },
-  BANKNIFTY: { spot: 54500.00, chg: '+0.00%', chp: 0.0, strikeStep: 100, lotSize: 15, ltp: 260.00 },
-  FINNIFTY: { spot: 25100.00, chg: '+0.00%', chp: 0.0, strikeStep: 50, lotSize: 25, ltp: 95.00 }
+// 2. Indices Database (Shared globally across all pages)
+window.INDICES_DATABASE = {
+  NIFTY: { spot: 0, chg: '--', chp: 0.0, strikeStep: 50, lotSize: 25, ltp: 125.00 },
+  BANKNIFTY: { spot: 0, chg: '--', chp: 0.0, strikeStep: 100, lotSize: 15, ltp: 260.00 },
+  SENSEX: { spot: 0, chg: '--', chp: 0.0, strikeStep: 100, lotSize: 10, ltp: 290.00 },
+  FINNIFTY: { spot: 0, chg: '--', chp: 0.0, strikeStep: 50, lotSize: 25, ltp: 95.00 }
 };
 
 // ==================== LIVE FETCH ENGINE MATCHING YOUR WORKER ====================
@@ -47,7 +47,7 @@ async function fetchGlobalLiveData() {
   isFetchingLiveData = true;
 
   const stockKeys = stockUniverse.map(s => s.sym);
-  const indexKeys = ['NIFTY', 'SENSEX'];
+  const indexKeys = ['NIFTY', 'BANKNIFTY', 'SENSEX', 'FINNIFTY'];
   const allSymbols = [...stockKeys, ...indexKeys].join(',');
 
   const endpoint = `${creds.proxy.replace(/\/$/, '')}/q?s=${encodeURIComponent(allSymbols)}`;
@@ -69,24 +69,18 @@ async function fetchGlobalLiveData() {
         consecutiveAuthErrors = 0;
         const quotes = json.q;
 
-        // 1. Update Benchmark Indices (NIFTY & SENSEX)
-        if (quotes.NIFTY && quotes.NIFTY.c) {
-          const q = quotes.NIFTY;
-          const open = q.o || q.c;
-          const pct = open > 0 ? (((q.c - open) / open) * 100) : 0;
-          INDICES_DATABASE.NIFTY.spot = q.c;
-          INDICES_DATABASE.NIFTY.chp = +pct.toFixed(2);
-          INDICES_DATABASE.NIFTY.chg = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
-        }
-
-        if (quotes.SENSEX && quotes.SENSEX.c) {
-          const q = quotes.SENSEX;
-          const open = q.o || q.c;
-          const pct = open > 0 ? (((q.c - open) / open) * 100) : 0;
-          INDICES_DATABASE.SENSEX.spot = q.c;
-          INDICES_DATABASE.SENSEX.chp = +pct.toFixed(2);
-          INDICES_DATABASE.SENSEX.chg = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
-        }
+        // 1. Update All 4 Indices
+        indexKeys.forEach(k => {
+          if (quotes[k] && quotes[k].c) {
+            const q = quotes[k];
+            const open = q.o || q.c;
+            const diff = q.c - open;
+            const pct = open > 0 ? ((diff / open) * 100) : 0;
+            window.INDICES_DATABASE[k].spot = q.c;
+            window.INDICES_DATABASE[k].chp = +pct.toFixed(2);
+            window.INDICES_DATABASE[k].chg = `${diff >= 0 ? '+' : ''}${diff.toFixed(2)} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)`;
+          }
+        });
 
         // 2. Update Stock Watchlist
         stockUniverse.forEach(s => {
